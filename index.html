@@ -2314,14 +2314,15 @@ input,textarea,select,button{font:inherit;color:inherit}
 
       <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
         <section style="padding:56px 0 28px;display:flex;flex-direction:column;gap:24px">
-          <div style="display:flex;flex-direction:column;gap:12px;background:linear-gradient(120deg,var(--ac) 0%,var(--gr) 100%);color:var(--ai);border-radius:16px;padding:32px 36px">
-            <span style="align-self:flex-start;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ai);text-transform:uppercase">{{ t.heroKicker }}</span>
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:linear-gradient(120deg,var(--ac) 0%,var(--gr) 100%);color:var(--ai);border-radius:16px;padding:32px 36px">
+            <span style="align-self:center;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ai);text-transform:uppercase">{{ t.heroKicker }}</span>
             <h1 style="margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(30px,5vw,52px);line-height:1.18;letter-spacing:-.02em;text-wrap:balance">{{ t.heroTitle }}</h1>
-            <p style="margin:0;font-size:18px;color:var(--ai);opacity:.92;max-width:760px;text-wrap:pretty">{{ t.heroSub }}</p>
+            <p style="margin:0 auto;font-size:18px;color:var(--ai);opacity:.92;max-width:760px;text-wrap:pretty">{{ t.heroSub }}</p>
+            <span style="align-self:center;border:1px solid rgba(255,255,255,.55);padding:3px 14px;border-radius:999px;font-size:13px;font-weight:600">{{ t.heroNote }}</span>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--ln)">
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;border-bottom:1px solid var(--ln)">
             <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
-              <button onClick="{{ m.pick }}" style="all:unset;cursor:pointer;padding:12px 18px;font-weight:600;font-size:15px;color:{{ m.color }};border-bottom:3px solid {{ m.line }};margin-bottom:-1px;display:flex;flex-direction:column;gap:2px">
+              <button onClick="{{ m.pick }}" style="all:unset;cursor:pointer;padding:12px 18px;font-weight:600;font-size:15px;color:{{ m.color }};border-bottom:3px solid {{ m.line }};margin-bottom:-1px;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;flex:1 1 200px;max-width:300px">
                 <span>{{ m.label }}</span><span style="font-size:12px;font-weight:400;color:var(--mu)">{{ m.desc }}</span>
               </button>
             </sc-for>
@@ -2397,6 +2398,16 @@ input,textarea,select,button{font:inherit;color:inherit}
                     <ul style="margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px">
                       <sc-for list="{{ cd.bullets }}" as="b"><li>{{ b }}</li></sc-for>
                     </ul>
+                    <sc-if value="{{ cd.hasLinks }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px">
+                        <sc-for list="{{ cd.links }}" as="lk">
+                          <a href="{{ lk.href }}" target="{{ lk.target }}" rel="noopener" onClick="{{ lk.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid rgba(127,127,127,.4);border-radius:6px;text-decoration:none;color:inherit">
+                            <span style="font-weight:700;font-size:14px;line-height:1.35">{{ lk.label }}</span>
+                            <span style="font-size:12px;opacity:.8">{{ lk.meta }}</span>
+                          </a>
+                        </sc-for>
+                      </div>
+                    </sc-if>
                     <button onClick="{{ cd.go }}" style="margin-top:auto;align-self:flex-start;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:var(--r);padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px">{{ cd.cta }} →</button>
                   </article>
                 </sc-for>
@@ -2502,6 +2513,7 @@ input,textarea,select,button{font:inherit;color:inherit}
             </sc-for>
           </div>
           <span style="font-size:14px;color:var(--mu)">{{ resultCount }}</span>
+          <span style="font-size:13px;color:var(--mu)">{{ dbNote }}</span>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
             <sc-for list="{{ subList }}" as="su" hint-placeholder-count="6">
               <button onClick="{{ su.open }}" style="text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:8px" style-hover="border-color:var(--ink)">
@@ -2514,7 +2526,8 @@ input,textarea,select,button{font:inherit;color:inherit}
                 <span style="font-size:14px;color:var(--mu)">{{ su.products }}</span>
               </button>
             </sc-for>
-          </div></sc-if>
+          </div>
+          <sc-if value="{{ subHasMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ subMoreGo }}" style="align-self:center;border:1.5px solid var(--ink);background:transparent;border-radius:var(--r);padding:10px 20px;font-weight:700;cursor:pointer">{{ subMoreLabel }}</button></sc-if></sc-if>
           <sc-if value="{{ searchShowProduct }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:14px;color:var(--mu)">제품군별로 묶어 본 시안 물질입니다. 물질을 누르면 상세 화면으로 이동합니다.</span>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
@@ -2578,6 +2591,43 @@ input,textarea,select,button{font:inherit;color:inherit}
                   <span style="padding:14px 18px;background:var(--so);font-size:14px;font-weight:700">{{ pr.k }}</span>
                   <span style="padding:14px 18px;font-size:15px">{{ pr.v }}</span>
                 </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ detailExt }}" hint-placeholder-val="{{ false }}">
+            <div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">{{ detailExtText }}</div>
+          </sc-if>
+          <sc-if value="{{ detailBigHas }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden">
+              <sc-for list="{{ detailBigRows }}" as="br" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);border-bottom:1px solid var(--ln)">
+                  <span style="padding:12px 18px;background:var(--so);font-size:14px;font-weight:700">{{ br.k }}</span>
+                  <span style="padding:12px 18px;font-size:14px">{{ br.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ detailHasRefs }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:var(--hf);font-weight:var(--hw);font-size:19px">연구 자료·외부 링크</span>
+              <span style="font-size:13px;color:var(--mu)">{{ detailNote }}</span>
+              <sc-for list="{{ detailRefs }}" as="dr">
+                <a href="{{ dr.href }}" target="{{ dr.target }}" rel="noopener" onClick="{{ dr.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ dr.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ dr.meta }}</span>
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ detailHasKr }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:var(--hf);font-weight:var(--hw);font-size:19px">국내 물질 정보 조회처</span>
+              <span style="font-size:13px;color:var(--mu)">이 물질의 국내 안전·규제 정보를 조회할 수 있는 기관 자료입니다. 접근 조건(개방·제한·등록)을 함께 표시했습니다.</span>
+              <sc-for list="{{ detailKr }}" as="dk">
+                <a href="{{ dk.href }}" target="{{ dk.target }}" rel="noopener" onClick="{{ dk.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ dk.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ dk.meta }}</span>
+                </a>
               </sc-for>
             </div>
           </sc-if>
@@ -2689,6 +2739,82 @@ input,textarea,select,button{font:inherit;color:inherit}
             </div>
           </div>
 
+          <sc-if value="{{ rndHasSel }}" hint-placeholder-val="{{ false }}">
+            <div id="rnd-acad" style="scroll-margin-top:96px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:var(--hf);font-weight:var(--hw);font-size:19px">{{ acadTitle }}</span>
+                <span style="font-size:13px;color:var(--mu)">센터가 수집한 학술·기관 자료에서 이 물질과 관련된 항목을 찾았습니다. 링크는 원문이며, 근거 등급과 한계는 각 자료에서 확인해야 합니다. 측정값은 예시 데이터입니다.</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <sc-for list="{{ acadTiles }}" as="tl" hint-placeholder-count="6">
+                  <div style="background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px">
+                    <span style="font-size:12px;color:var(--mu)">{{ tl.k }}</span>
+                    <span style="font-size:15px;font-weight:700">{{ tl.v }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">물질별 학술 요약 <span style="font-size:12px;font-weight:700;color:var(--wr);margin-left:6px">미확인 · 출처 대조 전</span></span>
+                <span style="font-size:13px;color:var(--mu)">일반적으로 알려진 내용을 정리한 것으로, 이 사이트의 자료 카탈로그에서 직접 확인한 값이 아닙니다. 인용하기 전에 아래 출처에서 원문을 확인하세요.</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+                  <sc-for list="{{ acadFacts }}" as="af" hint-placeholder-count="4">
+                    <div style="background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px">
+                      <span style="font-size:12px;color:var(--mu)">{{ af.k }}</span>
+                      <span style="font-size:14px;font-weight:600">{{ af.v }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">학술 문헌 (산업·직업 분야)</span>
+                <span style="font-size:13px;color:var(--mu)">{{ acadLitNote }}</span>
+                <sc-for list="{{ acadLit }}" as="al">
+                <a href="{{ al.href }}" target="{{ al.target }}" rel="noopener" onClick="{{ al.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ al.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ al.meta }}</span>
+                </a>
+              </sc-for>
+              </div>
+              <sc-if value="{{ acadHasKr }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">국내 기관·연구소 자료</span>
+                  <span style="font-size:13px;color:var(--mu)">작업환경측정, 노출기준, 물질안전보건자료 등 국내 기관이 운영하는 자료입니다. 접근 조건(개방·제한·등록)을 함께 표시했습니다.</span>
+                  <sc-for list="{{ acadKr }}" as="ak">
+                <a href="{{ ak.href }}" target="{{ ak.target }}" rel="noopener" onClick="{{ ak.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ ak.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ ak.meta }}</span>
+                </a>
+              </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ acadHasIntl }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">국제 기관 자료</span>
+                  <sc-for list="{{ acadIntl }}" as="ai2">
+                <a href="{{ ai2.href }}" target="{{ ai2.target }}" rel="noopener" onClick="{{ ai2.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ ai2.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ ai2.meta }}</span>
+                </a>
+              </sc-for>
+                </div>
+              </sc-if>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">연구에서 확인할 점</span>
+                <ul style="margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px">
+                  <sc-for list="{{ acadQs }}" as="aq"><li>{{ aq }}</li></sc-for>
+                </ul>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-family:var(--hf);font-weight:var(--hw);font-size:16px">바로가기</span>
+                <sc-for list="{{ acadExt }}" as="ae">
+                <a href="{{ ae.href }}" target="{{ ae.target }}" rel="noopener" onClick="{{ ae.click }}" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)">
+                  <span style="font-weight:700;font-size:14px;line-height:1.35">{{ ae.label }}</span>
+                  <span style="font-size:12px;color:var(--mu)">{{ ae.meta }}</span>
+                </a>
+              </sc-for>
+              </div>
+            </div>
+          </sc-if>
           <sc-if value="{{ rndHasSel }}" hint-placeholder-val="{{ false }}">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start">
               <div id="rnd-s2" style="scroll-margin-top:96px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px">
@@ -3128,11 +3254,58 @@ input,textarea,select,button{font:inherit;color:inherit}
           </sc-if>
         </section>
       </sc-if>
+    
+      <sc-if value="{{ isSurvey }}" hint-placeholder-val="{{ false }}">
+        <section style="padding:48px 0;display:flex;flex-direction:column;gap:20px;max-width:820px">
+          <span style="font-size:13px;font-weight:700;color:var(--ac)">RESEARCH · NEEDS SURVEY</span>
+          <h1 style="margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(28px,4vw,40px)">의료정보 수요조사</h1>
+          <p style="margin:0;font-size:16px;color:var(--mu)">진료·상담 현장에서 어떤 정보가 필요한지 알려 주세요. 센터가 어떤 자료를 먼저 정리할지 정하는 데 씁니다. 환자·보호자 개인정보와 의료기관명은 입력하지 마세요.</p>
+          <div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">시안입니다. 제출한 응답은 이 브라우저에만 저장되며 센터로 전송되지 않습니다.</div>
+          <sc-if value="{{ svNotDone }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ svSubmit }}" style="display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:700;font-size:15px">직군 (하나 선택)</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ svRoleChips }}" as="rc" hint-placeholder-count="6">
+                    <button type="button" onClick="{{ rc.pick }}" aria-pressed="{{ rc.on }}" style="border:1px solid {{ rc.border }};background:{{ rc.bg }};color:{{ rc.fg }};border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px">{{ rc.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:700;font-size:15px">필요한 정보 (여러 개 선택)</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ svNeedChips }}" as="nc" hint-placeholder-count="10">
+                    <button type="button" onClick="{{ nc.pick }}" aria-pressed="{{ nc.on }}" style="border:1px solid {{ nc.border }};background:{{ nc.bg }};color:{{ nc.fg }};border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px">{{ nc.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700">자유 의견 (선택)
+                <textarea rows="4" maxlength="1000" value="{{ svNote }}" onChange="{{ onSvNote }}" placeholder="예: 야간에 성분 확인이 어려웠던 상황 유형 (개인정보·기관명은 쓰지 마세요)" style="border:1px solid var(--ln);background:var(--sf);border-radius:var(--r);padding:12px 14px;font-size:15px;font-weight:400;resize:vertical"></textarea>
+              </label>
+              <sc-if value="{{ svErrOn }}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:var(--wr);font-size:14px;font-weight:700">{{ svErr }}</span></sc-if>
+              <button type="submit" style="align-self:flex-start;min-height:48px;border:0;background:var(--ac);color:var(--ai);border-radius:var(--r);padding:0 24px;font-weight:700;cursor:pointer">제출</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ svDone }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-family:var(--hf);font-weight:var(--hw);font-size:22px">응답을 받았습니다</span>
+              <span style="font-size:15px;color:var(--mu)">{{ svSavedMsg }}</span>
+              <pre style="margin:0;padding:12px;background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);font-family:'IBM Plex Mono',monospace;font-size:12px;overflow:auto;white-space:pre-wrap">{{ svJson }}</pre>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button onClick="{{ svCopy }}" style="border:0;background:var(--ac);color:var(--ai);border-radius:var(--r);padding:10px 16px;font-weight:700;cursor:pointer">{{ svCopyLabel }}</button>
+                <button onClick="{{ svReset }}" style="border:1px solid var(--ln);background:transparent;border-radius:var(--r);padding:10px 16px;cursor:pointer">다시 작성</button>
+                <button onClick="{{ goHomeFromSv }}" style="border:1px solid var(--ln);background:transparent;border-radius:var(--r);padding:10px 16px;cursor:pointer">홈으로</button>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
     </main>
 
     <footer style="background:linear-gradient(120deg,var(--ac) 0%,var(--gr) 100%);color:var(--ai)">
       <div style="max-width:1240px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:var(--ai)">
-        <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <span style="display:inline-flex;align-items:center;background:#FFFFFF;border-radius:10px;padding:6px 14px;margin-bottom:4px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATQAAABQCAYAAACXk4lnAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA4dpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDkuMC1jMDAwIDc5LjE3MWMyN2ZhYiwgMjAyMi8wOC8xNi0yMjozNTo0MSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo0MTMxMjAzNy04ZGVhLTRlNDUtYTFmOS00YTgxYmVkM2Y2NGYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6QjE4RDczOThFRTYzMTFFRDhBRDRGREFFQTE1ODczRDYiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6QjE4RDczOTdFRTYzMTFFRDhBRDRGREFFQTE1ODczRDYiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTkgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6ZDE4YjkwYzMtMWNiNy0xZTQyLThlMWQtYTljZWJmODQyZGQ2IiBzdFJlZjpkb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6YmY2ZmY1YTktMDgwNC1mNzQzLTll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" alt="숙명여자대학교 SOOKMYUNG WOMEN'S UNIVERSITY" width="115" height="30" style="display:block;height:30px;width:auto"></span>
           <span>숙명여자대학교 독극성물질연구센터 · 센터장 방준석 교수</span>
           <span>{{ t.footer }}</span>
         </div>
@@ -3174,9 +3347,29 @@ const SUBS=[
 {id:'lead',ko:'납',en:'Lead',cas:'7439-92-1',cat:'중금속',lv:3,route:'경구 · 흡입',sym:'복통, 피로, 빈혈, 어린이 발달 영향',first:'노출원을 확인하고 진료를 받으세요. 어린이라면 혈중 납 검사를 권합니다.',products:'오래된 페인트, 일부 수입 화장품·도자기',pro:{tox:'헴 합성 억제, 신경독성',test:'혈중 납 농도, 혈색소, 복부 X선(이물 시)',tx:'노출 차단, 고농도 시 킬레이션(DMSA, CaNa2EDTA)',obs:'어린이 장기 신경발달 추적'}},
 {id:'mit',ko:'메틸이소티아졸리논(MIT)',en:'Methylisothiazolinone',cas:'2682-20-4',cat:'생활용품',lv:2,route:'피부 · 흡입',sym:'접촉 피부염, 가려움, 발진',first:'해당 제품 사용을 멈추고 피부를 씻으세요. 증상이 지속되면 피부과 진료를 받으세요.',products:'일부 세정제·물티슈 보존제',pro:{tox:'강한 피부 감작성 보존제',test:'피부 첩포 검사',tx:'노출 회피, 국소 스테로이드',obs:'교차 반응(CMIT) 확인'}}
 ];
+const SUBX=[["acetone","아세톤","Acetone","67-64-1","산업용 용제","매니큐어 리무버, 신너, 세척제",["프로파논"]],["ethanol","에탄올","Ethanol","64-17-5","산업용 용제","소독용 알코올, 손소독제, 세정제",["에틸알코올","주정"]],["ipa","이소프로필알코올","Isopropanol","67-63-0","산업용 용제","소독용 알코올, 유리·전자기기 세정제",["IPA","2-프로판올","isopropyl alcohol","2-propanol"]],["toluene","톨루엔","Toluene","108-88-3","산업용 용제","신너, 도료, 접착제",["톨루올"]],["xylene","자일렌","Xylene","1330-20-7","산업용 용제","도료, 신너, 잉크",["크실렌","xylol"]],["benzene","벤젠","Benzene","71-43-2","산업용 용제","석유 제품, 일부 산업 공정",[]],["tce","트리클로로에틸렌","Trichloroethylene","79-01-6","산업용 용제","금속 부품 세척제",["TCE","trichloroethene"]],["pce","테트라클로로에틸렌","Tetrachloroethylene","127-18-4","산업용 용제","드라이클리닝 용제, 금속 세척제",["퍼클로로에틸렌","perchloroethylene","PCE"]],["dcm","디클로로메탄","Dichloromethane","75-09-2","산업용 용제","페인트 박리제, 세척제",["염화메틸렌","methylene chloride"]],["chcl3","클로로포름","Chloroform","67-66-3","산업용 용제","실험실 용매, 산업 용매",[]],["mek","메틸에틸케톤","Methyl ethyl ketone","78-93-3","산업용 용제","도료, 접착제, 세척제",["MEK","2-부탄온","2-butanone"]],["hexane","n-헥산","n-Hexane","110-54-3","산업용 용제","접착제, 세척제, 추출 용매",["헥산","hexane"]],["styrene","스티렌","Styrene","100-42-5","산업용 용제","폴리스티렌, 강화 플라스틱(FRP) 제조",[]],["eg","에틸렌글리콜","Ethylene glycol","107-21-1","산업용 용제","자동차 부동액, 냉각수",["부동액","antifreeze"]],["dmf","N,N-다이메틸폼아마이드","N,N-Dimethylformamide","68-12-2","산업용 용제","합성피혁, 전자부품 세정",["DMF","디메틸포름아미드"]],["hcl","염산","Hydrochloric acid","7647-01-0","산·염기","화장실 세정제, 금속 세척",["hydrogen chloride","염화수소"]],["h2so4","황산","Sulfuric acid","7664-93-9","산·염기","자동차 배터리액, 산업용 세척",[]],["hno3","질산","Nitric acid","7697-37-2","산·염기","금속 가공, 산업용 세척",[]],["naoh","수산화나트륨","Sodium hydroxide","1310-73-2","산·염기","배수관 세정제, 비누 제조",["가성소다","양잿물","caustic soda"]],["koh","수산화칼륨","Potassium hydroxide","1310-58-3","산·염기","배수관 세정제, 비누 제조",["가성칼리","caustic potash"]],["hf","불화수소","Hydrogen fluoride","7664-39-3","산·염기","반도체 식각, 일부 녹 제거제",["불산","hydrofluoric acid"]],["h3po4","인산","Phosphoric acid","7664-38-2","산·염기","녹 제거제, 식품 산미료",[]],["acoh","아세트산","Acetic acid","64-19-7","산·염기","식초(희석), 산업용 용매",["초산","식초"]],["nh3","암모니아","Ammonia","7664-41-7","가스","암모니아수 세정제, 냉매, 비료",["암모니아수","NH3"]],["cl2","염소","Chlorine","7782-50-5","가스","수영장·상수도 소독",["chlorine gas"]],["h2s","황화수소","Hydrogen sulfide","7783-06-4","가스","하수·정화조·맨홀 등 밀폐 공간",["H2S"]],["no2","이산화질소","Nitrogen dioxide","10102-44-0","가스","연소 배기, 용접",["NO2"]],["so2","이산화황","Sulfur dioxide","7446-09-5","가스","연소 배기, 식품 보존(아황산염)",["아황산가스","SO2"]],["co2","이산화탄소","Carbon dioxide","124-38-9","가스","드라이아이스, 탄산음료, 밀폐 공간",["CO2"]],["propane","프로판","Propane","74-98-6","가스","LPG 연료, 휴대용 버너",["LPG"]],["butane","부탄","Butane","106-97-8","가스","휴대용 가스, 라이터",[]],["vcm","염화비닐","Vinyl chloride","75-01-4","산업화학물질","PVC 제조",["vinyl chloride monomer","VCM"]],["eto","산화에틸렌","Ethylene oxide","75-21-8","산업화학물질","의료기기 멸균, 화학 원료",["EO","에틸렌옥사이드"]],["phenol","페놀","Phenol","108-95-2","산업화학물질","수지·접착제 원료, 일부 소독제",["석탄산","carbolic acid"]],["gluta","글루타르알데하이드","Glutaraldehyde","111-30-8","산업화학물질","의료기기·시설 소독제",["glutaral"]],["naphthalene","나프탈렌","Naphthalene","91-20-3","생활용품","방충제",["좀약"]],["pdcb","파라디클로로벤젠","1,4-Dichlorobenzene","106-46-7","생활용품","방충제, 방향제",["p-DCB","파라디클로로벤젠"]],["limonene","D-리모넨","D-Limonene","5989-27-5","생활용품","세정제·방향제의 향료, 용제",["limonene","리모넨"]],["bpa","비스페놀 A","Bisphenol A","80-05-7","생활용품","폴리카보네이트, 에폭시 수지, 영수증 용지",["BPA"]],["dbp","프탈산디부틸","Dibutyl phthalate","84-74-2","생활용품","접착제, 일부 플라스틱 연화제",["DBP"]],["triclosan","트리클로산","Triclosan","3380-34-5","생활용품","항균 제품 일부",[]],["pfoa","과불화옥탄산","Perfluorooctanoic acid","335-67-1","환경오염물질","불소수지 코팅·방수 가공 이력(규제 대상)",["PFOA"]],["pfos","과불화옥탄설폰산","Perfluorooctanesulfonic acid","1763-23-1","환경오염물질","방수·방오 가공, 소화 약제 이력(규제 대상)",["PFOS"]],["acrylamide","아크릴아마이드","Acrylamide","79-06-1","환경오염물질","고온 조리 식품 생성물, 폴리아크릴아마이드 원료",[]],["bap","벤조[a]피렌","Benzo[a]pyrene","50-32-8","환경오염물질","연소·직화 조리 부산물",["BaP","벤조피렌"]],["tcdd","2,3,7,8-TCDD (다이옥신)","2,3,7,8-Tetrachlorodibenzo-p-dioxin","1746-01-6","환경오염물질","소각 등 연소 부산물",["다이옥신","dioxin","TCDD"]],["asbestos","석면","Asbestos","1332-21-4","환경오염물질","오래된 건축자재(슬레이트, 단열재)",["asbestos"]],["radon","라돈","Radon","10043-92-2","실내 공기","토양·건축자재에서 나오는 방사성 기체",["radon"]],["hg","수은","Mercury","7439-97-6","중금속","체온계·형광등 일부, 일부 수입 화장품",["mercury"]],["cd","카드뮴","Cadmium","7440-43-9","중금속","니켈-카드뮴 전지, 일부 안료·도금",["cadmium"]],["as","비소","Arsenic","7440-38-2","중금속","일부 목재 방부제 이력, 지하수 오염",["arsenic"]],["cr","크로뮴","Chromium","7440-47-3","중금속","도금, 스테인리스, 가죽 가공",["크롬","chromium"]],["ni","니켈","Nickel","7440-02-0","중금속","도금, 합금, 일부 장신구",["nickel"]],["mn","망가니즈","Manganese","7439-96-5","중금속","용접, 철강, 전지",["망간","manganese"]],["paraquat","파라콰트 디클로라이드","Paraquat dichloride","1910-42-5","농약","제초제",["파라쿼트","paraquat"]],["glyphosate","글리포세이트","Glyphosate","1071-83-6","농약","제초제",[]],["chlorpyrifos","클로르피리포스","Chlorpyrifos","2921-88-2","농약","유기인계 살충제",[]],["ddvp","디클로르보스","Dichlorvos","62-73-7","농약","유기인계 살충제, 훈증제",["DDVP"]],["ibuprofen","이부프로펜","Ibuprofen","15687-27-1","의약품","해열진통소염제",["브루펜","애드빌"]],["aspirin","아스피린","Aspirin (acetylsalicylic acid)","50-78-2","의약품","해열진통제, 저용량 항혈소판제",["아세틸살리실산","acetylsalicylic acid"]],["nicotine","니코틴","Nicotine","54-11-5","생활용품","담배, 전자담배 액상, 금연 보조제",["e-liquid"]],["cmit","클로로메틸이소티아졸리논(CMIT)","Chloromethylisothiazolinone","26172-55-4","가정용 화학제품","세정제·물티슈 보존제(MIT와 혼합 사용)",["CMIT","MCI"]],["cmitmit","CMIT/MIT 혼합물","CMIT/MIT mixture","55965-84-9","가정용 화학제품","일부 세정제·샴푸·물티슈 보존제",["Kathon","카톤"]],["h2o2","과산화수소","Hydrogen peroxide","7722-84-1","가정용 화학제품","소독제, 표백제, 염색약",["옥시풀","hydrogen peroxide solution"]],["spc","과탄산나트륨","Sodium percarbonate","15630-89-4","가정용 화학제품","산소계 표백제, 세탁 세제",["sodium carbonate peroxyhydrate"]],["bac","염화벤잘코늄","Benzalkonium chloride","8001-54-5","가정용 화학제품","소독제, 일부 점안액·세정제 보존제",["BAC","benzalkonium"]],["phmg","폴리헥사메틸렌구아니딘(PHMG)","Polyhexamethylene guanidine","57028-96-3","가정용 화학제품","(과거) 가습기 살균제 — PubChem에서 다른 구조로 해석됨, 식별 주의",["PHMG","PHMG-p","폴리헥사메틸렌구아니딘 인산염"]]];
+SUBS.push(...SUBX.map(([id,ko,en,cas,cat,products,syn])=>({id,ko,en,cas,cat,products,syn,ext:true,lv:0,route:'—',sym:'수록된 요약이 없습니다. 아래 연구 자료와 외부 자료 링크를 참고하세요.',first:'노출이 의심되고 증상이 있으면 즉시 119에 연락하세요. 이 화면에는 이 물질의 응급 대처 요약이 없습니다.',pro:{tox:'—',test:'—',tx:'—',obs:'—'}})));
+const CORE_S=SUBS.filter(x=>!x.ext).length,CORE_X=SUBS.filter(x=>x.ext).length;
+const KO_VAR=[['폼','포름'],['하이드','히드'],['아마이드','아미드'],['트라이','트리'],['다이','디'],['아이소','이소'],['뷰','부'],['싸이','사이'],['에터','에테르'],['알콜','알코올'],['크로뮴','크롬'],['망가니즈','망간'],['소듐','나트륨'],['포타슘','칼륨'],['술폰','설폰'],['플루오린','불']];
+const nk=t=>{let x=String(t||'').toLowerCase().replace(/[\s\-_·,()\[\]\/]/g,'');for(const [a,b] of KO_VAR)x=x.split(a).join(b);return x};
+const EXTDB={state:'none',n:0,built:'',src:null,fl:''};
+const EXT_CAT={K:'KOSHA MSDS 수록 물질',H:'HSDB 수록 물질',P:'PubChem 수록 물질'};
+const KO_SRC={k:'KOSHA 목록의 국문명(원문)',c:'센터 검토명',p:'PubChem 동의어에 있던 한글 표기',r:'자동 변환(규칙 기반 · 미검증)',a:'AI 번역(미검증)',n:'한글명 없음 — 영문명만 표시'};
+function mergeExtDb(j){
+  if(!j||!Array.isArray(j.rows))return 0;
+  const have=new Set(SUBS.map(x=>x.cas));let n=0;
+  for(const r of j.rows){
+    const cas=r[0];if(!cas||have.has(cas))continue;have.add(cas);
+    const ko=r[1]||'',en=r[2]||'',f=String(r[3]||''),ks=r[4]||(ko?'':'n');
+    const alt=r[9]||'';EXTDB.fl+=f;SUBS.push({id:'x'+cas,ko:ko||en||cas,en:en||ko||cas,cas,cat:f.includes('H')?EXT_CAT.H:f.includes('K')?EXT_CAT.K:EXT_CAT.P,products:'',syn:(r[5]||[]).concat(alt?[alt]:[]),koAlt:alt,ext:true,big:true,koSrc:ks,fl:f,cid:r[6]||0,kid:r[7]||'',h:r[8]||[],lv:0,route:'—',sym:'수록된 요약이 없습니다. 아래 연구 자료와 외부 자료 링크를 참고하세요.',first:'노출이 의심되고 증상이 있으면 즉시 119에 연락하세요. 이 화면에는 이 물질의 응급 대처 요약이 없습니다.',pro:{tox:'—',test:'—',tx:'—',obs:'—'}});n++;
+  }
+  EXTDB.n+=n;EXTDB.built=j.built||'';EXTDB.src=j.sources||null;EXTDB.state='loaded';return n;
+}
+const INDF={tce:{iarc:'Group 1 (2014년 재평가, 신장암 근거)',organ:'중추신경계, 간·신장',bm:'요중 트리클로로아세트산(TCA) 등 대사체',},hcho:{iarc:'Group 1 (비인두암 근거)',organ:'눈·상기도 점막 자극, 감작성',bm:'특이적인 생물학적 지표가 없어 공기 중 농도와 증상 중심으로 평가',},dcm:{iarc:'Group 2A (2017년 평가)',organ:'중추신경계, 체내에서 일산화탄소로 대사',bm:'혈중 일산화탄소헤모글로빈(COHb), 요중·혈중 디클로로메탄',},benzene:{iarc:'Group 1 (백혈병 근거)',organ:'조혈계(골수)',bm:'요중 S-페닐머캅토산(S-PMA), t,t-뮤콘산',},toluene:{iarc:'Group 3 (인체 발암성 분류 불가)',organ:'중추신경계, 고농도 노출 시 생식·발달 영향',bm:'요중 o-크레졸, 혈중 톨루엔',},meoh:{iarc:'확인 필요',organ:'시신경, 대사성 산증(포름산 축적)',bm:'요중 메탄올',}};
+const INDX={tce:['trichloroethylene','trichloroethene','tce'],hcho:['formaldehyde'],dcm:['dichloromethane','methylene chloride'],benzene:['benzene'],toluene:['toluene'],meoh:['methanol','methyl alcohol']};
 const LV=['','저위험','주의','고위험'];
-const T={ko:{emergBar:'생명이 위급하면 즉시 119',emergSub:'의식 저하 · 호흡곤란 · 경련 시 지체 없이 신고하세요',brand:'독극성물질연구센터',brandSub:'숙명여자대학교',login:'로그인',allMenu:'전체메뉴',langBtn:'EN',heroKicker:'Toxic & Polar Substance Research Center',heroTitle:'필요한 정보만, 당신에게 맞게.',heroSub:'역할을 고르거나 궁금한 것을 물어보면 AI가 이 페이지를 다시 구성합니다. 직접 둘러보고 싶다면 전체 보기를 선택하세요.',iam:'저는',askPh:'예: 아이가 락스를 조금 마신 것 같아요',askBtn:'AI로 구성',thinking:'필요한 화면 기능을 고르는 중…',aiLayout:'AI가 호출한 기능',reset:'초기화',quickSearch:'DATABASE',quickSearchT:'독성물질 데이터베이스',search:'독성물질 검색',myKicker:'MY TOX RECORD',myTitle:'내 생활 기록',myDesc:'사용 제품, 맞지 않았던 성분, 나쁜 제품 경험을 기록하고 내 AI·앱으로 보내세요.',my:'내 생활 기록',news:'공지·보도자료',about:'센터 소개',research:'연구 성과',rnd:'R&D',report:'신고·상담',stats:'통계',know:'연구 지식',searchPh:'물질명, CAS 번호, 제품명, 초성(예: ㅁㅌㅇ)으로 검색',addAvoid:'맞지 않는 성분으로 기록',sendAi:'내 AI로 보내기',footer:'프로토타입 · 수록 정보는 예시이며 의료 조언을 대신하지 않습니다.'},
-en:{emergBar:'Life-threatening? Call 119 now',emergSub:'Unconscious, trouble breathing, or seizures — call immediately',brand:'Toxic Substance Research Center',brandSub:'Sookmyung Women\'s University',login:'Log in',allMenu:'Menu',langBtn:'한',heroKicker:'Toxic & Polar Substance Research Center',heroTitle:'Only what you need, arranged for you.',heroSub:'Pick your role or ask a question and AI rebuilds this page. Prefer to browse? Choose Full view.',iam:'I am',askPh:'e.g. My child may have swallowed some bleach',askBtn:'Build with AI',thinking:'Selecting page functions…',aiLayout:'Functions called by AI',reset:'Reset',quickSearch:'DATABASE',quickSearchT:'Toxic substance database',search:'Substance search',myKicker:'MY TOX RECORD',myTitle:'My exposure record',myDesc:'Log products, ingredients that didn\'t suit you, and bad product experiences — then send them to your AI or app.',my:'My record',news:'News',about:'About',research:'Research',rnd:'R&D',report:'Report & consult',stats:'Statistics',know:'Research hub',searchPh:'Search by name, CAS number, or product',addAvoid:'Mark as unsuitable',sendAi:'Send to my AI',footer:'Prototype · Sample information, not medical advice.'}};
+const T={ko:{emergBar:'생명이 위급하면 즉시 119',emergSub:'의식 저하 · 호흡곤란 · 경련 시 지체 없이 신고하세요',brand:'독극성물질연구센터',brandSub:'숙명여자대학교',login:'로그인',allMenu:'전체메뉴',langBtn:'EN',heroKicker:'Toxic & Polar Substance Research Center',heroTitle:'독성물질 연구의 근거를 한곳에.',heroSub:'숙명여자대학교 독극성물질연구센터가 모은 문헌·독성 자료·해외 사례를 근거 등급과 원문 링크와 함께 정리했습니다. 독성물질 검색과 R&D 산업안전 데이터도 함께 볼 수 있습니다. 연구원·의료진·시민·행정 중 역할을 고르거나 궁금한 것을 물어보면 AI가 필요한 자료를 모아 보여 줍니다. 직접 둘러보려면 전체 보기를 선택하세요.',heroNote:'연구센터의 연구 자료 안내입니다. 진료·응급 상담 기관이 아닙니다. 위급하면 119.',iam:'저는',askPh:'예: 벤젠 관련 문헌과 원문 링크를 찾고 싶어요',askBtn:'AI로 구성',thinking:'필요한 화면 기능을 고르는 중…',aiLayout:'AI가 호출한 기능',reset:'초기화',quickSearch:'DATABASE',quickSearchT:'독성물질 데이터베이스',search:'독성물질 검색',myKicker:'MY TOX RECORD',myTitle:'내 생활 기록',myDesc:'사용 제품, 맞지 않았던 성분, 나쁜 제품 경험을 기록하고 내 AI·앱으로 보내세요.',my:'내 생활 기록',news:'공지·보도자료',about:'센터 소개',research:'연구 성과',rnd:'R&D',report:'신고·상담',stats:'통계',know:'연구 지식',searchPh:'물질명, CAS 번호, 제품명, 초성(예: ㅁㅌㅇ)으로 검색',addAvoid:'맞지 않는 성분으로 기록',sendAi:'내 AI로 보내기',footer:'프로토타입 · 수록 정보는 예시이며 의료 조언을 대신하지 않습니다.'},
+en:{emergBar:'Life-threatening? Call 119 now',emergSub:'Unconscious, trouble breathing, or seizures — call immediately',brand:'Toxic Substance Research Center',brandSub:'Sookmyung Women\'s University',login:'Log in',allMenu:'Menu',langBtn:'한',heroKicker:'Toxic & Polar Substance Research Center',heroTitle:'The evidence behind toxic-substance research, in one place.',heroSub:'Literature, toxicity resources and overseas cases collected by the Sookmyung Toxic & Polar Substance Research Center, with evidence grades and source links. Substance search and R&D industrial-safety data are included. Pick a role (researcher, clinician, citizen, policy) or ask a question and AI gathers the materials. Prefer to browse? Choose Full view.',heroNote:'A research center guide, not a clinic or emergency service. In an emergency, call 119.',iam:'I am',askPh:'e.g. Find literature and source links on benzene',askBtn:'Build with AI',thinking:'Selecting page functions…',aiLayout:'Functions called by AI',reset:'Reset',quickSearch:'DATABASE',quickSearchT:'Toxic substance database',search:'Substance search',myKicker:'MY TOX RECORD',myTitle:'My exposure record',myDesc:'Log products, ingredients that didn\'t suit you, and bad product experiences — then send them to your AI or app.',my:'My record',news:'News',about:'About',research:'Research',rnd:'R&D',report:'Report & consult',stats:'Statistics',know:'Research hub',searchPh:'Search by name, CAS number, or product',addAvoid:'Mark as unsuitable',sendAi:'Send to my AI',footer:'Prototype · Sample information, not medical advice.'}};
 const TONES={
 D:{label:'D 그린+블루',v:{bg:'#E8F4F1',sf:'#FFFFFF',ink:'#08304A',mu:'#3B5C6B',ln:'#BFD8D6',ac:'#0A56B0',ai:'#FFFFFF',so:'#D3EEDF',gr:'#0C6F4E',wr:'#C0392B',wi:'#FFFFFF',r:'8px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'800'}},
 A:{label:'A 클리니컬',v:{bg:'#F6F7F9',sf:'#FFFFFF',ink:'#0E1A2B',mu:'#4F5B6B',ln:'#DCE1E8',ac:'#1D3A82',ai:'#FFFFFF',so:'#E9EEF8',wr:'#B42318',wi:'#FFFFFF',r:'6px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'700'}},
@@ -3184,8 +3377,8 @@ B:{label:'B 에디토리얼',v:{bg:'#F3EEE4',sf:'#FBF8F2',ink:'#1E1A16',mu:'#625
 C:{label:'C 다크 랩',v:{bg:'#0F1412',sf:'#161D1A',ink:'#E4ECE7',mu:'#9AAAA2',ln:'#29342F',ac:'#7FD6A8',ai:'#0F1412',so:'#1E2824',wr:'#F0A35E',wi:'#14110D',r:'12px',hf:"'IBM Plex Sans KR',sans-serif",bf:"'IBM Plex Sans KR',sans-serif",hw:'700'}},
 E:{label:'E 블루+그린(이전 톤)',v:{bg:'#F4F7FB',sf:'#FFFFFF',ink:'#0B2545',mu:'#4A5A70',ln:'#D6DFEA',ac:'#0B4DA2',ai:'#FFFFFF',so:'#E3F1EA',gr:'#1E8A5A',wr:'#C0392B',wi:'#FFFFFF',r:'8px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'800'}}};
 const ROLES=[{id:'citizen',ko:'시민',en:'Citizen'},{id:'medic',ko:'의료진',en:'Clinician'},{id:'researcher',ko:'연구원',en:'Researcher'},{id:'admin',ko:'행정·정책',en:'Policy'}];
-const PRESET={citizen:[['emergency_guide'],['search_db'],['my_profile'],['report_form','product']],medic:[['clinical_protocol','acetaminophen'],['search_db'],['report_form','consult'],['stats_dashboard']],researcher:[['research_list'],['search_db'],['stats_dashboard'],['news_list']],admin:[['policy_brief'],['stats_dashboard'],['report_form','incident'],['news_list']]};
-const PURPOSES=[{ko:'중독이 의심돼요',d:'지금 해야 할 응급 대처',c:[['emergency_guide'],['search_db'],['report_form','incident']]},{ko:'제품 성분이 궁금해요',d:'생활용품 속 물질 확인',c:[['search_db'],['show_substance','mit'],['my_profile']]},{ko:'나쁜 제품 경험을 남길래요',d:'맞지 않았던 제품·성분 리포트',c:[['report_form','product'],['my_profile']]},{ko:'치료 지침이 필요해요',d:'의료진용 해독·검사 정보',c:[['clinical_protocol','methanol'],['clinical_protocol','acetaminophen'],['report_form','consult']]},{ko:'연구 자료를 찾아요',d:'논문·연구과제·데이터',c:[['research_list'],['stats_dashboard']]},{ko:'통계·정책 자료',d:'중독 사고 동향과 정책 브리프',c:[['policy_brief'],['stats_dashboard'],['news_list']]},{ko:'해외 운영 사례를 비교해요',d:'국가·의약품·화장품·수돗물 사례',c:[['open_hub','compare'],['open_hub','pharma'],['open_hub','water']]},{ko:'제품·성분 DB를 설계해요',d:'식별자·스키마·자원 탐색',c:[['open_hub','products'],['open_hub','res']]},{ko:'AI 안전성을 평가해요',d:'Tier·지표·레드팀',c:[['open_hub','tiers'],['open_hub','aieval'],['open_hub','redteam']]}];
+const PRESET={citizen:[['emergency_guide'],['product_guide'],['my_profile'],['report_form','product']],medic:[['needs_survey'],['open_hub','specimen'],['open_hub','kcase'],['report_form','consult']],researcher:[['refs',''],['open_hub','lit'],['open_hub','res'],['open_hub','methods']],admin:[['policy_brief'],['stats_dashboard'],['report_form','incident'],['news_list']]};
+const PURPOSES=[{ko:'중독이 의심돼요',d:'119 연결 안내와 센터에 사고 사례 신고',c:[['emergency_guide'],['search_db'],['report_form','incident']]},{ko:'제품 성분이 궁금해요',d:'독성물질 DB로 생활용품 속 성분 확인',c:[['search_db'],['show_substance','mit'],['my_profile']]},{ko:'나쁜 제품 경험을 남길래요',d:'맞지 않았던 제품·성분을 연구 자료로 남기기',c:[['report_form','product'],['my_profile']]},{ko:'치료 지침이 필요해요',d:'의료진용 정보 시안 · 검증 전 자료',c:[['clinical_protocol','methanol'],['clinical_protocol','acetaminophen'],['report_form','consult']]},{ko:'연구 자료를 찾아요',d:'센터가 모은 문헌·자료·사례의 원문 링크',c:[['refs',''],['open_hub','lit'],['open_hub','res']]},{ko:'통계·정책 자료',d:'중독 사고 동향(예시)과 정책 브리프',c:[['policy_brief'],['stats_dashboard'],['news_list']]},{ko:'해외 운영 사례를 비교해요',d:'국가·의약품·화장품·수돗물 사례',c:[['open_hub','compare'],['open_hub','pharma'],['open_hub','water']]},{ko:'제품·성분 DB를 설계해요',d:'식별자·스키마·자원 탐색',c:[['open_hub','products'],['open_hub','res']]},{ko:'AI 안전성을 평가해요',d:'Tier·지표·레드팀',c:[['open_hub','tiers'],['open_hub','aieval'],['open_hub','redteam']]}];
 const NEWS=[{tag:'공지',title:'2026년 하반기 시민 생활화학제품 노출 조사 참여자 모집',date:'2026.11.18'},{tag:'보도',title:'겨울철 일산화탄소 중독 예방 수칙 안내',date:'2026.11.10'},{tag:'세미나',title:'독성학 콜로키움: 생활 속 보존제와 피부 감작',date:'2026.10.29'},{tag:'공지',title:'독성물질 데이터베이스 API 시범 공개',date:'2026.10.15'},{tag:'보도',title:'가정용 세정제 혼합 사용 주의 캠페인',date:'2026.09.30'},{tag:'공지',title:'연구원(박사후과정) 채용 공고',date:'2026.09.12'}];
 const PAPERS=[{year:'2026',type:'논문',t:'research',title:'생활화학제품 보존제 노출과 피부 감작 반응의 상관 분석',venue:'예시 학술지 · 샘플'},{year:'2026',type:'연구과제',t:'project',title:'시민 참여형 유해물질 노출 리포트 플랫폼 구축',venue:'예시 연구과제 · 샘플'},{year:'2025',type:'논문',t:'research',title:'극성 유해물질의 고감도 분석법 개발',venue:'예시 학술지 · 샘플'},{year:'2025',type:'데이터',t:'data',title:'국내 중독 사고 원인물질 분류 데이터셋 v1',venue:'공개 데이터 · 샘플'},{year:'2024',type:'논문',t:'research',title:'실내 공기 중 폼알데하이드 노출 평가',venue:'예시 학술지 · 샘플'}];
 const HABITS=['아이와 함께 생활','반려동물','실내 흡연 없음','가스 보일러 사용','자주 염색·펌','민감성 피부','임신·수유 중','주 3회 이상 청소'];
@@ -3193,9 +3386,9 @@ const IND=[{id:'tce',name:'트리클로로에틸렌',cas:'79-01-6',industry:'금
 const AGENCIES=[['moel','고용노동부','작업환경·노출기준'],['kats','국가기술표준원','공산품 안전기준'],['me','환경부','화학물질 관리'],['kosha','안전보건공단','현장 기술 지원']];
 const PARTNERS=[{kicker:'학교 프로젝트',title:'숙명여자대학교',items:[['lab','방준석 교수 연구실','분석·독성 평가 담당'],['capstone','캡스톤·졸업 프로젝트','대체물질 탐색 과제'],['course','교과 연계 리서치','현장 데이터 분석 실습']]},{kicker:'국가 공산품 인증기관',title:'시험·인증 기관',items:[['ktl','한국산업기술시험원(KTL)','제품 안전성 시험'],['ktr','한국화학융합시험연구원(KTR)','화학 성분 분석·인증'],['kcl','한국건설생활환경시험연구원(KCL)','생활·건축 제품 시험']]},{kicker:'기업 연계',title:'산업 파트너',items:[['maker','해당 제품 제조사','공정·원료 개선 실증'],['alt','대체물질 공급사','저독성 원료 제공'],['site','측정 대상 사업장','개선 전후 재측정']]}];
 const sub=id=>SUBS.find(s=>s.id===id)||SUBS[0];
-const SMX={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트'],news:['공지사항','보도자료','세미나'],stats:['월별 동향','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
-SMX.rnd=['연구자 로그인','산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
-const PFAM=[{title:'세정·표백·물티슈',desc:'락스 등 염소계 표백제, 곰팡이 제거제, 일부 세정제·물티슈 보존제',ids:['naocl','mit']},{title:'자동차·연료·난방',desc:'자동차 워셔액, 연료, 보일러·난로 불완전연소',ids:['methanol','co']},{title:'의약품',desc:'해열진통제, 종합감기약',ids:['acetaminophen']},{title:'가구·건축자재',desc:'새 가구·접착제, 일부 건축자재',ids:['formaldehyde']},{title:'플라스틱·어린이용품',desc:'연질 PVC 제품, 일부 장난감·바닥재',ids:['dehp']},{title:'페인트·도자기·수입 화장품',desc:'오래된 페인트, 일부 수입 화장품·도자기',ids:['lead']}];
+const SMX={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사'],news:['공지사항','보도자료','세미나'],stats:['월별 동향','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
+SMX.rnd=['연구자 로그인','산업안전 데이터','학술정보 심화','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
+const PFAM=[{title:'세정·표백·소독',desc:'락스 등 염소계 표백제, 산소계 표백제, 곰팡이 제거제, 소독제, 일부 세정제·물티슈 보존제',ids:['naocl','h2o2','spc','bac','mit','cmit','cmitmit']},{title:'배수관·화장실 세정(산·알칼리)',desc:'배수관 세정제, 화장실 세정제, 녹 제거제',ids:['hcl','naoh','koh','h3po4','h2so4']},{title:'도료·신너·접착제·세척제',desc:'신너, 도료, 접착제, 페인트 박리제, 금속 세척제',ids:['toluene','xylene','acetone','mek','dcm','hexane','tce']},{title:'자동차·연료·난방',desc:'자동차 워셔액, 부동액, 연료, 보일러·난로 불완전연소, 휴대용 가스',ids:['methanol','eg','co','propane','butane']},{title:'방충제·방향제·향료',desc:'좀약, 방향제, 세정제 향료',ids:['naphthalene','pdcb','limonene']},{title:'플라스틱·어린이용품·가구',desc:'연질 PVC 제품, 일부 장난감·바닥재, 새 가구·접착제, 영수증 용지',ids:['dehp','dbp','bpa','formaldehyde']},{title:'페인트·도자기·수입 화장품·금속 제품',desc:'오래된 페인트, 일부 수입 화장품·도자기, 도금 제품',ids:['lead','hg','cd','ni']},{title:'의약품·담배',desc:'해열진통제, 종합감기약, 담배·전자담배 액상',ids:['acetaminophen','ibuprofen','aspirin','nicotine']}];
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const choOf=t=>Array.from(String(t)).map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
 const NEWSTAG=['공지','보도','세미나'];
@@ -3217,6 +3410,74 @@ const minN=(k,p,a)=>{if(!(p>0&&p<1&&a>0&&a<1))return null;let lo=k,hi=k+1;while(
 const fmtN=n=>n==null?'계산 불가':n.toLocaleString('en-US');
 class Component extends DCLogic{
 openHub(group,tab){const g=HUBG.find(x=>x.id===group)||HUBG[0];this.go('know',{hubGroup:g.id,hubTab:tab||g.tabs[0].id,xQ:'',xF:['all','all','all'],xMore:30,xSel:-1});}
+refSearch(q){const SRC=[['lit','문헌'],['res','자료'],['cases','사례'],['aiev','AI 근거']];const TAB={lit:'lit',res:'res',cases:'cases',aiev:'aievid'};
+const STOP=new Set(['관련','자료','논문','문헌','레퍼런스','참고문헌','링크','찾아줘','찾아','알려줘','알려','보여줘','대한','대해','있나요','있어요','좀','및','그리고','하는','위한','연구','주세요','해주세요']);
+const toks=Array.from(new Set(String(q||'').toLowerCase().split(/[\s,.;:/()\[\]·"'“”‘’?!]+/).map(w=>{const x=w.replace(/(으로|에서|에게|까지|부터|이나|이란|이라|라는|에는|에|은|는|이|가|을|를|의|와|과|도|로)$/,'');return x.length>=2?x:w}).filter(w=>w.length>=2&&!STOP.has(w))));
+const open=(k,xq)=>{const tb=HUBTAB[TAB[k]];this.go('know',{hubGroup:tb.gid,hubTab:tb.id,xQ:xq||'',xF:['all','all','all'],xMore:30,xSel:-1})};
+if(!toks.length)return{kicker:'REFERENCES',title:'레퍼런스·링크 찾기',body:'주제어를 입력하면 문헌 '+XD.lit.rows.length.toLocaleString('en-US')+'편, 자료 '+XD.res.rows.length+'건, 사례 '+XD.cases.rows.length+'건, AI 근거 '+XD.aiev.rows.length+'건에서 찾아 원문 링크를 모아 드립니다.',bullets:['예: QSAR 검증, 화장품 알레르기, 수돗물, 트리아지','검색 범위는 이 사이트에 담긴 조사 결과입니다'],links:[...SRC.map(([k,l])=>({label:HUBTAB[TAB[k]].label,meta:'연구 지식 · 탐색기 열기',href:'#',target:'',click:e=>{e.preventDefault();open(k,'')}})),{label:'독성정보제공시스템(Tox-Info) — 식품의약품안전평가원',meta:'외부 사이트 · 새 창',href:'https://www.nifds.go.kr/toxinfo/Index.do',target:'_blank',click:()=>{}}],cta:'문헌 탐색기 열기',go:()=>open('lit','')};
+let all=[];const df=toks.map(()=>0);let N=0;
+SRC.forEach(([k,lab])=>{XD[k].rows.forEach(r=>{N++;const t=(r.t||'').toLowerCase(),m=(r.m||'').toLowerCase();const body=(r.d||[]).map(x=>x[0]+' '+x[1]).join(' ').toLowerCase();const lv=toks.map((w,i)=>{const l=t.includes(w)?3:m.includes(w)?2:body.includes(w)?1:0;if(l)df[i]++;return l});const matched=lv.filter(Boolean).length;if(matched)all.push({k,lab,r,lv,matched})})});
+const idf=df.map(n=>Math.log(1+N/Math.max(1,n)));
+all.forEach(x=>{x.score=x.lv.reduce((a,l,i)=>a+l*idf[i],0)});
+all.sort((a,b)=>b.matched-a.matched||b.score-a.score);
+const mm=all.length?all[0].matched:0;const hits=mm>=2?all.filter(x=>x.matched>=2):all;
+const cnt={};SRC.forEach(([k])=>{cnt[k]=hits.filter(x=>x.k===k).length});
+let top=hits.slice(0,6);let padded=false;if(mm>=2&&top.length<4){const rest=all.filter(x=>x.matched<2).slice(0,6-top.length);top=top.concat(rest);padded=rest.length>0}
+const best=SRC.map(([k])=>k).sort((a,b)=>cnt[b]-cnt[a])[0];
+return{kicker:'REFERENCES · '+hits.length+'건 일치',title:'“'+String(q).trim()+'” 관련 레퍼런스',body:hits.length?(SRC.map(([k,l])=>l+' '+cnt[k]).join(' · ')+'. 상위 '+top.length+'건과 원문 링크입니다.'+(padded?' 일부 단어만 일치한 항목을 포함했습니다.':'')+' 근거 등급과 한계는 각 탐색기에서 확인하세요.'):'일치하는 항목이 없습니다. 영문 약어나 다른 단어로 다시 시도하세요.',bullets:[],links:top.map(x=>{const ok=/^https?:\/\//.test(x.r.u||'');return{label:x.r.t.length>90?x.r.t.slice(0,88)+'…':x.r.t,meta:x.lab+' · '+(x.r.m||'').slice(0,70)+(x.r.b?' · '+x.r.b:''),href:ok?x.r.u:'#',target:ok?'_blank':'',click:ok?(()=>{}):(e=>e.preventDefault())}}),cta:'탐색기에서 더 보기',go:()=>open(best,toks[0])};}
+svToggle(v){const s=this.state.sv;this.setState({sv:{...s,needs:s.needs.includes(v)?s.needs.filter(x=>x!==v):[...s.needs,v]},svErr:''})}
+svSubmit(e){e.preventDefault();const s=this.state.sv;if(!s.role||!s.needs.length){this.setState({svErr:'직군 하나와 필요한 정보 한 가지 이상을 선택해 주세요.'});return}
+const rec={time:new Date().toISOString(),role:s.role,needs:s.needs,note:(s.note||'').slice(0,1000)};let saved=false;try{const k='npcc_survey';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(rec);localStorage.setItem(k,JSON.stringify(arr));saved=true}catch(err){}
+this.setState({svDone:true,svSaved:saved,svErr:'',svJson:JSON.stringify(rec,null,2),svCopied:false})}
+surveyVals(){const s=this.state,v=s.sv;
+const ROLESV=['응급의학과','소아청소년과','내과·가정의학과','약사','간호사','기타 의료진'];
+const NEEDSV=['제품·성분 식별(라벨·바코드로 성분 확인)','독성 기전·임상 양상 요약(근거 등급 포함)','검사·모니터링 권고의 근거 문헌','해독제 보유·재고 정보','상담·전원(의뢰) 연계 정보','지역별 사고 동향·경보','사례 보고 방법·절차','소아·임신·고령 등 특수군 정보','혼합 노출·병용 정보','기타'];
+const chip=(label,on,pick)=>({label,on:on?'true':'false',pick,bg:on?'var(--ink)':'transparent',fg:on?'var(--bg)':'var(--ink)',border:on?'var(--ink)':'var(--ln)'});
+return{isSurvey:s.screen==='survey',svNotDone:!s.svDone,svDone:s.svDone,
+svRoleChips:ROLESV.map(r=>chip(r,v.role===r,()=>this.setState({sv:{...v,role:v.role===r?'':r},svErr:''}))),
+svNeedChips:NEEDSV.map(n=>chip(n,v.needs.includes(n),()=>this.svToggle(n))),
+svNote:v.note,onSvNote:e=>this.setState({sv:{...v,note:e.target.value}}),svSubmit:e=>this.svSubmit(e),svErr:s.svErr,svErrOn:!!s.svErr,
+svSavedMsg:s.svSaved?'응답을 이 브라우저에 저장했습니다. 아직 센터로 전송되지 않습니다.':'이 브라우저에서는 저장하지 못했습니다(저장소 사용 불가). 아래 내용을 복사해 두세요. 센터로 전송되지 않습니다.',
+svJson:s.svJson,svCopyLabel:s.svCopied?'복사했습니다':'응답 복사',
+svCopy:()=>{try{navigator.clipboard.writeText(s.svJson).then(()=>this.setState({svCopied:true}))}catch(e){}},
+svReset:()=>this.setState({svDone:false,sv:{role:'',needs:[],note:''},svErr:'',svJson:''}),goHomeFromSv:()=>this.go('home')};}
+memo(key,fn){this._m=this._m||{};if(!(key in this._m))this._m[key]=fn();return this._m[key]}
+refLink(x){const ok=/^https?:\/\//.test(x.r.u||'');return{label:x.r.t.length>90?x.r.t.slice(0,88)+'…':x.r.t,meta:x.lab+' · '+(x.r.m||'').slice(0,70)+(x.r.b?' · '+x.r.b:''),href:ok?x.r.u:'#',target:ok?'_blank':'',click:ok?(()=>{}):(e=>e.preventDefault())}}
+refsAny(tokens,o){o=o||{};const SRC=o.src||[['lit','문헌'],['res','자료'],['cases','사례'],['aiev','AI 근거']];
+const toks=Array.from(new Set((tokens||[]).map(x=>String(x||'').toLowerCase().trim()).filter(x=>x.length>=2)));if(!toks.length)return[];
+const esc=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const rx=toks.map(w=>/^[a-z0-9][a-z0-9 .\-\[\],()]*$/.test(w)?new RegExp('(^|[^a-z0-9])'+esc(w)+'([^a-z0-9]|$)'):null);
+const has=(txt,i)=>rx[i]?rx[i].test(txt):txt.includes(toks[i]);
+const all=[];const df=toks.map(()=>0);let N=0;
+SRC.forEach(([k,lab])=>{XD[k].rows.forEach(r=>{if(o.filter&&!o.filter(r,k))return;N++;r._t=r._t||(r.t||'').toLowerCase();r._m=r._m||(r.m||'').toLowerCase();r._h=r._h||(r.d||[]).map(x=>x[0]+' '+x[1]).join(' ').toLowerCase();
+const lv=toks.map((w,i)=>{const l=has(r._t,i)?3:has(r._m,i)?2:has(r._h,i)?1:0;if(l)df[i]++;return l});const matched=lv.filter(Boolean).length;if(matched)all.push({k,lab:o.labFn?o.labFn(r,lab):lab,r,lv,matched})})});
+const idf=df.map(n=>Math.log(1+N/Math.max(1,n)));all.forEach(x=>{x.score=x.lv.reduce((a,l,i)=>a+l*idf[i],0)});
+all.sort((a,b)=>b.matched-a.matched||b.score-a.score);
+return all.slice(0,o.n||6).map(x=>this.refLink(x))}
+acadVals(){const s=this.state;const it=s.screen==='rnd'?IND.find(x=>x.id===s.rndId):null;
+if(!it)return{acadFacts:[],acadTitle:'',acadTiles:[],acadLit:[],acadLitNote:'',acadKr:[],acadIntl:[],acadQs:[],acadExt:[],acadHasKr:false,acadHasIntl:false};
+return this.memo('acad:'+it.id,()=>{const syn=INDX[it.id]||[];const toks=[...syn,it.name,it.cas];
+const pctN=Math.round(it.m/it.l*100);const head=it.l-it.m;
+const tiles=[{k:'측정 평균 / 노출기준(TWA)',v:it.m+' / '+it.l+' '+it.u+' ('+pctN+'%)'},{k:head>=0?'기준까지 여유':'기준 초과분',v:Math.abs(head).toFixed(Math.abs(head)<1?2:1)+' '+it.u},{k:'측정 사업장',v:it.sites+'곳'},{k:'업종 · 공정',v:it.industry+' · '+it.process},{k:'CAS · 영문명',v:it.cas+' · '+(syn[0]||'')},{k:'관련 제품',v:it.prod}];
+const indLit=r=>r.k&&r.k[0]==='산업·직업';
+let lit=this.refsAny(toks,{src:[['lit','문헌']],filter:indLit,n:5,labFn:(r,l)=>r.k[0]});let note='이 물질이 제목·서지·요약에 나오는 산업·직업 분야 문헌입니다.';
+if(lit.length<5){const had=lit.length;const more=this.refsAny(toks,{src:[['lit','문헌']],filter:r=>!indLit(r),n:5-had,labFn:(r,l)=>r.k[0]});if(more.length){lit=lit.concat(more);note=had?'이 물질이 제목·서지·요약에 나오는 문헌입니다(산업·직업 분야 우선, 부족분은 다른 분야).':'산업·직업 분야에는 직접 일치하는 문헌이 없어, 체내 독성·검체 등 다른 분야에서 이 물질이 나오는 문헌을 보여 드립니다.'}}
+if(!lit.length){const top=XD.lit.rows.filter(indLit).map(r=>({r,c:parseInt((String(r.b).match(/\d+/)||[0])[0],10)})).sort((a,b)=>b.c-a.c).slice(0,5);lit=top.map(x=>this.refLink({r:x.r,lab:'문헌'}));note='이 물질과 직접 일치하는 문헌은 찾지 못해, 산업·직업 분야 인용 수 상위 문헌을 보여 드립니다.'}
+const rk={'확인':0,'부분':1,'미확인':2};const rkv=r=>{const v=rk[(r.k||[])[0]];return v===undefined?3:v};
+const pri=r=>/작업환경|노출기준|MSDS|물질안전|화학물질정보|특수건강진단|노출정보|Pocket|ICSC|IARC/.test(r.t)?0:1;const pick=(pred,n)=>XD.res.rows.filter(pred).sort((a,b)=>(pri(a)-pri(b))||((b.m.includes('직업')?1:0)-(a.m.includes('직업')?1:0))||(rkv(a)-rkv(b))).slice(0,n).map(r=>{const l=this.refLink({r,lab:'자료'});l.meta=(r.m||'').split(' · ').slice(0,2).join(' · ')+' · '+(r.k||[]).slice(0,2).join(' · ');return l});
+const kr=pick(r=>/South Korea/.test(r.m)&&/직업|산업화학물질/.test(r.m),6);const intl=pick(r=>!/South Korea/.test(r.m)&&/직업/.test(r.m),4);
+const x=SUBS.find(y=>y.cas===it.cas);
+const ext=[{label:'PubChem에서 CAS로 찾기',meta:'외부 사이트 · 새 창 · '+it.cas,href:'https://pubchem.ncbi.nlm.nih.gov/#query='+it.cas,target:'_blank',click:()=>{}},{label:'독성정보제공시스템(Tox-Info) — 식품의약품안전평가원',meta:'외부 사이트 · 새 창',href:'https://www.nifds.go.kr/toxinfo/Index.do',target:'_blank',click:()=>{}}];
+if(x)ext.unshift({label:x.ko+' 물질 상세 보기',meta:'이 사이트 · 독성물질 검색',href:'#',target:'',click:e=>{e.preventDefault();this.go('detail',{subId:x.id})}});
+const qs=['평균값 외에 기하평균·95백분위수·최고값을 함께 보고했는지 확인합니다. 평균만으로는 일부 사업장의 높은 노출이 가려질 수 있습니다.','노출기준(TWA)은 하루 8시간 평균 기준입니다. 단시간 고농도 작업(세척·박리·정비)은 별도 측정 자료가 필요한지 확인합니다.','검출한계 미만 값을 어떻게 처리했는지(0, 검출한계의 절반 등) 확인합니다. 처리 방식에 따라 평균이 달라집니다.','공정·직무별 노출군으로 나눠 비교하고, 같은 물질의 생물학적 모니터링 자료(요중 대사체 등)가 있는지 찾아봅니다. 지침값은 개인 진단 기준이 아닙니다.','표본이 적으면(이 예시는 사업장 '+it.sites+'곳) 평균과 초과 비율의 불확실성이 큽니다. 신뢰구간을 함께 확인합니다.'];
+const F=INDF[it.id]||{};const facts=[{k:'IARC 발암성 분류',v:F.iarc||'확인 필요'},{k:'주요 표적·건강영향',v:F.organ||'확인 필요'},{k:'생물학적 모니터링 지표(예)',v:F.bm||'확인 필요'},{k:'확인할 곳',v:'IARC Monographs, NIOSH Pocket Guide, KOSHA 물질안전보건자료(MSDS), 노출기준 고시'}];
+return{acadFacts:facts,acadTitle:'학술정보 심화 · '+it.name,acadTiles:tiles,acadLit:lit,acadLitNote:note,acadKr:kr,acadIntl:intl,acadHasKr:kr.length>0,acadHasIntl:intl.length>0,acadQs:qs,acadExt:ext}})}
+detailVals(){const s=this.state;if(s.screen!=='detail')return{detailRefs:[],detailHasRefs:false,detailExt:false,detailExtText:'',detailBigHas:false,detailBigRows:[],detailNote:'',detailKr:[],detailHasKr:false};const S=sub(s.subId);
+return this.memo('det:'+S.id,()=>{const toks=[S.en.toLowerCase().replace(/\s*\(.*\)/,''),S.ko.replace(/\(.*\)/,''),S.cas,...(S.syn||[])];const hub=this.refsAny(toks,{n:6});
+const refs=[...hub,...(S.cid?[{label:'PubChem 화합물 페이지 (CID '+S.cid+')',meta:'외부 사이트 · 새 창',href:'https://pubchem.ncbi.nlm.nih.gov/compound/'+S.cid,target:'_blank',click:()=>{}}]:[]),{label:'PubChem에서 CAS로 찾기',meta:'외부 사이트 · 새 창 · '+S.cas,href:'https://pubchem.ncbi.nlm.nih.gov/#query='+S.cas,target:'_blank',click:()=>{}},{label:'독성정보제공시스템(Tox-Info) — 식품의약품안전평가원',meta:'외부 사이트 · 새 창',href:'https://www.nifds.go.kr/toxinfo/Index.do',target:'_blank',click:()=>{}}];
+const rk={'확인':0,'부분':1,'미확인':2};const rkv=r=>{const v=rk[(r.k||[])[0]];return v===undefined?3:v};
+const kr=XD.res.rows.filter(r=>/South Korea/.test(r.m)&&/산업화학물질/.test(r.m)&&/화학물질|MSDS|물질안전/.test(r.t)).sort((a,b)=>rkv(a)-rkv(b)).slice(0,4).map(r=>{const l=this.refLink({r,lab:'자료'});l.meta=(r.m||'').split(' · ').slice(0,2).join(' · ')+' · '+(r.k||[]).slice(0,2).join(' · ');return l});
+const bigRows=S.big?[{k:'영문명',v:S.en},{k:'한글명 출처',v:KO_SRC[S.koSrc||'n']},...(S.koAlt?[{k:'다른 한글 표기',v:S.koAlt+' (AI 번역 · 미검증)'}]:[]),{k:'수록 출처',v:[S.fl.includes('K')?'KOSHA 물질안전보건자료 목록'+(S.kid?' (ID '+S.kid+')':''):'',S.fl.includes('P')?'PubChem'+(S.cid?' (CID '+S.cid+')':''):'',S.fl.includes('H')?'HSDB(PubChem 경유)':''].filter(Boolean).join(' · ')||'—'},...(S.h&&S.h.length?[{k:'GHS H코드',v:S.h.join(', ')+' — PubChem이 보여 주는 ECHA 분류·표시 신고 요약에서 신고자의 50% 이상이 보고한 H코드입니다. 법적 분류가 아니며, 해석은 원문을 확인한 뒤에 하세요.'}]:[]),{k:'수록 기준일',v:EXTDB.built||'—'}]:[];const extText=S.big?'이 물질은 공개 목록에서 가져온 식별 정보만 수록되어 있습니다. 독성·응급 대처 요약은 없습니다.'+(['r','a'].includes(S.koSrc)?' 한글명은 자동으로 만든 것이라 틀릴 수 있으니 CAS 번호와 영문명으로 확인하세요.':''):'이 물질은 식별 정보와 연구 자료 링크만 수록되어 있습니다. 독성·응급 대처 요약은 준비 중입니다. 이름·CAS는 체크섬 검증만 거쳤고 PubChem 대조는 아직 하지 않았습니다.';return{detailRefs:refs,detailHasRefs:true,detailExt:!!S.ext,detailExtText:extText,detailBigHas:!!S.big,detailBigRows:bigRows,detailNote:hub.length?'센터가 수집한 문헌·자료·사례 중 이 물질이 언급된 항목입니다. 링크는 원문이며 근거 등급과 한계는 각 자료에서 확인해야 합니다.':'센터가 수집한 문헌·자료·사례에서 이 물질이 언급된 항목을 찾지 못했습니다. 아래 외부 조회 링크를 이용하세요.',detailKr:kr,detailHasKr:kr.length>0}})}
 goSub(id,k){const s=this.state;
 if(id==='about')return this.go('about',{aboutSub:k});
 if(id==='news')return this.go('news',{newsSub:k});
@@ -3224,19 +3485,20 @@ if(id==='stats')return this.go('stats',{statsSub:k});
 if(id==='my'){if(k===3)return this.go('my',{mySub:-1,sendOpen:true});return this.go('my',{mySub:k});}
 if(id==='research')return this.go('research',{resTab:['research','project','data'][k]||'all'});
 if(id==='search'){if(k===1)return this.go('detail',{subId:s.subId||'methanol'});return this.go('search',{searchView:k===2?'product':'list'});}
+if(id==='report'&&k===3)return this.go('survey');
 if(id==='report')return this.go('report',{repKind:['incident','consult','product'][k]||'incident',repDone:false});
 if(id==='rnd')return this.rndStep(k);
 return this.go(id);}
 rndStep(k){const s=this.state;
-if(k===5)return this.go('admin');
+if(k===6)return this.go('admin');
 if(k===0)return this.go('rnd');
 if(!s.logged)return this.go('rnd',{rndPending:k,rndNote:'로그인하면 선택한 단계로 이동합니다.'});
 this.rndApply(k);}
 rndApply(k){const s=this.state;const need=k>=2&&!s.rndId;
-const extra={rndScroll:['','rnd-s1','rnd-s2','rnd-s3','rnd-s4'][k]||''};
-if(k===4&&!s.rndSent){extra.rndNote='4단계(공동 연구 연계)는 3단계에서 제안서를 제출한 뒤 열립니다.';extra.rndScroll=(need||!s.rndId)?'rnd-s2':'rnd-s3';}
+const extra={rndScroll:['','rnd-s1','rnd-acad','rnd-s2','rnd-s3','rnd-s4'][k]||''};
+if(k===5&&!s.rndSent){extra.rndNote='4단계(공동 연구 연계)는 3단계에서 제안서를 제출한 뒤 열립니다.';extra.rndScroll=(need||!s.rndId)?'rnd-s2':'rnd-s3';}
 this.go('rnd',extra);
-if(need||(k===4&&!s.rndId))this.rndRun(IND[0].id);}
+if(need||(k===5&&!s.rndId))this.rndRun(IND[0].id);}
 doScroll(){const id=this.state.rndScroll;if(!id||this.state.screen!=='rnd')return;const el=document.getElementById(id);if(!el)return;this.setState({rndScroll:''});try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 menuVals(){const s=this.state,scr=s.screen;const KEY=scr==='detail'?'search':scr;
 const DEF={about:{cur:s.aboutSub,all:false},news:{cur:s.newsSub,all:true},stats:{cur:s.statsSub,all:true},my:{cur:s.mySub,all:true},search:{cur:scr==='detail'?1:(s.searchView==='product'?2:0),all:false}}[KEY];
@@ -3250,7 +3512,7 @@ statsShowKpi:s.statsSub!==2,statsShowMonthly:s.statsSub<=0,statsShowCats:s.stats
 briefCards:['roadmap','governance','regulation','kcase'].map(id=>HUBTAB[id]).filter(Boolean).map(tb=>({group:tb.group,title:tb.label,lead:tb.lead,go:()=>this.openHub(tb.gid,tb.id)})),
 myShowPattern:s.mySub===-1||s.mySub===0,myShowAvoid:s.mySub===-1||s.mySub===1,myShowTimeline:s.mySub===-1||s.mySub===2,myShowWidget:s.mySub===-1||s.mySub===4,
 searchShowList:s.searchView!=='product',searchShowProduct:s.searchView==='product',
-pfams:PFAM.map(p=>({title:p.title,desc:p.desc,items:p.ids.map(id=>{const x=sub(id);return{name:x.ko,cas:x.cas,level:LV[x.lv],open:()=>this.go('detail',{subId:id})}})})),
+pfams:PFAM.map(p=>({title:p.title,desc:p.desc,items:p.ids.map(id=>{const x=sub(id);return{name:x.ko,cas:x.cas,level:LV[x.lv]||'식별 정보',open:()=>this.go('detail',{subId:id})}})})),
 rndNoteOn:!!s.rndNote,rndNoteMsg:s.rndNote};}
 idVals(){const s=this.state,v=(s.idIn||'').trim().replace(/\s+/g,'');let r;
 const g=gtinOk(v),c=casOk(v);
@@ -3300,15 +3562,16 @@ const fb={issues:[r>=1?`${it.industry} ${it.process} 공정 평균 노출이 기
 const done=a=>this.setState({rndLoading:false,rndAna:a,rndProposal:`[개선 제안] ${it.name}(CAS ${it.cas}) 노출 관리\n\n현황: ${it.industry} ${it.process} 공정, 평균 ${it.m} ${it.u} (기준 ${it.l} ${it.u}).\n\n문제점:\n- ${a.issues.join('\n- ')}\n\n제안:\n- ${a.directions.join('\n- ')}\n\n제출: 숙명여자대학교 독극성물질연구센터`});
 const p=`산업안전 데이터 분석가로서 다음 측정 결과를 분석하라. 물질 ${it.name}(CAS ${it.cas}), 업종 ${it.industry}, 공정 ${it.process}, 측정 평균 ${it.m}${it.u}, 노출기준 TWA ${it.l}${it.u}, 사업장 ${it.sites}곳, 관련 소비자 제품 ${it.prod}. JSON만 출력: {"issues":["문제점 3개, 각 한 문장"],"directions":["개선 방향 3개, 각 한 문장"],"basis":"근거 한 줄"}`;
 (async()=>{try{if(!window.claude||!window.claude.complete)throw 0;const o=await window.claude.complete(p);const j=JSON.parse(o.slice(o.indexOf('{'),o.lastIndexOf('}')+1));if(!j.issues)throw 0;done(j)}catch(e){setTimeout(()=>done(fb),700)}})();}
-state={xQ:'',xF:['all','all','all'],xMore:30,xSel:-1,hubGroup:'data',hubTab:'products',resQ:'',resEv:'all',resAcc:'all',resKr:false,resMore:30,genePanel:'A',geneSel:'CYP3A4',idIn:'4006381333931',ssP:'1',ssK:0,ssA:'5',ssVol:'99.4',ssShare:'10',rndId:null,rndLoading:false,rndAna:null,rndProposal:'',rndAg:['moel','kats'],rndSent:null,collab:null,partners:[],collabSent:false,indFilter:'all',tone:'D',frame:'auto',w:1280,lang:'ko',screen:'home',aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',bar:!/[?&]clean/.test((typeof location!=='undefined'&&location.search)||''),menuOpen:false,mode:'ai',role:null,query:'',loading:false,result:null,sq:'',cat:'전체',subId:'methanol',view:'citizen',repKind:'incident',rep:{},repText:'',repDone:false,repNo:'',resTab:'all',products:['주방 세제','초음파 가습기','헤어 염색약'],newProduct:'',habits:['아이와 함께 생활','가스 보일러 사용','민감성 피부'],avoids:[{name:'메틸이소티아졸리논(MIT)',reaction:'손등 접촉 피부염',date:'2026.08'}],timeline:[{date:'2026.08.14',kind:'제품 경험 리포트',title:'물티슈 사용 후 손 발진',status:'연구원 검토 완료 · MIT 함유 확인',dot:'#B42318'},{date:'2026.03.02',kind:'상담',title:'보일러 교체 후 두통 문의',status:'답변 완료',dot:'#4F5B6B'}],subsOn:{alert:true,widget:true,recall:false},sendOpen:false,copied:false,logged:false,queue:[{no:'R-26-1182',kind:'제품 경험',title:'곰팡이 제거제 사용 후 기침',date:'11.22',s:0},{no:'R-26-1179',kind:'중독 사고',title:'유아 세제 캡슐 섭취 의심',date:'11.21',s:1},{no:'R-26-1170',kind:'전문가 상담',title:'메탄올 노출 환자 해독 프로토콜',date:'11.19',s:2},{no:'R-26-1162',kind:'제품 경험',title:'수입 화장품 사용 후 발진',date:'11.17',s:1},{no:'R-26-1151',kind:'중독 사고',title:'캠핑 중 일산화탄소 노출',date:'11.12',s:2}]};
+state={xQ:'',xF:['all','all','all'],xMore:30,xSel:-1,hubGroup:'data',hubTab:'products',resQ:'',resEv:'all',resAcc:'all',resKr:false,resMore:30,genePanel:'A',geneSel:'CYP3A4',idIn:'4006381333931',ssP:'1',ssK:0,ssA:'5',ssVol:'99.4',ssShare:'10',rndId:null,rndLoading:false,rndAna:null,rndProposal:'',rndAg:['moel','kats'],rndSent:null,collab:null,partners:[],collabSent:false,indFilter:'all',tone:'D',frame:'auto',w:1280,lang:'ko',screen:'home',aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',subMore:24,sv:{role:'',needs:[],note:''},svDone:false,svSaved:false,svErr:'',svJson:'',svCopied:false,bar:!/[?&]clean/.test((typeof location!=='undefined'&&location.search)||''),menuOpen:false,mode:'ai',role:null,query:'',loading:false,result:null,sq:'',cat:'전체',subId:'methanol',view:'citizen',repKind:'incident',rep:{},repText:'',repDone:false,repNo:'',resTab:'all',products:['주방 세제','초음파 가습기','헤어 염색약'],newProduct:'',habits:['아이와 함께 생활','가스 보일러 사용','민감성 피부'],avoids:[{name:'메틸이소티아졸리논(MIT)',reaction:'손등 접촉 피부염',date:'2026.08'}],timeline:[{date:'2026.08.14',kind:'제품 경험 리포트',title:'물티슈 사용 후 손 발진',status:'연구원 검토 완료 · MIT 함유 확인',dot:'#B42318'},{date:'2026.03.02',kind:'상담',title:'보일러 교체 후 두통 문의',status:'답변 완료',dot:'#4F5B6B'}],subsOn:{alert:true,widget:true,recall:false},sendOpen:false,copied:false,logged:false,queue:[{no:'R-26-1182',kind:'제품 경험',title:'곰팡이 제거제 사용 후 기침',date:'11.22',s:0},{no:'R-26-1179',kind:'중독 사고',title:'유아 세제 캡슐 섭취 의심',date:'11.21',s:1},{no:'R-26-1170',kind:'전문가 상담',title:'메탄올 노출 환자 해독 프로토콜',date:'11.19',s:2},{no:'R-26-1162',kind:'제품 경험',title:'수입 화장품 사용 후 발진',date:'11.17',s:1},{no:'R-26-1151',kind:'중독 사고',title:'캠핑 중 일산화탄소 노출',date:'11.12',s:2}]};
 rootRef=React.createRef();
-componentDidMount(){this.onResize=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this.onResize);this.onResize();this.applyTone();}
+componentDidMount(){this.onResize=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this.onResize);this.onResize();this.applyTone();this.loadExtDb();}
+loadExtDb(){if(EXTDB.state!=='none')return;const done=j=>{mergeExtDb(j);this.forceUpdate()};try{if(window.NPCC_EXT_DB){done(window.NPCC_EXT_DB);return}}catch(e){}if(typeof fetch!=='function')return;EXTDB.state='loading';fetch('substances_ext.json',{cache:'no-cache'}).then(r=>r&&r.ok?r.json():Promise.reject(0)).then(done).catch(()=>{EXTDB.state='none';this.forceUpdate()});}
 componentWillUnmount(){window.removeEventListener('resize',this.onResize)}
 componentDidUpdate(){this.applyTone();this.doScroll()}
 applyTone(){const el=this.rootRef.current;if(!el)return;const t=this.props.tone&&!this._userTone?this.props.tone:this.state.tone;const v={gr:(TONES[t]||TONES.D).v.ac,...(TONES[t]||TONES.D).v};Object.entries(v).forEach(([k,val])=>el.style.setProperty('--'+k,val));}
-go(screen,extra){this.setState({screen,menuOpen:false,aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',...(extra||{})});try{window.scrollTo({top:0})}catch(e){}}
+go(screen,extra){this.setState({screen,menuOpen:false,aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',svDone:false,svErr:'',...(extra||{})});try{window.scrollTo({top:0})}catch(e){}}
 card(call){const [fn,arg]=call;const ko=this.state.lang;const warn=fn==='emergency_guide';
-const base={warn,bullets:[],go:()=>this.go('home')};let c;
+const base={warn,bullets:[],links:[],go:()=>this.go('home')};let c;
 if(fn==='emergency_guide')c={kicker:'EMERGENCY',title:'지금 위급하다면 119',body:'의식이 흐리거나 숨쉬기 힘들거나 경련이 있으면 바로 신고하세요.',bullets:['제품 용기·라벨을 챙기세요','억지로 토하게 하지 마세요','노출 시간과 양을 기록하세요'],cta:'중독 사고 신고',go:()=>this.go('report',{repKind:'incident',repDone:false})};
 else if(fn==='show_substance'){const s=sub(arg);c={kicker:'물질 정보 · CAS '+s.cas,title:s.ko,body:s.sym,bullets:[s.first],cta:'상세 보기',go:()=>this.go('detail',{subId:s.id,view:'citizen'})};}
 else if(fn==='clinical_protocol'){const s=sub(arg);c={kicker:'의료진용 프로토콜',title:s.ko,body:s.pro.tx,bullets:['검사: '+s.pro.test,'관찰: '+s.pro.obs],cta:'전문 정보 보기',go:()=>this.go('detail',{subId:s.id,view:'pro'})};}
@@ -3320,41 +3583,50 @@ else if(fn==='research_list')c={kicker:'RESEARCH',title:'연구 성과',body:'�
 else if(fn==='news_list')c={kicker:'NEWS',title:'공지·보도자료',body:NEWS[0].title,cta:'더 보기',go:()=>this.go('news')};
 else if(fn==='policy_brief')c={kicker:'POLICY BRIEF',title:'정책 브리프: 생활화학제품 노출',body:'보존제 감작 사례와 혼합 사용 사고가 늘고 있어 표시 기준 개선 근거를 정리했습니다(예시).',bullets:['지역별 접수 동향','원인 제품군 순위'],cta:'통계 보기',go:()=>this.go('stats')};
 else if(fn==='open_hub'){const tb=HUBTAB[arg]||HUBTAB.compare;c={kicker:'RESEARCH HUB · '+tb.group,title:tb.label,body:tb.lead,bullets:tb.pts.slice(0,2),cta:'연구 지식에서 보기',go:()=>this.openHub(tb.gid,tb.id)};}
+else if(fn==='refs')c=this.refSearch(arg||'');
+else if(fn==='needs_survey')c={kicker:'수요조사 · 시안',title:'의료정보 수요조사',body:'진료·상담 현장에서 어떤 정보가 필요한지 알려 주세요. 센터가 어떤 자료를 먼저 정리할지 정하는 데 씁니다.',bullets:['환자·보호자 개인정보와 의료기관명은 입력하지 마세요','응답은 아직 센터로 전송되지 않는 시안입니다'],cta:'수요조사 참여',go:()=>this.go('survey')};
+else if(fn==='product_guide')c={kicker:'PRODUCT GUIDE · 예시',title:'생활 속 제품, 성분으로 확인하기',body:'특정 브랜드나 제품은 추천하지 않습니다. 제품군별로 어떤 성분을 확인할지 안내합니다.',bullets:['전성분 표시에서 성분명이나 CAS 번호를 찾아 물질 검색에 입력해 보세요','맞지 않았던 성분은 내 생활 기록에 저장해 두고 새 제품과 비교하세요','락스 같은 염소계 제품은 산성 세정제와 섞어 쓰지 않습니다'],links:PFAM.map(p=>({label:p.title,meta:p.ids.map(id=>sub(id).ko).join(' · '),href:'#',target:'',click:e=>{e.preventDefault();this.go('search',{searchView:'product'})}})),cta:'제품군별 보기',go:()=>this.go('search',{searchView:'product'})};
 else return null;
-c={...base,...c};c.bg=warn?'var(--wr)':'var(--sf)';c.fg=warn?'var(--wi)':'var(--ink)';c.border=warn?'var(--wr)':'var(--ln)';return c;}
+c={...base,...c};c.bg=warn?'var(--wr)':'var(--sf)';c.fg=warn?'var(--wi)':'var(--ink)';c.border=warn?'var(--wr)':'var(--ln)';c.links=c.links||[];c.hasLinks=c.links.length>0;return c;}
 build(calls,summary){const cards=calls.map(c=>this.card(c)).filter(Boolean);this.setState({loading:false,result:{summary,calls:calls.map(([f,a])=>f+'('+(a?"'"+a+"'":'')+')'),cards}});}
-route(q){const s=q.toLowerCase();const hit=SUBS.find(x=>s.includes(x.ko.slice(0,2))||s.includes(x.en.toLowerCase())||(x.id==='naocl'&&/락스|표백/.test(s))||(x.id==='co'&&/보일러|번개탄|가스/.test(s))||(x.id==='acetaminophen'&&/타이레놀|진통제|해열/.test(s)));const calls=[];
+route(q){const s=q.toLowerCase();const bigM=x=>(x.ko.length>=3&&s.includes(x.ko.toLowerCase()))||(x.en.length>=4&&s.includes(x.en.toLowerCase()))||s.includes(x.cas)||(x.syn||[]).some(y=>String(y).length>=4&&s.includes(String(y).toLowerCase()));const fullM=x=>x.big?bigM(x):s.includes(x.ko.toLowerCase().replace(/\(.*\)/,''))||s.includes(x.en.toLowerCase().replace(/\s*\(.*\)/,''))||(x.syn||[]).some(y=>String(y).length>=3&&s.includes(String(y).toLowerCase()))||s.includes(x.cas);const full=SUBS.find(x=>!x.big&&fullM(x))||SUBS.filter(x=>x.big&&bigM(x)).sort((a,b)=>(b.ko.length+b.en.length)-(a.ko.length+a.en.length))[0];const hit=full&&!full.ext?full:(full?null:SUBS.filter(x=>!x.ext).find(x=>s.includes(x.ko.slice(0,2))||s.includes(x.en.toLowerCase())||(x.id==='naocl'&&/락스|표백/.test(s))||(x.id==='co'&&/보일러|번개탄|가스/.test(s))||(x.id==='acetaminophen'&&/타이레놀|진통제|해열/.test(s))));const calls=[];
 if(/마셨|먹었|삼켰|쓰러|숨|위급|응급|아이가/.test(s))calls.push(['emergency_guide']);
 if(hit)calls.push([this.state.role==='medic'?'clinical_protocol':'show_substance',hit.id]);
+const hit2=full&&full.ext?full:null;
+if(hit2)calls.push(['show_substance',hit2.id]);
 if(/리포트|맞지|발진|가려|제품/.test(s))calls.push(['report_form','product']);
 if(/통계|정책|동향/.test(s))calls.push(['stats_dashboard']);
 if(/논문|연구/.test(s))calls.push(['research_list']);
 const hubHits=[[/화장품/,'cosm'],[/수돗물|상수도/,'water'],[/생리대|세탁|생활용품 사례/,'daily'],[/바코드|gtin|식별자|제품 db|스키마/i,'products'],[/유전자|발현|내분비|내피/,'gene'],[/과소분류|안전성 평가|트리아지|ai 평가/i,'aieval'],[/예측|조기경보/,'pred'],[/규제|식약처|ai 기본법|의료기기/i,'regulation'],[/방법론|qsar|혼합물|병용/i,'methods'],[/문헌|논문 검색/,'lit'],[/레드팀|프롬프트 주입|거버넌스/,'redteam'],[/tier|단계별 검증|게이트/i,'tiers'],[/국가별|핫라인|센터 목록/,'countries'],[/해외|외국|oecd|운영 사례/i,'compare']].filter(([re])=>re.test(s)).slice(0,2);
 hubHits.forEach(([re,id])=>{if(calls.length<4)calls.push(['open_hub',id])});
-if(calls.length<2)calls.push(['search_db',hit?'':q]);return calls.slice(0,4);}
+const role=this.state.role;const ins=c=>{calls.splice(calls[0]&&calls[0][0]==='emergency_guide'?1:0,0,c)};
+if(role==='researcher'||/레퍼런스|참고문헌|문헌 찾|논문 찾|링크/.test(s)){ins(['refs',q]);for(let i=calls.length-1;i>=0;i--)if(calls[i][0]==='research_list')calls.splice(i,1)}
+if(role==='medic'&&/수요|설문|조사|필요한 정보/.test(s))ins(['needs_survey']);
+if(/추천|대체|성분표|고르|고를/.test(s)||(role==='citizen'&&/제품|성분/.test(s)))calls.push(['product_guide']);
+if(calls.length<2)calls.push(['search_db',(hit||hit2)?'':q]);return calls.slice(0,4);}
 async ask(q){const role=ROLES.find(r=>r.id===this.state.role);this.setState({loading:true,result:null});
 const prompt=`당신은 숙명여자대학교 독극성물질연구센터 홈페이지의 UI 라우터다. 사용자 역할: ${role?role.ko:'미지정'}. 질문: "${q}".
-사용 가능한 함수: emergency_guide(), show_substance(id), clinical_protocol(id), search_db(query), report_form(kind: incident|consult|product), my_profile(), stats_dashboard(), research_list(), news_list(), policy_brief(), open_hub(tab: ${Object.keys(HUBTAB).join('|')}).
-id는 다음 중 하나: ${SUBS.map(s=>s.id+'='+s.ko).join(', ')}.
+사용 가능한 함수: emergency_guide(), show_substance(id), clinical_protocol(id), search_db(query), report_form(kind: incident|consult|product), my_profile(), stats_dashboard(), research_list(), news_list(), policy_brief(), refs(query: 문헌·자료·사례 레퍼런스 검색), needs_survey(), product_guide(), open_hub(tab: ${Object.keys(HUBTAB).join('|')}).
+id는 다음 중 하나: ${SUBS.filter(s=>!s.big).map(s=>s.id+'='+s.ko).join(', ')}.
 위급 가능성이 있으면 emergency_guide를 첫 번째로. 의료진이면 clinical_protocol 우선. 최대 4개.
 JSON만 출력: {"summary":"사용자에게 주는 한두 문장 한국어 답변","calls":[["fn","arg"]]}`;
 try{if(!window.claude||!window.claude.complete)throw 0;const out=await window.claude.complete(prompt);const j=JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1));this.build((j.calls||[]).map(c=>Array.isArray(c)?c:[c.fn,c.arg]),j.summary||'');}
 catch(e){const calls=this.route(q);this.build(calls,calls[0][0]==='emergency_guide'?'위급할 수 있는 상황입니다. 먼저 119에 연락하고, 아래 정보를 확인하세요.':'질문과 관련된 기능을 모아 화면을 구성했습니다.');}}
-pickRole(id){const r=ROLES.find(x=>x.id===id);this.setState({role:id});this.build(PRESET[id],r.ko+' 기준으로 홈 화면을 재구성했습니다. 궁금한 것을 입력하면 더 좁혀 드립니다.');}
+pickRole(id){const r=ROLES.find(x=>x.id===id);const MSG={citizen:'시민 기준으로 구성했습니다. 응급 안내, 제품·성분 확인 방법, 내 생활 기록을 모았습니다. 브랜드·제품 추천은 하지 않습니다.',medic:'의료진 기준으로 구성했습니다. 의료정보 수요조사에 참여하고 검체·한국 사례 자료를 확인하세요.',researcher:'연구원 기준으로 구성했습니다. 주제어를 입력하면 문헌·자료·사례의 레퍼런스와 원문 링크를 모아 드립니다.'};this.setState({role:id});this.build(PRESET[id],MSG[id]||(r.ko+' 기준으로 홈 화면을 재구성했습니다. 궁금한 것을 입력하면 더 좁혀 드립니다.'));}
 renderVals(){const s=this.state,L=s.lang,t=T[L];const tone=this.props.tone&&!this._userTone?this.props.tone:s.tone;
 const isMobile=s.frame==='mobile'||(s.frame==='auto'&&s.w<1180);
 const navIds=['about','research','know','search','report','news','stats','my'];
-const SM={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트'],news:['공지사항','보도자료','세미나'],stats:['월별 동향','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
-SM.rnd=['연구자 로그인','산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
+const SM={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사'],news:['공지사항','보도자료','세미나'],stats:['월별 동향','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
+SM.rnd=['연구자 로그인','산업안전 데이터','학술정보 심화','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
 const sitemap=[...navIds.filter(id=>id!=='know'),'rnd'].map(id=>({label:id==='rnd'?(L==='ko'?'R&D (연구자)':'R&D (Researchers)'):t[id],items:SM[id].map((l,k)=>({label:l,go:()=>this.goSub(id,k)})),itemsText:SM[id].join(' · '),go:()=>this.go(id)})).concat(HUBG.map(g=>({label:L==='ko'?g.label.ko:g.label.en,items:g.tabs.map(x=>({label:x.label,go:()=>this.openHub(g.id,x.id)})),itemsText:g.tabs.map(x=>x.label).join(' · '),go:()=>this.openHub(g.id)})));
 const scr=s.screen;const S=sub(s.subId);
-const filtered=SUBS.filter(x=>(s.cat==='전체'||x.cat===s.cat)&&(!s.sq||(x.ko+x.en+x.cas+x.products).toLowerCase().includes(s.sq.toLowerCase())||(/^[ㄱ-ㅎ]+$/.test(s.sq.trim())&&choOf(x.ko).includes(s.sq.trim()))));
+const nkq=s.sq?nk(s.sq):'';const casQ=/^\d{2,7}-\d{2}-\d$/.test((s.sq||'').trim())?s.sq.trim():'';const filtered=SUBS.filter(x=>(s.cat==='전체'||x.cat===s.cat)&&(casQ?x.cas===casQ:!s.sq||(x.ko+x.en+x.cas+x.products+(x.syn||[]).join(' ')).toLowerCase().includes(s.sq.toLowerCase())||(nkq&&(x._k||(x._k=nk(x.ko+' '+x.en+' '+(x.syn||[]).join(' ')))).includes(nkq))||(/^[ㄱ-ㅎ]+$/.test(s.sq.trim())&&choOf(x.ko).includes(s.sq.trim()))));
 const lvC=lv=>lv===3?['var(--wr)','var(--wi)']:lv===2?['var(--so)','var(--ink)']:['var(--bg)','var(--mu)'];
 const repMeta={incident:{label:'중독 사고 신고',desc:'노출된 사람의 상태가 위급하면 이 양식 대신 119에 먼저 연락하세요.',f:[['who','노출된 사람','예: 만 3세 아동'],['what','원인 제품·물질','예: 락스, 세제 캡슐'],['when','노출 시각','예: 오늘 오후 2시경'],['contact','연락처','010-0000-0000']]},consult:{label:'전문가 상담',desc:'의료기관·행정기관 대상 독성 자문 요청입니다.',f:[['org','소속 기관','예: ○○병원 응급의학과'],['what','관련 물질','예: 메탄올'],['contact','회신 연락처','이메일 또는 전화']]},product:{label:'나쁜 제품 경험 리포트',desc:'맞지 않았던 제품과 증상을 남기면 연구 자료로 활용되고 내 생활 기록에도 저장됩니다.',f:[['product','제품명·브랜드','예: ○○ 물티슈'],['what','의심 성분 (알면)','예: MIT'],['when','사용 시기','예: 2026년 11월'],['symptom','증상','예: 손등 발진']]}};
 const rm=repMeta[s.repKind];
 const shareObj={source:'sookmyung-toxcenter',version:'0.1',updated:'2026-11-24',lifestyle:{products:s.products,habits:s.habits},avoid_ingredients:s.avoids.map(a=>({name:a.name,reaction:a.reaction,since:a.date})),reports:s.timeline.map(x=>({date:x.date,type:x.kind,title:x.title})),...(scr==='detail'?{substance:{name:S.ko,cas:S.cas,first_aid:S.first,symptoms:S.sym}}:{})};
 const statusC=[['접수','var(--wr)','var(--wi)'],['검토 중','var(--so)','var(--ink)'],['완료','var(--bg)','var(--mu)']];
-const exQ=L==='ko'?['아이가 락스를 조금 마신 것 같아요','메탄올 중독 환자 해독 프로토콜','물티슈 쓰고 손에 발진이 났어요','최근 중독 사고 통계와 정책 자료']:['My child swallowed some bleach','Methanol antidote protocol','Rash after using wet wipes','Recent poisoning statistics'];
+const exQ=L==='ko'?['벤젠 관련 문헌과 원문 링크','화장품·수돗물 해외 운영 사례 비교','물티슈 쓰고 손에 발진이 났어요','아이가 락스를 조금 마신 것 같아요']:['Literature and source links on benzene','Overseas cosmetics and tap-water cases','Rash after using wet wipes','My child swallowed some bleach'];
 return{...this.hubVals(),isKnow:scr==='know',t,rootRef:this.rootRef,frameW:s.frame==='mobile'?'400px':'100%',notMobile:!isMobile,
 tones:Object.entries(TONES).map(([k,v])=>({label:v.label,pick:()=>{this._userTone=true;this.setState({tone:k})},bg:tone===k?'#E8E9EC':'transparent',fg:tone===k?'#08304A':'#E8E9EC'})),
 frames:[['auto','반응형'],['mobile','모바일 400px']].map(([k,l])=>({label:l,pick:()=>this.setState({frame:k,menuOpen:false}),bg:s.frame===k?'#E8E9EC':'transparent',fg:s.frame===k?'#08304A':'#E8E9EC'})),
@@ -3362,7 +3634,7 @@ nav:navIds.map(id=>({label:t[id],go:()=>this.go(id),color:scr===id||(id==='searc
 toggleLang:()=>this.setState({lang:L==='ko'?'en':'ko'}),toggleMenu:()=>this.setState({menuOpen:!s.menuOpen}),menuOpen:s.menuOpen,sitemap,
 goHome:()=>this.go('home'),goSearch:()=>this.go('search'),goMy:()=>this.go('my'),goNews:()=>this.go('news'),goAdmin:()=>this.go('admin'),goRnd:()=>this.go('rnd'),rndBtn:s.logged?(L==='ko'?'R&D 연구실':'R&D Lab'):(L==='ko'?'R&D 연구자 로그인':'R&D Login'),rndBtnBg:s.logged?'var(--gr)':'transparent',rndBtnFg:s.logged?'#FFFFFF':'var(--gr)',goReportProduct:()=>this.go('report',{repKind:'product',repDone:false}),
 isHome:scr==='home',isAbout:scr==='about',isResearch:scr==='research',isSearch:scr==='search',isDetail:scr==='detail',isReport:scr==='report',isNews:scr==='news',isStats:scr==='stats',isMy:scr==='my',isAdmin:scr==='admin',
-modes:[['ai',L==='ko'?'AI 맞춤 구성':'AI-arranged',L==='ko'?'역할·질문으로 화면 재구성':'Rebuild by role or question'],['purpose',L==='ko'?'목적으로 찾기':'By purpose',L==='ko'?'하려는 일을 고르세요':'Choose what you need'],['all',L==='ko'?'홈페이지 전체 보기':'Full view',L==='ko'?'AI 없이 모든 메뉴':'All menus, no AI']].map(([k,l,d])=>({label:l,desc:d,pick:()=>this.setState({mode:k}),color:s.mode===k?'var(--ink)':'var(--mu)',line:s.mode===k?'var(--gr)':'transparent'})),
+modes:[['ai',L==='ko'?'AI 맞춤 구성':'AI-arranged',L==='ko'?'역할이나 질문에 맞춰 센터 자료를 모아 보여 줍니다':'Gathers center materials for your role or question'],['purpose',L==='ko'?'목적으로 찾기':'By purpose',L==='ko'?'연구 자료·물질 검색·신고 등 하려는 일로 찾기':'Find by task: research, substance search, reporting'],['all',L==='ko'?'홈페이지 전체 보기':'Full view',L==='ko'?'센터 소개·연구·물질 검색·R&D 전체 메뉴':'All center menus: about, research, substances, R&D']].map(([k,l,d])=>({label:l,desc:d,pick:()=>this.setState({mode:k}),color:s.mode===k?'var(--ink)':'var(--mu)',line:s.mode===k?'var(--gr)':'transparent'})),
 modeAi:s.mode==='ai',modePurpose:s.mode==='purpose',modeAll:s.mode==='all',
 roles:ROLES.map(r=>({label:r[L],pick:()=>this.pickRole(r.id),bg:s.role===r.id?'var(--ink)':'transparent',fg:s.role===r.id?'var(--bg)':'var(--ink)',border:s.role===r.id?'var(--ink)':'var(--ln)'})),
 query:s.query,onQuery:e=>this.setState({query:e.target.value}),submitAsk:e=>{e.preventDefault();if(s.query.trim())this.ask(s.query.trim())},
@@ -3373,11 +3645,11 @@ newsTop:NEWS.slice(0,3),newsAll:NEWS,
 areas:[{no:'01',title:'생활화학제품 위해성 평가',desc:'세정제·보존제 등 생활 속 노출 물질의 독성 평가'},{no:'02',title:'극성 유해물질 분석',desc:'고극성 물질의 검출·정량 분석법 연구'},{no:'03',title:'시민 참여형 노출 데이터',desc:'시민 리포트 기반 노출 사례 수집과 공개'}],
 resTabs:[['all','전체'],['research','논문'],['project','연구과제'],['data','데이터']].map(([k,l])=>({label:l,pick:()=>this.setState({resTab:k}),bg:s.resTab===k?'var(--ink)':'transparent',fg:s.resTab===k?'var(--bg)':'var(--ink)'})),
 papers:PAPERS.filter(p=>s.resTab==='all'||p.t===s.resTab),
-sq:s.sq,onSq:e=>this.setState({sq:e.target.value}),
-catChips:['전체',...new Set(SUBS.map(x=>x.cat))].map(c=>({label:c,pick:()=>this.setState({cat:c}),bg:s.cat===c?'var(--ink)':'transparent',fg:s.cat===c?'var(--bg)':'var(--ink)'})),
+sq:s.sq,onSq:e=>this.setState({sq:e.target.value,subMore:24}),
+catChips:['전체',...new Set(SUBS.map(x=>x.cat))].map(c=>({label:c,pick:()=>this.setState({cat:c,subMore:24}),bg:s.cat===c?'var(--ink)':'transparent',fg:s.cat===c?'var(--bg)':'var(--ink)'})),
 resultCount:filtered.length+(L==='ko'?'개 물질':' substances'),
-subList:filtered.map(x=>{const [b,f]=lvC(x.lv);return{name:L==='ko'?x.ko:x.en,cat:x.cat,cas:x.cas,products:x.products,level:LV[x.lv],lvBg:b,lvFg:f,open:()=>this.go('detail',{subId:x.id})}}),
-sub:{...S,name:L==='ko'?S.ko:S.en},
+subHasMore:filtered.length>s.subMore,subMoreGo:()=>this.setState({subMore:s.subMore+24}),subMoreLabel:'더 보기 ('+Math.min(24,filtered.length-s.subMore)+'개 더, 전체 '+filtered.length+'개)',dbNote:'요약이 있는 시안 물질 '+CORE_S+'종과, 식별 정보·연구 자료 링크만 있는 물질 '+CORE_X+'종'+(EXTDB.n?'에 더해, 공개 목록('+[EXTDB.fl.includes('K')?'KOSHA':'',EXTDB.fl.includes('P')?'PubChem':'',EXTDB.fl.includes('H')?'HSDB':''].filter(Boolean).join('·')+')에서 가져온 식별 정보 '+EXTDB.n.toLocaleString('en-US')+'종이 수록되어 있습니다. 한글명이 자동 변환·번역인 항목은 상세 화면에 표시되어 있고 미검증입니다.':'이 수록되어 있습니다.'+(EXTDB.state==='loading'?' 확장 목록을 불러오는 중입니다.':'')),subList:filtered.slice(0,s.subMore).map(x=>{const [b,f]=lvC(x.lv);return{name:L==='ko'?x.ko:x.en,cat:x.cat,cas:x.cas,products:x.big?(x.ko!==x.en?(L==='ko'?x.en:x.ko):''):x.products,level:LV[x.lv]||'식별 정보',lvBg:b,lvFg:f,open:()=>this.go('detail',{subId:x.id})}}),
+sub:{...S,name:L==='ko'?S.ko:S.en,products:S.big?'수록된 정보가 없습니다.':S.products},
 viewTabs:[['citizen','시민용 정보'],['pro','전문가용 정보']].map(([k,l])=>({label:l,pick:()=>this.setState({view:k}),color:s.view===k?'var(--ink)':'var(--mu)',line:s.view===k?'var(--ac)':'transparent'})),
 viewCitizen:s.view==='citizen',viewPro:s.view==='pro',
 proRows:[{k:'독성 기전',v:S.pro.tox},{k:'권장 검사',v:S.pro.test},{k:'치료·해독',v:S.pro.tx},{k:'관찰 포인트',v:S.pro.obs},{k:'노출 경로',v:S.route}],
@@ -3403,7 +3675,7 @@ subs:[['alert','성분 경고 알림','등록한 제품에서 맞지 않는 성�
 widgetMsg:s.subsOn.widget?(s.habits.includes('가스 보일러 사용')?'난방 시작 전 보일러 배기관을 점검하세요':'세정제는 섞지 말고 단독으로 사용하세요'):'위젯이 꺼져 있습니다',
 notLogged:!s.logged,logged:s.logged,doLogin:e=>{e.preventDefault();const pend=s.screen==='rnd'?s.rndPending:null;this.setState({logged:true,rndPending:null,rndNote:''});if(pend!==null&&pend!==undefined)this.rndApply(pend)},doLogout:()=>this.setState({logged:false}),
 queue:s.queue.map((q,i)=>({...q,status:statusC[q.s][0],bg:statusC[q.s][1],fg:statusC[q.s][2],cycle:()=>this.setState({queue:s.queue.map((x,j)=>j===i?{...x,s:(x.s+1)%3}:x)})})),
-sendOpen:s.sendOpen,isRnd:scr==='rnd',...this.rndVals(),...this.menuVals()};}
+sendOpen:s.sendOpen,isRnd:scr==='rnd',...this.rndVals(),...this.menuVals(),...this.surveyVals(),...this.acadVals(),...this.detailVals()};}
 rndVals(){const s=this.state;const it=IND.find(x=>x.id===s.rndId);const stage=!s.rndId?1:s.rndLoading||!s.rndAna?2:!s.rndSent?3:!s.collabSent?4:5;
 const rows=IND.map(x=>({...x,r:x.m/x.l})).filter(x=>s.indFilter==='all'||(s.indFilter==='over'?x.r>=1:x.r>=.7)).sort((a,b)=>b.r-a.r);
 const allP=PARTNERS.flatMap(g=>g.items);
