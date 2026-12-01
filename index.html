@@ -3279,6 +3279,115 @@ input,textarea,select,button{font:inherit;color:inherit}
           </sc-if>
         </section>
       </sc-if>
+      <sc-if value="{{ isSymptom }}" hint-placeholder-val="{{ false }}">
+        <section style="padding:48px 0;display:flex;flex-direction:column;gap:20px;max-width:900px">
+          <span style="font-size:13px;font-weight:700;color:var(--ac)">RESEARCH PROTOTYPE · SYMPTOM AND EXPOSURE CLUES</span>
+          <h1 style="margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(28px,4vw,40px)">증상·노출 단서 점검</h1>
+          <p style="margin:0;font-size:16px;color:var(--mu)">증상과 복용·노출 이력을 고르면, 문헌에 기술된 중독 유형의 단서와 확인 질문, 근거 자료 링크를 보여 드립니다. 진단 도구가 아니며, 어떤 입력에도 ‘중독이 아니다’ 또는 ‘안전하다’는 결론을 내리지 않습니다.</p>
+          <div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">연구용 프로토타입이며 의료 전문가 검토 전입니다. 치료·용량·응급 처치는 안내하지 않습니다. 입력한 내용은 이 브라우저 안에서만 처리되고 저장되거나 전송되지 않습니다. 응급이거나 판단이 어렵다면 검색보다 먼저 119에 연락하세요.</div>
+          <nav aria-label="점검 종류" style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ syTabs }}" as="stb" hint-placeholder-count="3">
+              <button onClick="{{ stb.pick }}" aria-current="{{ stb.cur }}" style="border:1px solid {{ stb.bd }};background:{{ stb.bg }};color:{{ stb.fg }};border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer">{{ stb.label }}</button>
+            </sc-for>
+          </nav>
+          <sc-if value="{{ syShowSym }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <sc-if value="{{ syRed }}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="background:var(--wr);color:var(--wi);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+                  <span style="font-weight:800;font-size:18px">지금은 119에 먼저 연락하세요</span>
+                  <span style="font-size:15px">{{ syRedText }}. 아래 결과를 읽는 것보다 연락이 먼저입니다. 가능하면 복용한 약이나 제품의 용기·라벨을 챙기세요.</span>
+                  <a href="tel:119" style="align-self:flex-start;background:var(--wi);color:var(--wr);border-radius:var(--r);padding:10px 18px;font-weight:700;text-decoration:none">119 전화하기</a>
+                </div>
+              </sc-if>
+              <sc-if value="{{ syUrgent }}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="background:var(--wr);color:var(--wi);border-radius:var(--r);padding:16px 18px;font-size:15px">시야 이상과 출처가 불분명한 술·공업용 알코올 노출이 함께 입력되었습니다. 문헌에 따르면 메탄올 중독은 영구적인 시력 손상을 남길 수 있고, 빨리 진단·치료받으면 회복하는 경우가 많습니다. 지금 119 또는 응급실에 연락하세요.</div>
+              </sc-if>
+              <sc-for list="{{ syGroups }}" as="sg" hint-placeholder-count="6">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <span style="font-weight:700;font-size:15px">{{ sg.label }}</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ sg.chips }}" as="sc" hint-placeholder-count="4">
+                      <button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="border:1px solid {{ sc.border }};background:{{ sc.bg }};color:{{ sc.fg }};border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;text-align:left">{{ sc.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-weight:700;font-size:15px">복용·노출 이력</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ syExChips }}" as="ec" hint-placeholder-count="8">
+                    <button type="button" onClick="{{ ec.pick }}" aria-pressed="{{ ec.on }}" style="border:1px solid {{ ec.border }};background:{{ ec.bg }};color:{{ ec.fg }};border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;text-align:left">{{ ec.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button type="button" onClick="{{ syClear }}" style="border:1px solid var(--ln);background:transparent;border-radius:var(--r);padding:10px 16px;cursor:pointer">입력 지우기</button>
+                <button type="button" onClick="{{ syCopy }}" style="border:0;background:var(--ac);color:var(--ai);border-radius:var(--r);padding:10px 16px;font-weight:700;cursor:pointer">{{ syCopyLabel }}</button>
+              </div>
+              <sc-if value="{{ syHasInput }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <span style="font-family:var(--hf);font-weight:var(--hw);font-size:22px">문헌에 기술된 단서 (진단 아님)</span>
+                  <sc-for list="{{ syCards }}" as="pc" hint-placeholder-count="2">
+                    <article style="border:1px solid {{ pc.bd }};background:var(--sf);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px">
+                      <span style="font-size:12px;font-weight:700;color:var(--ac)">{{ pc.tag }}</span>
+                      <span style="font-family:var(--hf);font-weight:var(--hw);font-size:20px">{{ pc.title }}</span>
+                      <span style="font-size:14px;color:var(--mu)">겹친 입력: {{ pc.matched }}</span>
+                      <p style="margin:0;font-size:15px">{{ pc.why }}</p>
+                      <sc-if value="{{ pc.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:var(--mu)">{{ pc.note }}</p></sc-if>
+                      <span style="font-weight:700;font-size:14px">확인해 볼 질문</span>
+                      <div style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+                        <sc-for list="{{ pc.asks }}" as="ak"><span>· {{ ak.t }}</span></sc-for>
+                      </div>
+                      <span style="font-weight:700;font-size:14px">근거 자료</span>
+                      <div style="display:flex;flex-direction:column;gap:4px;font-size:14px"><sc-for list="{{ pc.src }}" as="sr"><a href="{{ sr.u }}" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">{{ sr.t }} ↗</a></sc-for></div>
+                    </article>
+                  </sc-for>
+                  <sc-if value="{{ syNoMatch }}" hint-placeholder-val="{{ false }}"><div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">입력과 겹치는 단서가 이 도구에 없습니다. 이것은 중독이 아니라는 뜻이 아닙니다. 증상이 늦게 나타나는 중독도 있고, 이 도구에 없는 물질과 상황이 많습니다. 걱정되면 119나 응급실, 독성물질 중독 상담을 이용하세요.</div></sc-if>
+                </div>
+              </sc-if>
+              <div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">이 도구에 없는 물질·상황이 많고, 결과가 없거나 약해도 중독이 아니라는 뜻이 아닙니다. 같은 증상은 흔한 질환에서도 나타납니다. 결과는 진단이 아니라 상담 시 확인할 질문을 정리하는 용도입니다.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ syShowInt }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <p style="margin:0;font-size:15px;color:var(--mu)">두 가지 이상을 고르면, 공식 라벨 예시와 문헌에서 해당 조합에 대해 적은 내용을 보여 줍니다. 복용량을 판단하거나 ‘괜찮다’고 말해 주지 않습니다. 미국 FDA 허가 라벨(DailyMed) 예시이며 국내 허가사항과 다를 수 있으니 국내 제품은 식약처 의약품안전나라(nedrug.mfds.go.kr)나 약사에게 확인하세요.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ inChips }}" as="ic" hint-placeholder-count="8">
+                  <button type="button" onClick="{{ ic.pick }}" aria-pressed="{{ ic.on }}" style="border:1px solid {{ ic.border }};background:{{ ic.bg }};color:{{ ic.fg }};border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px">{{ ic.label }}</button>
+                </sc-for>
+              </div>
+              <div><button type="button" onClick="{{ inClear }}" style="border:1px solid var(--ln);background:transparent;border-radius:var(--r);padding:10px 16px;cursor:pointer">선택 지우기</button></div>
+              <sc-if value="{{ inOne }}" hint-placeholder-val="{{ false }}"><div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">두 가지 이상을 선택하세요.</div></sc-if>
+              <sc-if value="{{ inCns }}" hint-placeholder-val="{{ false }}"><div role="alert" style="background:var(--wr);color:var(--wi);border-radius:var(--r);padding:14px 18px;font-size:15px">많이 먹었거나 졸림이 심하거나 숨이 느려졌거나 의식이 흐리면 검색하지 말고 바로 119에 연락하세요.</div></sc-if>
+              <sc-for list="{{ inCards }}" as="ip" hint-placeholder-count="1">
+                <article style="border:1px solid var(--ln);background:var(--sf);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px">
+                  <span style="font-family:var(--hf);font-weight:var(--hw);font-size:20px">{{ ip.title }}</span>
+                  <p style="margin:0;font-size:15px">{{ ip.body }}</p>
+                  <sc-if value="{{ ip.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:var(--mu)">{{ ip.note }}</p></sc-if>
+                  <span style="font-weight:700;font-size:14px">근거 자료</span>
+                  <div style="display:flex;flex-direction:column;gap:4px;font-size:14px"><sc-for list="{{ ip.src }}" as="is"><a href="{{ is.u }}" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">{{ is.t }} ↗</a></sc-for></div>
+                </article>
+              </sc-for>
+              <sc-if value="{{ inNoPair }}" hint-placeholder-val="{{ false }}"><div role="note" style="background:var(--so);border:1px solid var(--ln);border-radius:var(--r);padding:12px 16px;font-size:14px">고른 조합이 이 도구에 등록되어 있지 않습니다. 등록되지 않았다고 안전하다는 뜻이 아닙니다. 약사·의사에게 확인하세요.</div></sc-if>
+            </div>
+          </sc-if>
+          <sc-if value="{{ syShowPhys }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <p style="margin:0;font-size:15px;color:var(--mu)">{{ physIntro }}</p>
+              <sc-for list="{{ physItems }}" as="ph" hint-placeholder-count="5">
+                <article style="border:1px solid var(--ln);background:var(--sf);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px">
+                  <span style="font-family:var(--hf);font-weight:var(--hw);font-size:20px">{{ ph.h }}</span>
+                  <p style="margin:0;font-size:15px">{{ ph.body }}</p>
+                  <sc-if value="{{ ph.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:var(--mu)">{{ ph.note }}</p></sc-if>
+                  <span style="font-weight:700;font-size:14px">근거 자료</span>
+                  <div style="display:flex;flex-direction:column;gap:4px;font-size:14px"><sc-for list="{{ ph.src }}" as="ps"><a href="{{ ps.u }}" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">{{ ps.t }} ↗</a></sc-for></div>
+                </article>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
     </main>
 
     <footer style="background:linear-gradient(120deg,var(--ac) 0%,var(--gr) 100%);color:var(--ai)">
@@ -3363,7 +3472,8 @@ const IND=[{id:'tce',name:'트리클로로에틸렌',cas:'79-01-6',industry:'금
 const AGENCIES=[['moel','고용노동부','작업환경·노출기준'],['kats','국가기술표준원','공산품 안전기준'],['me','환경부','화학물질 관리'],['kosha','안전보건공단','현장 기술 지원']];
 const PARTNERS=[{kicker:'학교 프로젝트',title:'숙명여자대학교',items:[['lab','방준석 교수 연구실','분석·독성 평가 담당'],['capstone','캡스톤·졸업 프로젝트','대체물질 탐색 과제'],['course','교과 연계 리서치','현장 데이터 분석 실습']]},{kicker:'국가 공산품 인증기관',title:'시험·인증 기관',items:[['ktl','한국산업기술시험원(KTL)','제품 안전성 시험'],['ktr','한국화학융합시험연구원(KTR)','화학 성분 분석·인증'],['kcl','한국건설생활환경시험연구원(KCL)','생활·건축 제품 시험']]},{kicker:'기업 연계',title:'산업 파트너',items:[['maker','해당 제품 제조사','공정·원료 개선 실증'],['alt','대체물질 공급사','저독성 원료 제공'],['site','측정 대상 사업장','개선 전후 재측정']]}];
 const sub=id=>SUBS.find(s=>s.id===id)||SUBS[0];
-const SMX={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사'],news:['공지사항','언론 보도','세미나'],stats:['상담 연령대','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
+const SYD={"flags":["vloss","conf","seiz","unc","dysp","slow","chest"],"syms":[{"id":"vblur","g":"눈·시야","l":"시야 흐림·시력 저하"},{"id":"vloss","g":"눈·시야","l":"갑작스러운 시야 소실·실명(위험 신호)"},{"id":"pdil","g":"눈·시야","l":"동공이 커짐"},{"id":"pcon","g":"눈·시야","l":"동공이 매우 작아짐(바늘구멍)"},{"id":"head","g":"신경·의식","l":"두통"},{"id":"dizz","g":"신경·의식","l":"어지러움"},{"id":"conf","g":"신경·의식","l":"의식 흐림·혼란(위험 신호)"},{"id":"agit","g":"신경·의식","l":"초조·섬망·환각"},{"id":"trem","g":"신경·의식","l":"떨림·근육 씰룩임·발목 간대성 경련"},{"id":"seiz","g":"신경·의식","l":"경련·발작(위험 신호)"},{"id":"drow","g":"신경·의식","l":"심한 졸림·반응이 둔함"},{"id":"unc","g":"신경·의식","l":"의식 없음(위험 신호)"},{"id":"naus","g":"소화기","l":"구역·구토"},{"id":"abd","g":"소화기","l":"복통"},{"id":"diar","g":"소화기","l":"설사"},{"id":"late","g":"소화기","l":"먹은 지 6시간 넘어서 시작된 구토·설사"},{"id":"dysp","g":"호흡·순환","l":"호흡곤란(위험 신호)"},{"id":"slow","g":"호흡·순환","l":"숨이 느리거나 얕음(위험 신호)"},{"id":"tach","g":"호흡·순환","l":"맥박이 빠름"},{"id":"brad","g":"호흡·순환","l":"맥박이 느림"},{"id":"chest","g":"호흡·순환","l":"가슴 통증·실신(위험 신호)"},{"id":"dry","g":"피부·분비","l":"입·피부가 마르고 땀이 없음"},{"id":"sweat","g":"피부·분비","l":"땀이 많이 남"},{"id":"secr","g":"피부·분비","l":"침·눈물·콧물이 과다"},{"id":"fev","g":"피부·분비","l":"고열"},{"id":"none","g":"기타","l":"증상은 아직 없음(복용·노출만 있음)"}],"exps":[{"id":"alc","l":"술(알코올)"},{"id":"unkalc","l":"출처 불분명한 술·공업용 알코올·워셔액·세정제 섭취"},{"id":"apap","l":"아세트아미노펜이 든 약(해열진통제·종합감기약 등) 복용"},{"id":"opi","l":"마약성 진통제 복용·사용"},{"id":"ach","l":"항히스타민제·삼환계 항우울제 등 항콜린 작용 약"},{"id":"ser","l":"세로토닌에 작용하는 약(항우울제·트라마돌·덱스트로메토르판 등)을 새로 시작·증량·병용"},{"id":"stim","l":"각성제·코카인·에페드린류"},{"id":"pest","l":"농약·살충제(유기인·카바메이트 계열 포함)"},{"id":"mush","l":"야생 버섯 섭취"},{"id":"comb","l":"난방기·발전기·연소 기구를 환기가 나쁜 곳에서 사용"},{"id":"grp","l":"같은 공간의 다른 사람도 비슷한 증상"}],"pats":[{"id":"meoh","name":"메탄올(독성 알코올) 노출 단서","sym":{"vblur":3,"vloss":3,"head":1,"naus":1,"abd":1,"conf":1},"ex":{"unkalc":4,"alc":1},"why":"메탄올은 대사산물이 시신경·망막과 기저핵에 독성을 나타낼 수 있어, 시야 흐림·시력 저하가 두통·구역·복통과 함께 나타날 수 있다고 문헌에 기술됩니다. 증상은 마신 뒤 몇 시간 늦게 시작될 수 있고, 영구적인 시력 손상이 남을 수 있습니다.","note":"같은 문헌은 빨리 진단·치료받으면 회복하는 경우가 많다고도 설명합니다. 그래서 이 조합은 검색보다 119나 응급실이 먼저입니다.","ask":["마신 술·액체의 출처와 라벨(공업용·출처 불분명 여부)은 무엇인가요?","마신 시각과 대략의 양은요?","같은 것을 마신 다른 사람도 증상이 있나요?","남은 액체와 용기를 보관했나요?"],"src":[{"t":"StatPearls: Methanol Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK482121/"},{"t":"Methanol toxicity; characteristics, ophthalmological sequelae and recommended treatment (Eye, 2025)","u":"https://www.nature.com/articles/s41433-025-03628-1"},{"t":"Methanol Poisoning (ScienceDirect Topics 개요)","u":"https://www.sciencedirect.com/topics/medicine-and-dentistry/methanol-poisoning"}]},{"id":"co","name":"일산화탄소(연소 가스) 노출 단서","sym":{"head":2,"dizz":2,"naus":1,"conf":1,"chest":1,"drow":1},"ex":{"comb":4,"grp":2},"why":"일산화탄소는 색과 냄새가 없고, 두통·어지러움·구역·무력감처럼 감기나 위장염과 구별하기 어려운 증상으로 나타나 진단이 늦어지기 쉽다고 문헌은 설명합니다. 가장 흔한 증상은 두통이고 다음이 어지러움입니다.","note":"문헌은 난방기 같은 연소 기구 사용 이력이 진단의 단서가 된다고 설명합니다.","ask":["난방기·보일러·발전기 등 연소 기구를 닫힌 공간에서 썼나요?","같은 공간의 다른 사람도 비슷한 증상이 있나요?","환기 상태는 어땠나요?"],"src":[{"t":"StatPearls: Carbon Monoxide Poisoning","u":"https://www.ncbi.nlm.nih.gov/books/NBK557888/"},{"t":"Clinical chameleons: an emergency medicine focused review of carbon monoxide poisoning (PubMed)","u":"https://pubmed.ncbi.nlm.nih.gov/29435715/"}]},{"id":"apap","name":"아세트아미노펜 과량 복용 단서","sym":{"none":2,"naus":1,"abd":1},"ex":{"apap":4,"alc":1},"why":"아세트아미노펜 중독은 처음에는 증상이 없거나 구역·구토 정도여서, 증상이 없어도 안심할 수 없다고 문헌은 설명합니다. 진단은 증상과 상관없이 혈중 농도 확인에서 시작한다고 서술됩니다.","note":"아세트아미노펜은 여러 약에 들어 있어 겹쳐 먹게 되기 쉬우므로, 먹은 약의 성분표를 모두 확인해야 합니다. 술과의 관계는 ‘병용·상호작용 근거’ 탭에서 자료별로 볼 수 있습니다.","ask":["먹은 약을 모두 알려 주세요. 성분표에 아세트아미노펜(파라세타몰)이 있나요?","먹은 시각과 횟수는요?","술을 마신 시각과 평소 음주 습관은요?"],"src":[{"t":"StatPearls: Acetaminophen Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK441917/"},{"t":"LiverTox: Acetaminophen (NCBI Bookshelf)","u":"https://www.ncbi.nlm.nih.gov/books/NBK548162/"}]},{"id":"opi","name":"마약성 진통제(아편유사제) 과량 단서","sym":{"slow":3,"pcon":3,"drow":2,"unc":2,"brad":1},"ex":{"opi":4},"why":"동공 축소, 호흡 억제(숨이 느리고 얕음), 의식 저하의 조합이 고전적 특징으로 기술됩니다.","note":"트라마돌·메페리딘처럼 마약성 진통제이면서도 동공 축소를 일으키지 않는 약이 있어, 동공이 작지 않다고 제외할 수 없습니다.","ask":["어떤 약을 언제 얼마나 먹거나 붙였는지(패치 포함) 아나요?","같이 먹은 술·수면제·신경안정제가 있나요?"],"src":[{"t":"StatPearls: Opioid Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK470415/"},{"t":"Toxidrome (ScienceDirect Topics 개요)","u":"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/toxidrome"},{"t":"Toxidromes in the psychiatric population (J Clin Med 2025, 리뷰)","u":"https://www.mdpi.com/2077-0383/14/17/6160"}]},{"id":"ach","name":"항콜린 작용 약 노출 단서","sym":{"pdil":2,"dry":3,"agit":2,"tach":1,"fev":1,"conf":1},"ex":{"ach":4},"why":"얼굴이 붉어지고 땀이 없어 피부·입이 마르며, 동공이 커지고, 의식 변화(초조·섬망), 열, 소변이 잘 안 나오는 증상이 고전적 조합으로 기술됩니다.","note":"교감신경 흥분 독성과 혼동될 수 있고, 땀이 많이 나는지(교감신경 흥분) 마른지(항콜린)가 구별 단서로 쓰인다고 문헌은 설명합니다.","ask":["감기약·알레르기약·수면 유도제 등 항히스타민제나 항우울제를 먹었나요?","먹은 약과 건강기능식품의 전체 목록은요?"],"src":[{"t":"StatPearls: Anticholinergic Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK534798/"},{"t":"Toxidromes in the psychiatric population (J Clin Med 2025, 리뷰)","u":"https://www.mdpi.com/2077-0383/14/17/6160"}]},{"id":"chol","name":"유기인·카바메이트 등 콜린성 노출 단서","sym":{"secr":3,"pcon":2,"brad":1,"naus":1,"diar":1,"trem":1,"dysp":1},"ex":{"pest":4},"why":"동공 축소, 침·눈물·땀 과다, 구토·설사, 기관지 분비물 증가와 호흡곤란, 느린 맥박 같은 조합이 콜린성 독성으로 기술되며, 유기인·카바메이트 계열 농약이 대표 원인으로 언급됩니다.","note":"","ask":["농약·살충제의 제품명과 라벨은요?","피부에 묻었거나 흡입했나요? 옷이 오염되었나요?"],"src":[{"t":"StatPearls: Organophosphate Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK470430/"},{"t":"Toxidrome (ScienceDirect Topics 개요)","u":"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/toxidrome"}]},{"id":"symp","name":"각성제(교감신경 흥분제) 노출 단서","sym":{"pdil":2,"sweat":2,"tach":2,"agit":2,"fev":1,"seiz":1},"ex":{"stim":4},"why":"초조, 동공 확대, 빠른 맥박, 혈압 상승, 체온 상승, 땀 과다가 함께 나타나는 조합으로 기술됩니다.","note":"항콜린 독성과 비슷해 보일 수 있으나 땀이 많이 나는지(교감신경 흥분) 마른지(항콜린)로 구별한다고 문헌은 설명합니다.","ask":["먹거나 사용한 약·건강기능식품·기호 물질을 모두 알려 주세요.","언제부터 증상이 시작되었나요?"],"src":[{"t":"StatPearls: Sympathomimetic Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK430757/"},{"t":"Toxidrome (ScienceDirect Topics 개요)","u":"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/toxidrome"},{"t":"Toxidromes in the psychiatric population (J Clin Med 2025, 리뷰)","u":"https://www.mdpi.com/2077-0383/14/17/6160"}]},{"id":"ser","name":"세로토닌 증후군(약 병용) 단서","sym":{"trem":3,"agit":2,"sweat":2,"pdil":1,"diar":1,"fev":1,"tach":1},"ex":{"ser":4},"why":"세로토닌에 작용하는 약을 새로 시작·증량·병용한 뒤 몇 시간 안에 떨림, 반사 항진, 간대성 경련 같은 신경근 과활동과 초조, 땀, 동공 확대가 나타나는 것이 특징으로 기술됩니다.","note":"진단은 약 복용력과 신체 진찰에 근거한 임상 진단이며, 확진용 검사가 없다고 문헌은 설명합니다.","ask":["최근 새로 시작하거나 늘린 약이 있나요?(항우울제, 트라마돌, 기침약 성분 등)","여러 약을 함께 복용하고 있나요?"],"src":[{"t":"StatPearls: Serotonin Syndrome","u":"https://www.ncbi.nlm.nih.gov/books/NBK482377/"},{"t":"Prevention, Diagnosis, and Management of Serotonin Syndrome (AAFP)","u":"https://www.aafp.org/afp/2010/0501/p1139"}]},{"id":"mush","name":"독버섯(지연 증상형) 노출 단서","sym":{"late":4,"naus":1,"diar":1,"abd":1,"none":1},"ex":{"mush":4},"why":"먹은 뒤 보통 6~12시간 사이에 소화기 증상이 시작되고, 한동안 좋아진 것처럼 보이는 시기를 지나 간 손상이 진행하는 유형이 문헌에 기술됩니다. 증상이 호전돼도 안심할 수 없습니다.","note":"","ask":["버섯의 모양·색, 채집 장소, 먹은 시각, 함께 먹은 사람은요?","남은 버섯이 있나요?"],"src":[{"t":"StatPearls: Mushroom Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK537111/"},{"t":"StatPearls: Amatoxin Mushroom Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK431052/"}]}],"ints":[{"id":"apap","l":"아세트아미노펜(해열진통제)"},{"id":"alc","l":"술(알코올)"},{"id":"opi","l":"마약성 진통제(옥시코돈 등)"},{"id":"bzd","l":"벤조디아제핀계 약(로라제팜 등)"},{"id":"sta","l":"스타틴(심바스타틴 등)"},{"id":"grf","l":"자몽주스"},{"id":"tra","l":"트라마돌"},{"id":"ser","l":"다른 세로토닌 작용 약(항우울제 등)"}],"pairs":[{"a":"apap","b":"alc","t":"아세트아미노펜 + 술","cns":false,"body":"미국 일반의약품 라벨 예시의 간 경고는, 하루 3잔 이상 술을 마시면서 이 약을 쓰는 경우를 심한 간 손상이 생길 수 있는 조건의 하나로 적고 있습니다.","note":"StatPearls는 만성 음주가 반복적인 과량 복용에서 간독성 위험을 높일 수 있으나, 치료 용량에서 위험이 높아진다는 근거는 적다고 설명합니다. 두 자료는 관점이 서로 다르며, 이 카드는 복용량을 판단해 주지 않습니다.","src":[{"t":"DailyMed 라벨 예시: 아세트아미노펜 일반의약품","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0005aafa-08f8-4990-a54d-cc097195708f"},{"t":"StatPearls: Acetaminophen Toxicity","u":"https://www.ncbi.nlm.nih.gov/books/NBK441917/"}]},{"a":"opi","b":"alc","t":"마약성 진통제 + 술","cns":true,"body":"마약성 진통제 라벨(옥시코돈 예시)의 경고는 알코올을 포함한 중추신경 억제제와 함께 쓰면 심한 진정, 호흡 억제, 혼수, 사망에 이를 수 있다고 적고 있습니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 옥시코돈","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=01db4606-d49c-4b10-a78a-1cf41880a9fb"}]},{"a":"opi","b":"bzd","t":"마약성 진통제 + 벤조디아제핀계 약","cns":true,"body":"같은 라벨은 벤조디아제핀이나 다른 중추신경 억제제와의 병용도 같은 위험으로 경고합니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 옥시코돈","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=01db4606-d49c-4b10-a78a-1cf41880a9fb"}]},{"a":"bzd","b":"alc","t":"벤조디아제핀계 약 + 술","cns":true,"body":"벤조디아제핀계 약(로라제팜 라벨 예시)은 알코올 등 다른 중추신경 억제제와 함께 쓰면 중추신경 억제 효과가 커진다고 적고 있습니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 로라제팜","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=00960fbd-a5da-408b-9867-62982f20906f"}]},{"a":"sta","b":"grf","t":"스타틴 + 자몽주스","cns":false,"body":"스타틴(심바스타틴 라벨 예시)은 자몽주스를 포함해 근병증·횡문근융해 위험을 높이는 약·음식과의 병용을 주의 항목으로 적고 있습니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 심바스타틴","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=00896fff-081d-4553-be8c-1999a8a73dda"}]},{"a":"tra","b":"ser","t":"트라마돌 + 세로토닌 작용 약","cns":false,"body":"트라마돌 라벨 예시는 마약성 진통제를 세로토닌 계통에 작용하는 다른 약과 병용했을 때 세로토닌 증후군이 보고되었다고 적고 있습니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 트라마돌 서방정","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=004de5a4-80f8-4040-a6ea-be5e99352a36"},{"t":"StatPearls: Serotonin Syndrome","u":"https://www.ncbi.nlm.nih.gov/books/NBK482377/"}]},{"a":"tra","b":"alc","t":"트라마돌 + 술","cns":true,"body":"트라마돌 라벨 예시의 상호작용 항목은 알코올을 중추신경 억제제의 예로 들며 병용 위험을 경고합니다.","note":"","src":[{"t":"DailyMed 라벨 예시: 트라마돌 서방정","u":"https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=004de5a4-80f8-4040-a6ea-be5e99352a36"}]}],"physIntro":"‘실명 프로토콜’은 특정재래식무기금지협약(CCW) 제4의정서(실명 레이저 무기)로 이해했습니다. 이 탭은 독성 물질이 아닌 물리적 인자(레이저, 낙뢰, 자기장·전자파)와 눈 손상에 관한 문헌 요약입니다. ‘번개 공격’, ‘자기장 공격’이라는 이름의 별도 의학적 분류는 확인하지 못했고, 아래는 각 인자에 대해 찾은 문헌입니다. 치료·약물 안내가 아니며, 갑작스러운 시야 이상은 안과 응급 진료가 필요할 수 있습니다.","phys":[{"h":"CCW 제4의정서 — 실명 레이저 무기 금지","body":"1995년 10월 13일 채택된 제4의정서는 영구적인 실명을 주된 전투 기능의 하나로 설계한 레이저 무기의 사용과 이전을 금지합니다. 당사국은 레이저 체계를 쓸 때 영구 실명을 피하도록 가능한 예방 조치를 해야 하며, 합법적 군사 용도에서 우발적·부수적으로 생기는 실명은 이 금지의 대상이 아닙니다.","note":"국제 인도법에 관한 설명이며 의학 정보가 아닙니다.","src":[{"t":"UNODA: CCW Protocol IV on Blinding Laser Weapons 전문가 좌담","u":"https://disarmament.unoda.org/en/updates/experts-reflect-origin-relevance-and-future-ccw-protocol-iv-blinding-laser-weapons"},{"t":"Weapons Law Encyclopedia: Blinding laser weapons","u":"https://www.weaponslaw.org/weapons/blinding-laser-weapons"},{"t":"FAS: Convention on Conventional Weapons (CCW) 개요","u":"https://nuke.fas.org/control/ccw/index.html"}]},{"h":"레이저와 망막 손상","body":"레이저는 망막에 손상을 줄 수 있습니다. 문헌은 대부분의 망막 손상에 입증된 치료가 없어 파장에 맞는 보호 고글로 예방하는 것이 강조된다고 서술하고, 레이저로 인한 망막 손상의 평가·치료에는 표준화된 프로토콜이 없다고 설명합니다.","note":"레이저에 노출된 뒤 시야 이상이 있으면 안과 진료가 필요합니다. 어떤 약이 도움이 되는지는 안과 전문의가 판단할 사항이며, 이 도구는 약물 대응을 안내하지 않습니다.","src":[{"t":"Laser injuries of the eye (PubMed)","u":"https://pubmed.ncbi.nlm.nih.gov/10343922/"},{"t":"EyeWiki: Laser Safety in Ophthalmology","u":"https://eyewiki.org/Laser_Safety_in_Ophthalmology"}]},{"h":"낙뢰·전기 손상과 눈","body":"낙뢰·전기 손상 후 눈 합병증을 모은 체계적 문헌고찰(71편, 환자 183명)에서 전안부는 백내장이 가장 흔했고(30.05%), 후안부는 황반 낭이 가장 흔했습니다(10.38%). 시력 결과가 보고된 56명 중 51.35%가 어떤 형태든 시력 장애, 33.92%가 법적 실명으로 분류되었습니다.","note":"사례 보고를 모은 연구라 일반적인 빈도로 해석할 수 없고, 합병증은 고전압 노출에서 더 흔했다고 보고됩니다.","src":[{"t":"Ophthalmological manifestations, visual outcomes, and treatment of electrical and lightning trauma: A Systematic Review (PubMed)","u":"https://pubmed.ncbi.nlm.nih.gov/40576658/"}]},{"h":"자기장·전자파와 시각 현상","body":"시간에 따라 변하는 강한 자기장(극저주파에서 3~5 mT 이상 등)에서는 깜박이는 빛 같은 시각 현상(자기인광, magnetophosphene)이 보고됩니다. ICNIRP 지침은 이런 일시적 효과가 장기적인 건강 위험과 연관된다는 증거가 없다고 서술합니다.","note":"이 도구가 확인한 자료에서는 일반 생활 환경의 전자파가 영구 실명을 일으킨다는 근거를 찾지 못했습니다. 없다는 증명이 아니라 확인하지 못했다는 뜻이며, 인용한 지침은 1998년 문서입니다.","src":[{"t":"ICNIRP Guidelines for limiting exposure to time-varying electric, magnetic and electromagnetic fields (up to 300 GHz)","u":"https://www.icnirp.org/cms/upload/publications/ICNIRPemfgdl.pdf"}]},{"h":"알파 카로틴 등 카로티노이드","body":"알파 카로틴은 베타 카로틴과 같은 프로비타민 A 계열 카로티노이드입니다. 영양과 눈 건강에 관한 대규모 임상 연구(AREDS, AREDS2)는 연령관련 황반변성의 진행을 다룬 것이며, AREDS2에서는 흡연자의 폐암 위험 때문에 베타 카로틴을 루테인·지아잔틴으로 바꾸었습니다.","note":"레이저·번개·전자파 같은 급성 손상에 알파 카로틴 등 카로티노이드가 약물 대응으로 효과가 있다는 근거는 이 도구가 확인한 자료에서 찾지 못했습니다. 혈중 카로티노이드 농도와 안질환 위험의 ‘연관’을 본 관찰 연구가 있으나 연관은 치료 효과를 뜻하지 않으며, 보충제를 약 대신 쓰지 마세요.","src":[{"t":"A Mechanistic Review of β-Carotene, Lutein, and Zeaxanthin in Eye Health and Disease (PMC)","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7692753/"},{"t":"Nutrition and Eye Health (PMC)","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6771137/"},{"t":"Bioactive Properties of Carotenoids in Ocular Diseases (Nutrients)","u":"https://www.mdpi.com/2072-6643/18/15/2467"},{"t":"혈중 카로티노이드 농도와 연령관련 안질환 위험의 연관 (Frontiers in Medicine 2025)","u":"https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1596799/full"}]}]};
+const SMX={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사','증상·노출 단서 점검'],news:['공지사항','언론 보도','세미나'],stats:['상담 연령대','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
 SMX.rnd=['연구자 로그인','산업안전 데이터','학술정보 심화','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
 const PFAM=[{title:'세정·표백·소독',desc:'락스 등 염소계 표백제, 산소계 표백제, 곰팡이 제거제, 소독제, 일부 세정제·물티슈 보존제',ids:['naocl','h2o2','spc','bac','mit','cmit','cmitmit']},{title:'배수관·화장실 세정(산·알칼리)',desc:'배수관 세정제, 화장실 세정제, 녹 제거제',ids:['hcl','naoh','koh','h3po4','h2so4']},{title:'도료·신너·접착제·세척제',desc:'신너, 도료, 접착제, 페인트 박리제, 금속 세척제',ids:['toluene','xylene','acetone','mek','dcm','hexane','tce']},{title:'자동차·연료·난방',desc:'자동차 워셔액, 부동액, 연료, 보일러·난로 불완전연소, 휴대용 가스',ids:['methanol','eg','co','propane','butane']},{title:'방충제·방향제·향료',desc:'좀약, 방향제, 세정제 향료',ids:['naphthalene','pdcb','limonene']},{title:'플라스틱·어린이용품·가구',desc:'연질 PVC 제품, 일부 장난감·바닥재, 새 가구·접착제, 영수증 용지',ids:['dehp','dbp','bpa','formaldehyde']},{title:'페인트·도자기·수입 화장품·금속 제품',desc:'오래된 페인트, 일부 수입 화장품·도자기, 도금 제품',ids:['lead','hg','cd','ni']},{title:'의약품·담배',desc:'해열진통제, 종합감기약, 담배·전자담배 액상',ids:['acetaminophen','ibuprofen','aspirin','nicotine']}];
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -3418,6 +3528,32 @@ svSavedMsg:s.svSaved?'응답을 이 브라우저에 저장했습니다. 아직 �
 svJson:s.svJson,svCopyLabel:s.svCopied?'복사했습니다':'응답 복사',
 svCopy:()=>{try{navigator.clipboard.writeText(s.svJson).then(()=>this.setState({svCopied:true}))}catch(e){}},
 svReset:()=>this.setState({svDone:false,sv:{role:'',needs:[],note:''},svErr:'',svJson:''}),goHomeFromSv:()=>this.go('home')};}
+symptomVals(){const s=this.state,D=SYD,sel=s.sySel||[],exs=s.syEx||[],ins=s.inSel||[],tab=s.syTab||'sym';
+const chip=(label,on,pick)=>({label,on:on?'true':'false',pick,bg:on?'var(--ink)':'transparent',fg:on?'var(--bg)':'var(--ink)',border:on?'var(--ink)':'var(--ln)'});
+const tog=(key,id)=>()=>{const a=this.state[key]||[];this.setState({[key]:a.includes(id)?a.filter(x=>x!==id):[...a,id],syCopied:false})};
+const lab=id=>{const a=D.syms.find(x=>x.id===id)||D.exps.find(x=>x.id===id);return a?a.l.replace('(위험 신호)',''):id};
+const groups=[];D.syms.forEach(x=>{let g=groups.find(y=>y.label===x.g);if(!g){g={label:x.g,chips:[]};groups.push(g)}g.chips.push(chip(x.l,sel.includes(x.id),tog('sySel',x.id)))});
+const red=sel.filter(id=>D.flags.includes(id));
+const urgent=(sel.includes('vblur')||sel.includes('vloss'))&&exs.includes('unkalc');
+const cards=D.pats.map(p=>{let sc=0;const mt=[];Object.keys(p.sym).forEach(k=>{if(sel.includes(k)){sc+=p.sym[k];mt.push(lab(k))}});Object.keys(p.ex).forEach(k=>{if(exs.includes(k)){sc+=p.ex[k];mt.push(lab(k))}});return{p,sc,mt}}).filter(x=>x.sc>=3).sort((a,b)=>b.sc-a.sc).slice(0,5);
+const memo=()=>{const L=['[증상·노출 단서 메모 · 연구용 프로토타입, 진단 아님]','작성: '+new Date().toLocaleString('ko-KR'),'선택한 증상: '+(sel.length?sel.map(lab).join(', '):'없음'),'노출·복용 이력: '+(exs.length?exs.map(lab).join(', '):'없음')];cards.forEach(x=>{L.push('- '+x.p.name+' / 확인 질문: '+x.p.ask.join(' · '))});L.push('이 메모는 이 기기에서만 만들어졌고 어디로도 전송되지 않았습니다.');return L.join('\n')};
+const pairs=D.pairs.filter(p=>ins.includes(p.a)&&ins.includes(p.b));
+const hasIn=sel.length+exs.length>0;
+return{isSymptom:s.screen==='symptom',
+syTabs:[['sym','증상·노출 단서'],['int','병용·상호작용 근거'],['phys','빛·전자기 인자와 눈 손상']].map(([id,l])=>({label:l,cur:tab===id?'page':'false',bd:tab===id?'var(--ac)':'var(--ln)',bg:tab===id?'var(--ac)':'transparent',fg:tab===id?'var(--ai)':'var(--ink)',pick:()=>this.setState({syTab:id})})),
+syShowSym:tab==='sym',syShowInt:tab==='int',syShowPhys:tab==='phys',
+syGroups:groups,syExChips:D.exps.map(x=>chip(x.l,exs.includes(x.id),tog('syEx',x.id))),
+syRed:red.length>0,syRedText:'선택한 위험 신호: '+red.map(lab).join(', '),syUrgent:urgent,
+syHasInput:hasIn,syNoMatch:hasIn&&!cards.length,
+syCards:cards.map(x=>{const u=x.p.id==='meoh'&&urgent;return{title:x.p.name,why:x.p.why,note:x.p.note||'',hasNote:!!x.p.note,matched:x.mt.join(' · '),asks:x.p.ask.map(t=>({t})),src:x.p.src,bd:u?'var(--wr)':'var(--ln)',tag:u?'즉시 응급 확인이 필요한 조합':'가능한 단서 · 진단 아님'}}),
+syClear:()=>this.setState({sySel:[],syEx:[],syCopied:false}),
+syCopy:()=>{try{navigator.clipboard.writeText(memo()).then(()=>this.setState({syCopied:true}))}catch(e){}},
+syCopyLabel:s.syCopied?'복사했습니다':'상담 메모 복사',
+inChips:D.ints.map(x=>chip(x.l,ins.includes(x.id),tog('inSel',x.id))),
+inCards:pairs.map(p=>({title:p.t,body:p.body,note:p.note||'',hasNote:!!p.note,src:p.src})),
+inHas:pairs.length>0,inCns:pairs.some(p=>p.cns),inOne:ins.length===1,inNoPair:ins.length>=2&&!pairs.length,
+inClear:()=>this.setState({inSel:[]}),
+physItems:D.phys.map(h=>({h:h.h,body:h.body,note:h.note||'',hasNote:!!h.note,src:h.src})),physIntro:D.physIntro};}
 memo(key,fn){this._m=this._m||{};if(!(key in this._m))this._m[key]=fn();return this._m[key]}
 refLink(x){const ok=/^https?:\/\//.test(x.r.u||'');return{label:x.r.t.length>90?x.r.t.slice(0,88)+'…':x.r.t,meta:x.lab+' · '+(x.r.m||'').slice(0,70)+(x.r.b?' · '+x.r.b:''),href:ok?x.r.u:'#',target:ok?'_blank':'',click:ok?(()=>{}):(e=>e.preventDefault())}}
 refsAny(tokens,o){o=o||{};const SRC=o.src||[['lit','문헌'],['res','자료'],['cases','사례'],['aiev','AI 근거']];
@@ -3462,6 +3598,7 @@ if(id==='stats')return this.go('stats',{statsSub:k});
 if(id==='my'){if(k===3)return this.go('my',{mySub:-1,sendOpen:true});return this.go('my',{mySub:k});}
 if(id==='research')return this.go('research',{resTab:['research','project','data'][k]||'all'});
 if(id==='search'){if(k===1)return this.go('detail',{subId:s.subId||'methanol'});return this.go('search',{searchView:k===2?'product':'list'});}
+if(id==='report'&&k===4)return this.go('symptom');
 if(id==='report'&&k===3)return this.go('survey');
 if(id==='report')return this.go('report',{repKind:['incident','consult','product'][k]||'incident',repDone:false});
 if(id==='rnd')return this.rndStep(k);
@@ -3539,14 +3676,14 @@ const fb={issues:[r>=1?`${it.industry} ${it.process} 공정 평균 노출이 기
 const done=a=>this.setState({rndLoading:false,rndAna:a,rndProposal:`[개선 제안] ${it.name}(CAS ${it.cas}) 노출 관리\n\n현황: ${it.industry} ${it.process} 공정, 평균 ${it.m} ${it.u} (기준 ${it.l} ${it.u}).\n\n문제점:\n- ${a.issues.join('\n- ')}\n\n제안:\n- ${a.directions.join('\n- ')}\n\n제출: 숙명여자대학교 독극성물질연구센터`});
 const p=`산업안전 데이터 분석가로서 다음 측정 결과를 분석하라. 물질 ${it.name}(CAS ${it.cas}), 업종 ${it.industry}, 공정 ${it.process}, 측정 평균 ${it.m}${it.u}, 노출기준 TWA ${it.l}${it.u}, 사업장 ${it.sites}곳, 관련 소비자 제품 ${it.prod}. JSON만 출력: {"issues":["문제점 3개, 각 한 문장"],"directions":["개선 방향 3개, 각 한 문장"],"basis":"근거 한 줄"}`;
 (async()=>{try{if(!window.claude||!window.claude.complete)throw 0;const o=await window.claude.complete(p);const j=JSON.parse(o.slice(o.indexOf('{'),o.lastIndexOf('}')+1));if(!j.issues)throw 0;done(j)}catch(e){setTimeout(()=>done(fb),700)}})();}
-state={xQ:'',xF:['all','all','all'],xMore:30,xSel:-1,hubGroup:'data',hubTab:'products',resQ:'',resEv:'all',resAcc:'all',resKr:false,resMore:30,genePanel:'A',geneSel:'CYP3A4',idIn:'4006381333931',ssP:'1',ssK:0,ssA:'5',ssVol:'99.4',ssShare:'10',rndId:null,rndLoading:false,rndAna:null,rndProposal:'',rndAg:['moel','kats'],rndSent:null,collab:null,partners:[],collabSent:false,indFilter:'all',tone:'C',frame:'auto',w:1280,lang:'ko',screen:'home',aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',subMore:24,sv:{role:'',needs:[],note:''},svDone:false,svSaved:false,svErr:'',svJson:'',svCopied:false,bar:false,menuOpen:false,mode:'ai',role:null,query:'',loading:false,result:null,sq:'',cat:'전체',subId:'methanol',view:'citizen',repKind:'incident',rep:{},repText:'',repDone:false,repNo:'',resTab:'all',products:[],newProduct:'',habits:[],avoids:[],timeline:[],subsOn:{alert:true,widget:true,recall:false},sendOpen:false,copied:false,logged:false,queue:[]};
+state={xQ:'',xF:['all','all','all'],xMore:30,xSel:-1,hubGroup:'data',hubTab:'products',resQ:'',resEv:'all',resAcc:'all',resKr:false,resMore:30,genePanel:'A',geneSel:'CYP3A4',idIn:'4006381333931',ssP:'1',ssK:0,ssA:'5',ssVol:'99.4',ssShare:'10',rndId:null,rndLoading:false,rndAna:null,rndProposal:'',rndAg:['moel','kats'],rndSent:null,collab:null,partners:[],collabSent:false,indFilter:'all',tone:'C',frame:'auto',w:1280,lang:'ko',screen:'home',aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',subMore:24,sv:{role:'',needs:[],note:''},sySel:[],syEx:[],syTab:'sym',inSel:[],syCopied:false,svDone:false,svSaved:false,svErr:'',svJson:'',svCopied:false,bar:false,menuOpen:false,mode:'ai',role:null,query:'',loading:false,result:null,sq:'',cat:'전체',subId:'methanol',view:'citizen',repKind:'incident',rep:{},repText:'',repDone:false,repNo:'',resTab:'all',products:[],newProduct:'',habits:[],avoids:[],timeline:[],subsOn:{alert:true,widget:true,recall:false},sendOpen:false,copied:false,logged:false,queue:[]};
 rootRef=React.createRef();
 componentDidMount(){this.loadMy();this.onResize=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this.onResize);this.onResize();this.applyTone();this.loadExtDb();}
 loadMy(){try{const j=JSON.parse(localStorage.getItem('npcc_my')||'null');if(j&&typeof j==='object'){const u={};['products','habits','avoids','timeline'].forEach(k=>{if(Array.isArray(j[k]))u[k]=j[k]});if(Object.keys(u).length)this.setState(u)}}catch(e){}} saveMy(){try{const s=this.state;const j=JSON.stringify({products:s.products,habits:s.habits,avoids:s.avoids,timeline:s.timeline});if(j!==this._myLast){this._myLast=j;localStorage.setItem('npcc_my',j)}}catch(e){}} loadExtDb(){if(EXTDB.state!=='none')return;const done=j=>{mergeExtDb(j);this.forceUpdate()};try{if(window.NPCC_EXT_DB){done(window.NPCC_EXT_DB);return}}catch(e){}if(typeof fetch!=='function')return;EXTDB.state='loading';fetch('substances_ext.json',{cache:'no-cache'}).then(r=>r&&r.ok?r.json():Promise.reject(0)).then(done).catch(()=>{EXTDB.state='none';this.forceUpdate()});}
 componentWillUnmount(){window.removeEventListener('resize',this.onResize)}
 componentDidUpdate(){this.applyTone();this.doScroll();this.saveMy()}
 applyTone(){const el=this.rootRef.current;if(!el)return;const t=this.props.tone&&!this._userTone?this.props.tone:this.state.tone;const v={gr:(TONES[t]||TONES.D).v.ac,...(TONES[t]||TONES.D).v};Object.entries(v).forEach(([k,val])=>el.style.setProperty('--'+k,val));}
-go(screen,extra){this.setState({screen,menuOpen:false,aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',svDone:false,svErr:'',...(extra||{})});try{window.scrollTo({top:0})}catch(e){}}
+go(screen,extra){this.setState({screen,menuOpen:false,aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',svDone:false,svErr:'',sySel:[],syEx:[],syTab:'sym',inSel:[],syCopied:false,...(extra||{})});try{window.scrollTo({top:0})}catch(e){}}
 card(call){const [fn,arg]=call;const ko=this.state.lang;const warn=fn==='emergency_guide';
 const base={warn,bullets:[],links:[],go:()=>this.go('home')};let c;
 if(fn==='emergency_guide')c={kicker:'EMERGENCY',title:'지금 위급하다면 119',body:'의식이 흐리거나 숨쉬기 힘들거나 경련이 있으면 바로 신고하세요.',bullets:['제품 용기·라벨을 챙기세요','억지로 토하게 하지 마세요','노출 시간과 양을 기록하세요'],cta:'중독 사고 신고',go:()=>this.go('report',{repKind:'incident',repDone:false})};
@@ -3562,6 +3699,7 @@ else if(fn==='policy_brief')c={kicker:'POLICY BRIEF',title:'정책 브리프: �
 else if(fn==='open_hub'){const tb=HUBTAB[arg]||HUBTAB.compare;c={kicker:'RESEARCH HUB · '+tb.group,title:tb.label,body:tb.lead,bullets:tb.pts.slice(0,2),cta:'연구 지식에서 보기',go:()=>this.openHub(tb.gid,tb.id)};}
 else if(fn==='refs')c=this.refSearch(arg||'');
 else if(fn==='needs_survey')c={kicker:'수요조사 · 시안',title:'의료정보 수요조사',body:'진료·상담 현장에서 어떤 정보가 필요한지 알려 주세요. 센터가 어떤 자료를 먼저 정리할지 정하는 데 씁니다.',bullets:['환자·보호자 개인정보와 의료기관명은 입력하지 마세요','응답은 아직 센터로 전송되지 않는 시안입니다'],cta:'수요조사 참여',go:()=>this.go('survey')};
+else if(fn==='symptom_check')c={kicker:'RESEARCH PROTOTYPE',title:'증상·노출 단서 점검',body:'증상과 복용·노출 이력을 고르면 문헌에 기술된 중독 유형의 단서와 확인 질문을 보여 드립니다. 진단이 아니며, 위험 신호가 있으면 119 안내가 먼저 나옵니다.',bullets:['어떤 입력에도 안전하다는 결론은 내리지 않습니다','입력은 이 기기 밖으로 전송되지 않습니다'],cta:'점검 열기',go:()=>this.go('symptom')};
 else if(fn==='product_guide')c={kicker:'PRODUCT GUIDE · 예시',title:'생활 속 제품, 성분으로 확인하기',body:'특정 브랜드나 제품은 추천하지 않습니다. 제품군별로 어떤 성분을 확인할지 안내합니다.',bullets:['전성분 표시에서 성분명이나 CAS 번호를 찾아 물질 검색에 입력해 보세요','맞지 않았던 성분은 내 생활 기록에 저장해 두고 새 제품과 비교하세요','락스 같은 염소계 제품은 산성 세정제와 섞어 쓰지 않습니다'],links:PFAM.map(p=>({label:p.title,meta:p.ids.map(id=>sub(id).ko).join(' · '),href:'#',target:'',click:e=>{e.preventDefault();this.go('search',{searchView:'product'})}})),cta:'제품군별 보기',go:()=>this.go('search',{searchView:'product'})};
 else return null;
 c={...base,...c};c.bg=warn?'var(--wr)':'var(--sf)';c.fg=warn?'var(--wi)':'var(--ink)';c.border=warn?'var(--wr)':'var(--ln)';c.links=c.links||[];c.hasLinks=c.links.length>0;return c;}
@@ -3579,11 +3717,12 @@ hubHits.forEach(([re,id])=>{if(calls.length<4)calls.push(['open_hub',id])});
 const role=this.state.role;const ins=c=>{calls.splice(calls[0]&&calls[0][0]==='emergency_guide'?1:0,0,c)};
 if(role==='researcher'||/레퍼런스|참고문헌|문헌 찾|논문 찾|링크/.test(s)){ins(['refs',q]);for(let i=calls.length-1;i>=0;i--)if(calls[i][0]==='research_list')calls.splice(i,1)}
 if(role==='medic'&&/수요|설문|조사|필요한 정보/.test(s))ins(['needs_survey']);
+if(/(독극물|중독).*(여부|사용했|맞나|인지)|증상.*(독극물|중독)/.test(s))ins(['symptom_check']);
 if(/추천|대체|성분표|고르|고를/.test(s)||(role==='citizen'&&/제품|성분/.test(s)))calls.push(['product_guide']);
 if(calls.length<2)calls.push(['search_db',(hit||hit2)?'':q]);return calls.slice(0,4);}
 async ask(q){const role=ROLES.find(r=>r.id===this.state.role);this.setState({loading:true,result:null});
 const prompt=`당신은 숙명여자대학교 독극성물질연구센터 홈페이지의 UI 라우터다. 사용자 역할: ${role?role.ko:'미지정'}. 질문: "${q}".
-사용 가능한 함수: emergency_guide(), show_substance(id), clinical_protocol(id), search_db(query), report_form(kind: incident|consult|product), my_profile(), stats_dashboard(), research_list(), news_list(), policy_brief(), refs(query: 문헌·자료·사례 레퍼런스 검색), needs_survey(), product_guide(), open_hub(tab: ${Object.keys(HUBTAB).join('|')}).
+사용 가능한 함수: emergency_guide(), show_substance(id), clinical_protocol(id), search_db(query), report_form(kind: incident|consult|product), my_profile(), stats_dashboard(), research_list(), news_list(), policy_brief(), refs(query: 문헌·자료·사례 레퍼런스 검색), needs_survey(), product_guide(), symptom_check(), open_hub(tab: ${Object.keys(HUBTAB).join('|')}).
 id는 다음 중 하나: ${SUBS.filter(s=>!s.big).map(s=>s.id+'='+s.ko).join(', ')}.
 위급 가능성이 있으면 emergency_guide를 첫 번째로. 의료진이면 clinical_protocol 우선. 최대 4개.
 JSON만 출력: {"summary":"사용자에게 주는 한두 문장 한국어 답변","calls":[["fn","arg"]]}`;
@@ -3593,7 +3732,7 @@ pickRole(id){const r=ROLES.find(x=>x.id===id);const MSG={citizen:'시민 기준�
 renderVals(){const s=this.state,L=s.lang,t=T[L];const tone=this.props.tone&&!this._userTone?this.props.tone:s.tone;
 const isMobile=s.frame==='mobile'||(s.frame==='auto'&&s.w<1180);
 const navIds=['about','research','know','search','report','news','stats','my'];
-const SM={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사'],news:['공지사항','언론 보도','세미나'],stats:['상담 연령대','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
+const SM={about:['센터 소개','센터장 인사','연구 분야','오시는 길'],research:['논문','연구과제','공개 데이터'],rnd:['산업안전 데이터','AI 문제점 분석','변경 제안·신고','공동 연구 연계'],search:['물질 검색','물질 상세','제품군별 보기'],report:['중독 사고 신고','전문가 상담','나쁜 제품 경험 리포트','의료정보 수요조사','증상·노출 단서 점검'],news:['공지사항','언론 보도','세미나'],stats:['상담 연령대','원인 물질','정책 브리프'],my:['생활 패턴','맞지 않는 성분','리포트 타임라인','내 AI로 보내기','위젯·알림'],admin:['로그인','접수 관리']};
 SM.rnd=['연구자 로그인','산업안전 데이터','학술정보 심화','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
 const sitemap=[...navIds.filter(id=>id!=='know'),'rnd'].map(id=>({label:id==='rnd'?(L==='ko'?'R&D (연구자)':'R&D (Researchers)'):t[id],items:SM[id].map((l,k)=>({label:l,go:()=>this.goSub(id,k)})),itemsText:SM[id].join(' · '),go:()=>this.go(id)})).concat(HUBG.map(g=>({label:L==='ko'?g.label.ko:g.label.en,items:g.tabs.map(x=>({label:x.label,go:()=>this.openHub(g.id,x.id)})),itemsText:g.tabs.map(x=>x.label).join(' · '),go:()=>this.openHub(g.id)})));
 const scr=s.screen;const S=sub(s.subId);
@@ -3650,7 +3789,7 @@ subs:[['alert','성분 경고 알림','등록한 제품에서 맞지 않는 성�
 widgetMsg:s.subsOn.widget?(s.habits.includes('가스 보일러 사용')?'난방 시작 전 보일러 배기관을 점검하세요':'세정제는 섞지 말고 단독으로 사용하세요'):'위젯이 꺼져 있습니다',
 notLogged:!s.logged,logged:s.logged,doLogin:e=>{e.preventDefault();const pend=s.screen==='rnd'?s.rndPending:null;this.setState({logged:true,rndPending:null,rndNote:''});if(pend!==null&&pend!==undefined)this.rndApply(pend)},doLogout:()=>this.setState({logged:false}),
 queueEmpty:!s.queue.length,queue:s.queue.map((q,i)=>({...q,status:statusC[q.s][0],bg:statusC[q.s][1],fg:statusC[q.s][2],cycle:()=>this.setState({queue:s.queue.map((x,j)=>j===i?{...x,s:(x.s+1)%3}:x)})})),
-sendOpen:s.sendOpen,isRnd:scr==='rnd',...this.rndVals(),...this.menuVals(),...this.surveyVals(),...this.acadVals(),...this.detailVals()};}
+sendOpen:s.sendOpen,isRnd:scr==='rnd',...this.rndVals(),...this.menuVals(),...this.surveyVals(),...this.symptomVals(),...this.acadVals(),...this.detailVals()};}
 rndVals(){const s=this.state;const it=IND.find(x=>x.id===s.rndId);const stage=!s.rndId?1:s.rndLoading||!s.rndAna?2:!s.rndSent?3:!s.collabSent?4:5;
 const rows=IND.map(x=>({...x,r:x.m/x.l})).filter(x=>s.indFilter==='all'||(s.indFilter==='over'?x.r>=1:x.r>=.7)).sort((a,b)=>b.r-a.r);
 const allP=PARTNERS.flatMap(g=>g.items);
