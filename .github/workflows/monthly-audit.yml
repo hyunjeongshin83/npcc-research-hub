@@ -1,0 +1,38 @@
+# 매월 점검 (AI 없음, 비밀값 없음). 실패하면 이슈를 엽니다. 수정·게시는 하지 않습니다.
+# 처음에는 Actions 탭 > Monthly audit > Run workflow 로 수동 실행해 보세요. (이 파일은 GitHub 에서 아직 실행해 보지 못했습니다)
+name: Monthly audit
+on:
+  schedule:
+    - cron: '0 0 1 * *'   # 매월 1일 00:00 UTC = 한국 시간 09:00
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install test dependencies
+        run: npm --prefix tests install --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Tests
+        run: npm test
+      - name: Audit (fake/sample content)
+        run: npm run audit -- --strict
+      - name: Links (informational; 403/429 may only mean the site blocks bots)
+        run: npm run links
+        continue-on-error: true
+      - name: Is the deployed index.html the same as the build?
+        run: |
+          if cmp -s index.html dist/index.html; then echo "index.html matches the build"; else echo "::warning::index.html differs from dist/index.html"; fi
+      - name: Open an issue when something failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Monthly audit failed $(date -u +%Y-%m-%d)" --body "See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

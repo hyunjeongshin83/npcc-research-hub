@@ -1,0 +1,39 @@
+# 매주 "공지·소식 갱신" 이슈를 만들어 Copilot 에 배정합니다. Copilot 이 PR 을 열면 사람이 검토·병합합니다.
+# 필요: 저장소 Secret COPILOT_PAT (fine-grained 토큰, 이 저장소 하나, Issues: Read and write; Copilot 라이선스가 있는 계정이 만든 것).
+# 기본 GITHUB_TOKEN 으로는 Copilot 배정이 되지 않는다고 알려져 있어 PAT 가 필요합니다. 토큰 값은 Secret 에만 넣고 파일에 적지 마세요.
+# (이 파일은 GitHub 에서 아직 실행해 보지 못했습니다. Run workflow 로 먼저 시험하세요)
+name: Weekly news issue for Copilot
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # 매주 월요일 00:00 UTC = 한국 시간 09:00
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+    env:
+      HAS_PAT: ${{ secrets.COPILOT_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for an open auto-news issue
+        if: env.HAS_PAT == 'true'
+        id: open
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_PAT }}
+        run: |
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "[auto-news] in:title" --json number --jq 'length')
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+      - name: Create the issue and assign Copilot
+        if: env.HAS_PAT == 'true' && steps.open.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_PAT }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "[auto-news] $(date -u +%Y-%m-%d) 공지·소식 갱신" \
+            --body-file tasks/github/weekly_news_update.md \
+            --assignee "@copilot"
+      - name: Notice when the COPILOT_PAT secret is missing
+        if: env.HAS_PAT != 'true'
+        run: echo "::notice::COPILOT_PAT secret is not set, so no issue was created. See GITHUB_AUTOMATION_KO.md."
