@@ -1,0 +1,830 @@
+[
+ {
+  "id": "methanol",
+  "ko": "메탄올",
+  "en": "Methanol",
+  "cas": "67-56-1",
+  "cat": "산업용 용제",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "acetaminophen",
+  "ko": "아세트아미노펜",
+  "en": "Acetaminophen",
+  "cas": "103-90-2",
+  "cat": "의약품",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "co",
+  "ko": "일산화탄소",
+  "en": "Carbon monoxide",
+  "cas": "630-08-0",
+  "cat": "가스",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "naocl",
+  "ko": "차아염소산나트륨",
+  "en": "Sodium hypochlorite",
+  "cas": "7681-52-9",
+  "cat": "가정용 화학제품",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "formaldehyde",
+  "ko": "폼알데하이드",
+  "en": "Formaldehyde",
+  "cas": "50-00-0",
+  "cat": "실내 공기",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "dehp",
+  "ko": "프탈레이트(DEHP)",
+  "en": "DEHP (phthalate)",
+  "cas": "117-81-7",
+  "cat": "생활용품",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "lead",
+  "ko": "납",
+  "en": "Lead",
+  "cas": "7439-92-1",
+  "cat": "중금속",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "mit",
+  "ko": "메틸이소티아졸리논(MIT)",
+  "en": "Methylisothiazolinone",
+  "cas": "2682-20-4",
+  "cat": "생활용품",
+  "syn": [],
+  "kind": "sample"
+ },
+ {
+  "id": "acetone",
+  "ko": "아세톤",
+  "en": "Acetone",
+  "cas": "67-64-1",
+  "cat": "산업용 용제",
+  "syn": [
+   "프로파논"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "ethanol",
+  "ko": "에탄올",
+  "en": "Ethanol",
+  "cas": "64-17-5",
+  "cat": "산업용 용제",
+  "syn": [
+   "에틸알코올",
+   "주정"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "ipa",
+  "ko": "이소프로필알코올",
+  "en": "Isopropanol",
+  "cas": "67-63-0",
+  "cat": "산업용 용제",
+  "syn": [
+   "IPA",
+   "2-프로판올",
+   "isopropyl alcohol",
+   "2-propanol"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "toluene",
+  "ko": "톨루엔",
+  "en": "Toluene",
+  "cas": "108-88-3",
+  "cat": "산업용 용제",
+  "syn": [
+   "톨루올"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "xylene",
+  "ko": "자일렌",
+  "en": "Xylene",
+  "cas": "1330-20-7",
+  "cat": "산업용 용제",
+  "syn": [
+   "크실렌",
+   "xylol"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "benzene",
+  "ko": "벤젠",
+  "en": "Benzene",
+  "cas": "71-43-2",
+  "cat": "산업용 용제",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "tce",
+  "ko": "트리클로로에틸렌",
+  "en": "Trichloroethylene",
+  "cas": "79-01-6",
+  "cat": "산업용 용제",
+  "syn": [
+   "TCE",
+   "trichloroethene"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "pce",
+  "ko": "테트라클로로에틸렌",
+  "en": "Tetrachloroethylene",
+  "cas": "127-18-4",
+  "cat": "산업용 용제",
+  "syn": [
+   "퍼클로로에틸렌",
+   "perchloroethylene",
+   "PCE"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "dcm",
+  "ko": "디클로로메탄",
+  "en": "Dichloromethane",
+  "cas": "75-09-2",
+  "cat": "산업용 용제",
+  "syn": [
+   "염화메틸렌",
+   "methylene chloride"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "chcl3",
+  "ko": "클로로포름",
+  "en": "Chloroform",
+  "cas": "67-66-3",
+  "cat": "산업용 용제",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "mek",
+  "ko": "메틸에틸케톤",
+  "en": "Methyl ethyl ketone",
+  "cas": "78-93-3",
+  "cat": "산업용 용제",
+  "syn": [
+   "MEK",
+   "2-부탄온",
+   "2-butanone"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "hexane",
+  "ko": "n-헥산",
+  "en": "n-Hexane",
+  "cas": "110-54-3",
+  "cat": "산업용 용제",
+  "syn": [
+   "헥산",
+   "hexane"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "styrene",
+  "ko": "스티렌",
+  "en": "Styrene",
+  "cas": "100-42-5",
+  "cat": "산업용 용제",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "eg",
+  "ko": "에틸렌글리콜",
+  "en": "Ethylene glycol",
+  "cas": "107-21-1",
+  "cat": "산업용 용제",
+  "syn": [
+   "부동액",
+   "antifreeze"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "dmf",
+  "ko": "N,N-다이메틸폼아마이드",
+  "en": "N,N-Dimethylformamide",
+  "cas": "68-12-2",
+  "cat": "산업용 용제",
+  "syn": [
+   "DMF",
+   "디메틸포름아미드"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "hcl",
+  "ko": "염산",
+  "en": "Hydrochloric acid",
+  "cas": "7647-01-0",
+  "cat": "산·염기",
+  "syn": [
+   "hydrogen chloride",
+   "염화수소"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "h2so4",
+  "ko": "황산",
+  "en": "Sulfuric acid",
+  "cas": "7664-93-9",
+  "cat": "산·염기",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "hno3",
+  "ko": "질산",
+  "en": "Nitric acid",
+  "cas": "7697-37-2",
+  "cat": "산·염기",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "naoh",
+  "ko": "수산화나트륨",
+  "en": "Sodium hydroxide",
+  "cas": "1310-73-2",
+  "cat": "산·염기",
+  "syn": [
+   "가성소다",
+   "양잿물",
+   "caustic soda"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "koh",
+  "ko": "수산화칼륨",
+  "en": "Potassium hydroxide",
+  "cas": "1310-58-3",
+  "cat": "산·염기",
+  "syn": [
+   "가성칼리",
+   "caustic potash"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "hf",
+  "ko": "불화수소",
+  "en": "Hydrogen fluoride",
+  "cas": "7664-39-3",
+  "cat": "산·염기",
+  "syn": [
+   "불산",
+   "hydrofluoric acid"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "h3po4",
+  "ko": "인산",
+  "en": "Phosphoric acid",
+  "cas": "7664-38-2",
+  "cat": "산·염기",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "acoh",
+  "ko": "아세트산",
+  "en": "Acetic acid",
+  "cas": "64-19-7",
+  "cat": "산·염기",
+  "syn": [
+   "초산",
+   "식초"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "nh3",
+  "ko": "암모니아",
+  "en": "Ammonia",
+  "cas": "7664-41-7",
+  "cat": "가스",
+  "syn": [
+   "암모니아수",
+   "NH3"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "cl2",
+  "ko": "염소",
+  "en": "Chlorine",
+  "cas": "7782-50-5",
+  "cat": "가스",
+  "syn": [
+   "chlorine gas"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "h2s",
+  "ko": "황화수소",
+  "en": "Hydrogen sulfide",
+  "cas": "7783-06-4",
+  "cat": "가스",
+  "syn": [
+   "H2S"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "no2",
+  "ko": "이산화질소",
+  "en": "Nitrogen dioxide",
+  "cas": "10102-44-0",
+  "cat": "가스",
+  "syn": [
+   "NO2"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "so2",
+  "ko": "이산화황",
+  "en": "Sulfur dioxide",
+  "cas": "7446-09-5",
+  "cat": "가스",
+  "syn": [
+   "아황산가스",
+   "SO2"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "co2",
+  "ko": "이산화탄소",
+  "en": "Carbon dioxide",
+  "cas": "124-38-9",
+  "cat": "가스",
+  "syn": [
+   "CO2"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "propane",
+  "ko": "프로판",
+  "en": "Propane",
+  "cas": "74-98-6",
+  "cat": "가스",
+  "syn": [
+   "LPG"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "butane",
+  "ko": "부탄",
+  "en": "Butane",
+  "cas": "106-97-8",
+  "cat": "가스",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "vcm",
+  "ko": "염화비닐",
+  "en": "Vinyl chloride",
+  "cas": "75-01-4",
+  "cat": "산업화학물질",
+  "syn": [
+   "vinyl chloride monomer",
+   "VCM"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "eto",
+  "ko": "산화에틸렌",
+  "en": "Ethylene oxide",
+  "cas": "75-21-8",
+  "cat": "산업화학물질",
+  "syn": [
+   "EO",
+   "에틸렌옥사이드"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "phenol",
+  "ko": "페놀",
+  "en": "Phenol",
+  "cas": "108-95-2",
+  "cat": "산업화학물질",
+  "syn": [
+   "석탄산",
+   "carbolic acid"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "gluta",
+  "ko": "글루타르알데하이드",
+  "en": "Glutaraldehyde",
+  "cas": "111-30-8",
+  "cat": "산업화학물질",
+  "syn": [
+   "glutaral"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "naphthalene",
+  "ko": "나프탈렌",
+  "en": "Naphthalene",
+  "cas": "91-20-3",
+  "cat": "생활용품",
+  "syn": [
+   "좀약"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "pdcb",
+  "ko": "파라디클로로벤젠",
+  "en": "1,4-Dichlorobenzene",
+  "cas": "106-46-7",
+  "cat": "생활용품",
+  "syn": [
+   "p-DCB",
+   "파라디클로로벤젠"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "limonene",
+  "ko": "D-리모넨",
+  "en": "D-Limonene",
+  "cas": "5989-27-5",
+  "cat": "생활용품",
+  "syn": [
+   "limonene",
+   "리모넨"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "bpa",
+  "ko": "비스페놀 A",
+  "en": "Bisphenol A",
+  "cas": "80-05-7",
+  "cat": "생활용품",
+  "syn": [
+   "BPA"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "dbp",
+  "ko": "프탈산디부틸",
+  "en": "Dibutyl phthalate",
+  "cas": "84-74-2",
+  "cat": "생활용품",
+  "syn": [
+   "DBP"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "triclosan",
+  "ko": "트리클로산",
+  "en": "Triclosan",
+  "cas": "3380-34-5",
+  "cat": "생활용품",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "pfoa",
+  "ko": "과불화옥탄산",
+  "en": "Perfluorooctanoic acid",
+  "cas": "335-67-1",
+  "cat": "환경오염물질",
+  "syn": [
+   "PFOA"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "pfos",
+  "ko": "과불화옥탄설폰산",
+  "en": "Perfluorooctanesulfonic acid",
+  "cas": "1763-23-1",
+  "cat": "환경오염물질",
+  "syn": [
+   "PFOS"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "acrylamide",
+  "ko": "아크릴아마이드",
+  "en": "Acrylamide",
+  "cas": "79-06-1",
+  "cat": "환경오염물질",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "bap",
+  "ko": "벤조[a]피렌",
+  "en": "Benzo[a]pyrene",
+  "cas": "50-32-8",
+  "cat": "환경오염물질",
+  "syn": [
+   "BaP",
+   "벤조피렌"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "tcdd",
+  "ko": "2,3,7,8-TCDD (다이옥신)",
+  "en": "2,3,7,8-Tetrachlorodibenzo-p-dioxin",
+  "cas": "1746-01-6",
+  "cat": "환경오염물질",
+  "syn": [
+   "다이옥신",
+   "dioxin",
+   "TCDD"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "asbestos",
+  "ko": "석면",
+  "en": "Asbestos",
+  "cas": "1332-21-4",
+  "cat": "환경오염물질",
+  "syn": [
+   "asbestos"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "radon",
+  "ko": "라돈",
+  "en": "Radon",
+  "cas": "10043-92-2",
+  "cat": "실내 공기",
+  "syn": [
+   "radon"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "hg",
+  "ko": "수은",
+  "en": "Mercury",
+  "cas": "7439-97-6",
+  "cat": "중금속",
+  "syn": [
+   "mercury"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "cd",
+  "ko": "카드뮴",
+  "en": "Cadmium",
+  "cas": "7440-43-9",
+  "cat": "중금속",
+  "syn": [
+   "cadmium"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "as",
+  "ko": "비소",
+  "en": "Arsenic",
+  "cas": "7440-38-2",
+  "cat": "중금속",
+  "syn": [
+   "arsenic"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "cr",
+  "ko": "크로뮴",
+  "en": "Chromium",
+  "cas": "7440-47-3",
+  "cat": "중금속",
+  "syn": [
+   "크롬",
+   "chromium"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "ni",
+  "ko": "니켈",
+  "en": "Nickel",
+  "cas": "7440-02-0",
+  "cat": "중금속",
+  "syn": [
+   "nickel"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "mn",
+  "ko": "망가니즈",
+  "en": "Manganese",
+  "cas": "7439-96-5",
+  "cat": "중금속",
+  "syn": [
+   "망간",
+   "manganese"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "paraquat",
+  "ko": "파라콰트 디클로라이드",
+  "en": "Paraquat dichloride",
+  "cas": "1910-42-5",
+  "cat": "농약",
+  "syn": [
+   "파라쿼트",
+   "paraquat"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "glyphosate",
+  "ko": "글리포세이트",
+  "en": "Glyphosate",
+  "cas": "1071-83-6",
+  "cat": "농약",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "chlorpyrifos",
+  "ko": "클로르피리포스",
+  "en": "Chlorpyrifos",
+  "cas": "2921-88-2",
+  "cat": "농약",
+  "syn": [],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "ddvp",
+  "ko": "디클로르보스",
+  "en": "Dichlorvos",
+  "cas": "62-73-7",
+  "cat": "농약",
+  "syn": [
+   "DDVP"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "ibuprofen",
+  "ko": "이부프로펜",
+  "en": "Ibuprofen",
+  "cas": "15687-27-1",
+  "cat": "의약품",
+  "syn": [
+   "브루펜",
+   "애드빌"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "aspirin",
+  "ko": "아스피린",
+  "en": "Aspirin (acetylsalicylic acid)",
+  "cas": "50-78-2",
+  "cat": "의약품",
+  "syn": [
+   "아세틸살리실산",
+   "acetylsalicylic acid"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "nicotine",
+  "ko": "니코틴",
+  "en": "Nicotine",
+  "cas": "54-11-5",
+  "cat": "생활용품",
+  "syn": [
+   "e-liquid"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "cmit",
+  "ko": "클로로메틸이소티아졸리논(CMIT)",
+  "en": "Chloromethylisothiazolinone",
+  "cas": "26172-55-4",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "CMIT",
+   "MCI"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "cmitmit",
+  "ko": "CMIT/MIT 혼합물",
+  "en": "CMIT/MIT mixture",
+  "cas": "55965-84-9",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "Kathon",
+   "카톤"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "h2o2",
+  "ko": "과산화수소",
+  "en": "Hydrogen peroxide",
+  "cas": "7722-84-1",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "옥시풀",
+   "hydrogen peroxide solution"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "spc",
+  "ko": "과탄산나트륨",
+  "en": "Sodium percarbonate",
+  "cas": "15630-89-4",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "sodium carbonate peroxyhydrate"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "bac",
+  "ko": "염화벤잘코늄",
+  "en": "Benzalkonium chloride",
+  "cas": "8001-54-5",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "BAC",
+   "benzalkonium"
+  ],
+  "kind": "identifier_only"
+ },
+ {
+  "id": "phmg",
+  "ko": "폴리헥사메틸렌구아니딘(PHMG)",
+  "en": "Polyhexamethylene guanidine",
+  "cas": "57028-96-3",
+  "cat": "가정용 화학제품",
+  "syn": [
+   "PHMG",
+   "PHMG-p",
+   "폴리헥사메틸렌구아니딘 인산염"
+  ],
+  "kind": "identifier_only"
+ }
+]

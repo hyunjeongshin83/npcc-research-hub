@@ -1,0 +1,21 @@
+{
+ "built": "2026-11-27",
+ "total_ext_rows": 6004,
+ "kosha_rows_valid_cas": 6002,
+ "kosha_rows_invalid_cas_dropped": 0,
+ "pubchem_verified": 2004,
+ "excluded_because_already_in_core": 0,
+ "ko_source_counts": {
+  "kosha": 6002,
+  "none": 2
+ },
+ "with_ko_pct": 100.0,
+ "translation_eval_vs_kosha": {
+  "n_pairs": 2002,
+  "rule_covered": 0,
+  "rule_coverage": 0.0,
+  "rule_exact_agree_of_covered": null,
+  "note": "KOSHA 국문명과 표기 변이 통일 후 완전 일치한 비율. 불일치 중 상당수는 표기 관행 차이(디/다이 등)일 수 있어 하한치입니다."
+ },
+ "file_bytes": 498413
+}
