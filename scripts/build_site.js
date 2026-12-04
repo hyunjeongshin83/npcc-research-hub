@@ -19,3 +19,12 @@ fs.mkdirSync(p("dist"), { recursive: true });
 fs.writeFileSync(p("dist/index.html"), out, "utf8");
 const buf = Buffer.from(out, "utf8");
 console.log(JSON.stringify({ file: "dist/index.html", bytes: buf.length, gitBlobSha: gitBlobSha(buf), sha256: sha256(buf), title: m[1] }, null, 1));
+
+// Mobile edition (m/index.html): same page, forced 400px mobile layout, no phone auto-redirect.
+const redirRe = /<script id="npcc-redirect">[\s\S]*?<\/script>\r?\n?/;
+if (!redirRe.test(out)) fail("npcc-redirect script missing from head");
+const mob = out.replace(redirRe, '<script>window.NPCC_EDITION="mobile"</script>\n');
+if ((mob.match(/<x-dc(?:\s[^>]*)?>/g) || []).length !== 1) fail("mobile edition must contain exactly one <x-dc>");
+fs.mkdirSync(p("dist/m"), { recursive: true });
+fs.writeFileSync(p("dist/m/index.html"), mob, "utf8");
+console.log("mobile edition: dist/m/index.html " + Buffer.byteLength(mob, "utf8") + " bytes");
