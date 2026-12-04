@@ -72,7 +72,7 @@ async function failIssue(file) {
   try { okGate = JSON.parse(fs.readFileSync(stampFile, "utf8").replace(/^\uFEFF/, "")).sha256 === sha256(fs.readFileSync(dist)); } catch (e) {}
   if (!okGate) die("dist/index.html has not passed the tests (no matching dist/tests_passed.json). No PR.", 3);
 
-  const DEPLOY = ["index.html", "substances_ext.json"];
+  const DEPLOY = ["index.html", "m/index.html", "substances_ext.json"];
   const SOURCES = ["data/news.json", "data/papers.json", "data/areas.json"]; // only if the repository already tracks them
   const changes = []; let remoteIndex = null;
   for (const name of DEPLOY.concat(SOURCES)) {

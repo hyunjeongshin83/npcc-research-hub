@@ -15,26 +15,27 @@ const stamp = p("dist/tests_passed.json"), idx = p("dist/index.html");
 if (!fs.existsSync(idx)) die("dist/index.html missing: run npm run build", 2);
 let okGate = false; try { okGate = JSON.parse(fs.readFileSync(stamp, "utf8").replace(/^\uFEFF/, "")).sha256 === sha256(fs.readFileSync(idx)); } catch (e) {}
 if (!okGate) die("dist/index.html has not passed `npm test` (no matching dist/tests_passed.json). Not publishing.", 3);
-const FILES = [["dist/index.html", "index.html"], ["README.md", "README.md"], ["data/substances_ext.json", "substances_ext.json"]];
+const FILES = [["dist/index.html", "index.html"], ["README.md", "README.md"], ["data/substances_ext.json", "substances_ext.json"], ["dist/m/index.html", "m/index.html"]];
 const api = async (method, urlPath, body) => {
   const r = await fetch("https://api.github.com/repos/" + REPO + urlPath, { method, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "npcc-site-publisher", "Cache-Control": "no-cache", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
   return { status: r.status, json: j };
 };
+const enc = (s) => s.split("/").map(encodeURIComponent).join("/");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   let lastCommit = null;
   for (const [local, remote] of FILES) {
     const file = p(local); if (!fs.existsSync(file)) { console.log("skip (missing): " + local); continue; }
     const buf = fs.readFileSync(file), want = gitBlobSha(buf);
-    let cur = dry && !token ? { status: 0 } : await api("GET", "/contents/" + encodeURIComponent(remote) + "?ref=" + BRANCH);
+    let cur = dry && !token ? { status: 0 } : await api("GET", "/contents/" + enc(remote) + "?ref=" + BRANCH);
     const curSha = cur.status === 200 ? cur.json.sha : null;
     if (curSha === want) { console.log("unchanged  " + remote); continue; }
     if (dry) { console.log("would update " + remote + " (" + buf.length + " bytes)"); continue; }
-    const put = await api("PUT", "/contents/" + encodeURIComponent(remote), Object.assign({ message, content: buf.toString("base64"), branch: BRANCH }, curSha ? { sha: curSha } : {}));
+    const put = await api("PUT", "/contents/" + enc(remote), Object.assign({ message, content: buf.toString("base64"), branch: BRANCH }, curSha ? { sha: curSha } : {}));
     if (put.status !== 200 && put.status !== 201) die("PUT " + remote + " failed: HTTP " + put.status + " " + (put.json && put.json.message), 4);
     lastCommit = put.json.commit.sha;
-    const chk = await api("GET", "/contents/" + encodeURIComponent(remote) + "?ref=" + BRANCH + "&_=" + Date.now());
+    const chk = await api("GET", "/contents/" + enc(remote) + "?ref=" + BRANCH + "&_=" + Date.now());
     console.log((chk.json && chk.json.sha === want ? "updated    " : "UPDATED BUT HASH DIFFERS ") + remote + " commit " + lastCommit.slice(0, 10));
   }
   if (lastCommit) { for (let i = 0; i < 12; i++) { await sleep(10000); const b = await api("GET", "/pages/builds/latest"); if (b.json && b.json.commit === lastCommit) { console.log("Pages build: " + b.json.status); if (b.json.status !== "building") break; } } }
