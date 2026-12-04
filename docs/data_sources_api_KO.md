@@ -5,19 +5,19 @@
 | 소스 | 링크 | 상태 | 키 보관 |
 |---|---|---|---|
 | EPA CTX(CompTox) API | https://www.epa.gov/node/290114 | 2026-12-04 ccte_api@epa.gov 로 키 요청 메일 발송, 회신 대기 | 환경변수 `EPA_CTX_KEY` |
-| 식약처 의약품 제품 허가정보 (data.go.kr 15095677) | https://www.data.go.kr/data/15095677/openapi.do?format=md | 활용신청 필요(사람) | 환경변수 `DATA_GO_KR_KEY` |
-| 물질안전보건자료 조회 서비스 (data.go.kr 15157612) | https://www.data.go.kr/data/15157612/openapi.do | 활용신청 필요(사람) | 동일 |
-| 유독물 GHS 정보 조회 서비스 (data.go.kr 15149423) | https://www.data.go.kr/data/15149423/openapi.do?format=md | 활용신청 필요(사람) | 동일 |
+| 식약처 의약품 제품 허가정보 (data.go.kr 15095677) | https://www.data.go.kr/data/15095677/openapi.do?format=md | 활용신청 완료·승인(2026-12-04 사용자 확인), 접속 확인됨 | 환경변수 `DATA_GO_KR_KEY` |
+| 물질안전보건자료 조회 서비스 (data.go.kr 15157612) | https://www.data.go.kr/data/15157612/openapi.do | 활용신청 완료·승인(2026-12-04 사용자 확인), 접속 확인됨 | 동일 |
+| 유독물 GHS 정보 조회 서비스 (data.go.kr 15149423) | https://www.data.go.kr/data/15149423/openapi.do?format=md | 활용신청 완료·승인(2026-12-04 사용자 확인), 접속 확인됨 | 동일 |
 
 규칙: 키는 환경변수·Secret 에만 두고 파일·로그·PR·채팅에 쓰지 않는다. 브라우저(공개 페이지)에 키를 넣지 않고 수집은 서버/스크립트에서만 한다. 수집 결과는 식별자(CAS/CID)와 출처 링크만, 근거 등급 "미확인"으로 시작한다. 제한 물질(`RESTRICTED_CAS`)은 제외한다. CAS 없이 CID/DTXSID 만 있는 레코드는 CAS 로 확인될 때까지 보류하고, 제한 물질 목록과 대조되기 전에는 공개 데이터에 넣지 않는다.
 
-## 후보 데이터(미신청 · 2026-12-04 사용자 제공 목록, 내용 미검증)
+## 후보 데이터(파일 데이터는 미신청·미내려받음 · 2026-12-04 사용자 제공 목록, 내용 미검증)
 
 아래는 사용자가 전달한 추천 목록의 요약이며 AI가 원문을 열어 확인하지 않았다. 도입은 B 영역(사람 승인 후)이다. 파일 데이터는 내려받기 전에 사람이 파일명·출처·크기와 이용 조건(공공누리 유형 등)을 확인한다.
 
 | 구분 | 이름 | 링크 | 메모(전달받은 요약) |
 |---|---|---|---|
-| 오픈API | 한국환경공단 유독물GHS 정보 조회 서비스 (15149423) | https://data.go.kr/data/15149423/openapi.do | 신청·승인 완료(2026-12-04). `ghsList` 에 `searchGubun`(2=CAS로 추정) + `searchNm` 필수, 형식 파라미터는 붙이지 않는다. 접속 확인됨 |
+| 오픈API | 한국환경공단 유독물GHS 정보 조회 서비스 (15149423) | https://data.go.kr/data/15149423/openapi.do | 위 등록부와 같이 신청·승인 완료(2026-12-04). `ghsList` 에 `searchGubun`(2=CAS로 추정) + `searchNm` 필수, 형식 파라미터는 붙이지 않는다. 접속 확인됨 |
 | 파일 | 한국가스안전공사 유해화학물질정보 (15066848) | https://data.go.kr/data/15066848/fileData.do | CSV, CAS·UN번호·물성·누출 방재 요령. 방재 요령 문구는 치료·응급 문구가 아닌지 확인 후 식별자·출처 링크만 사용 |
 | 파일 | 당진시 화학물질 사고 및 유해위험지표 (15110061) | https://data.go.kr/data/15110061/fileData.do | CSV, 2023-03 갱신. 지자체 단위·오래됨 |
 | 파일 | 당진시 화학물질 유해 위험 코드 정보 (15110087) | https://data.go.kr/data/15110087/fileData.do | CSV, 2024-04 갱신. GHS/유해위험 코드 |
