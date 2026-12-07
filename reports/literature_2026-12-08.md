@@ -29,3 +29,33 @@ bioRxiv: 검색 도구가 키워드 검색을 지원하지 않아 미조회. ChE
 - PR(초안): #16 평가 건수 계산기 입력·표시 오류 수정, #17 물질 검색 0건 안내 문구.
 - F 연구 DB: Drive에서 기존 'NPCC 연구 데이터베이스 (임시)'를 찾지 못해 생성하려 했으나 **Drive 저장 용량 초과**로 실패. xlsx는 실행 세션에서 파일로 전달.
 - 제안(문의 메일 주소): 사이트에 연락 메일을 넣을 위치와 문구는 소유자 결정 전까지 반영하지 않음. 결정 시 후보 위치는 '센터 소개 > 오시는 길' 화면.
+
+---
+
+## 2차 실행 (KST 03시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록(또는 발췌)만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 의약품(pharma), 예측·조기경보(pred)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pharma | PMID 43118971 | https://doi.org/10.3346/jkms.2026.41.e300 | 항우울제 이상사례 신호: KAERS와 WHO VigiBase 비교(Kim 외, J Korean Med Sci 2026) | 반영(후보 1줄) |
+| pharma | PMID 42940522 | https://doi.org/10.3390/healthcare14203479 | 금연치료제 이상사례 보고 양상, KAERS 불균형 분석(Healthcare 2026) | 미반영(후보) |
+| pharma | PMID 42797385 | https://doi.org/10.3390/ph19091340 | 마황 관련 이상사례, KAERS 불균형 분석과 네트워크 약리(Pharmaceuticals 2026) | 미반영(후보) |
+| pred | PMID 39313416 | https://doi.org/10.1111/add.16674 | 시계열 이상 탐지(Farrington)로 약물 과다복용 급증 조기 탐지 평가, 미국 2개 주(Addiction 2025) | 미반영(후보) |
+| pred | DOI 10.1002/pds.70469 | https://doi.org/10.1002/pds.70469 | 온라인 언급량 모니터링을 약물 오용 조기경보 보조로 검토(Wiley 발췌) | 미반영 |
+| pred | PMID 43013761 | https://doi.org/10.1080/15563650.2026.2750476 | 금단 관련 상담을 독성감시 신호로 검토, 미국 한 주의 독성센터(Clin Toxicol 2026) | 미반영(후보) |
+| pred/compare | PMID 43017926 | https://doi.org/10.1080/15563650.2026.2754283 | 네팔 첫 병원 기반 중독정보센터 시범 운영 기술(Clin Toxicol 2026) | 미반영(후보) |
+| kcase 참고 | PMID 38421362 | https://doi.org/10.1080/15563650.2024.2310743 | 급성 중독 사망 예측 점수의 한국 자료 외부 검증(Clin Toxicol 2024) | 미반영 |
+
+출처: PubMed, Wiley Scholar Gateway.
+ClinicalTrials.gov: overdose OR poisoning·Korea·2025년 이후 시작 1건(NCT06963424)은 중독 연구가 아니라 제외.
+bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 대상 탭이 화합물 질문이 아니라 미조회.
+한계: PubMed의 'poison center + early warning + signal detection', '한국 전국 응급실 약물 과다복용' 검색식은 결과 0건이었음(검색식이 좁았을 수 있음).
+
+### D 웹 수집
+- 뉴스 후보(원문 페이지를 열어 확인, **data/news.json 미반영**): 여성신문, 2025.02.11, 국가 독성물질 중독감시센터 도입을 주장한 국회 토론회 관련 보도 — https://www.womennews.co.kr/news/articleView.html?idxno=258037 . 같은 토론회 항목이 이미 목록에 있어 추가 여부는 사람이 결정.
+- 2026-11 검색 결과의 '중독 예방·치료 주간' 보도는 마약·행위 중독 범위라 제외.
+
+### E 기능안 · F 연구 DB (2차)
+- E: CSV 불러오기에 읽을 행이 없을 때 안내 — [AI 초안] PR #18.
+- F: Drive 업로드는 이번에도 **저장 용량 초과**로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
