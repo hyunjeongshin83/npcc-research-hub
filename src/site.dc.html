@@ -1240,6 +1240,7 @@ const SUBX=[["acetone","아세톤","Acetone","67-64-1","산업용 용제","매�
 SUBS.push(...SUBX.map(([id,ko,en,cas,cat,products,syn])=>({id,ko,en,cas,cat,products,syn,ext:true,lv:0,route:'—',sym:'수록된 요약이 없습니다. 아래 연구 자료와 외부 자료 링크를 참고하세요.',first:'노출이 의심되고 증상이 있으면 즉시 119에 연락하세요. 이 화면에는 이 물질의 응급 대처 요약이 없습니다.',pro:{tox:'—',test:'—',tx:'—',obs:'—'}})));
 const CORE_S=SUBS.filter(x=>!x.ext).length,CORE_X=SUBS.filter(x=>x.ext).length;
 const KO_VAR=[['폼','포름'],['하이드','히드'],['아마이드','아미드'],['트라이','트리'],['다이','디'],['아이소','이소'],['뷰','부'],['싸이','사이'],['에터','에테르'],['알콜','알코올'],['크로뮴','크롬'],['망가니즈','망간'],['소듐','나트륨'],['포타슘','칼륨'],['술폰','설폰'],['플루오린','불']];
+const casNorm=t=>String(t||'').replace(/[\u2010-\u2015\u2212\uFF0D]/g,'-').replace(/[\uFF10-\uFF19]/g,d=>String.fromCharCode(d.charCodeAt(0)-0xFEE0));
 const nk=t=>{let x=String(t||'').toLowerCase().replace(/[\s\-_·,()\[\]\/]/g,'');for(const [a,b] of KO_VAR)x=x.split(a).join(b);return x};
 const EXTDB={state:'none',n:0,built:'',src:null,fl:''};
 const EXT_CAT={K:'KOSHA MSDS 수록 물질',H:'HSDB 수록 물질',P:'PubChem 수록 물질'};
@@ -1431,7 +1432,7 @@ myShowPattern:s.mySub===-1||s.mySub===0,myShowAvoid:s.mySub===-1||s.mySub===1,my
 searchShowList:s.searchView!=='product',searchShowProduct:s.searchView==='product',
 pfams:PFAM.map(p=>({title:p.title,desc:p.desc,items:p.ids.map(id=>{const x=sub(id);return{name:x.ko,cas:x.cas,level:LV[x.lv]||'식별 정보',open:()=>this.go('detail',{subId:id})}})})),
 rndNoteOn:!!s.rndNote,rndNoteMsg:s.rndNote};}
-idVals(){const s=this.state,v=(s.idIn||'').trim().replace(/\s+/g,'');let r;
+idVals(){const s=this.state,v=casNorm((s.idIn||'').trim().replace(/\s+/g,''));let r;
 const g=gtinOk(v),c=casOk(v);
 if(!v)r={bg:'var(--bg)',fg:'var(--mu)',title:'입력을 기다리는 중',msg:'GTIN(8·12·13·14자리 숫자) 또는 CAS 번호를 입력하세요.'};
 else if(g!==null)r=g?{bg:'var(--so)',fg:'var(--ink)',title:'GTIN 체크섬 유효',msg:'GS1 mod-10 검사를 통과했습니다. 14자리 정규화: '+v.padStart(14,'0')+'. 제품이 맞다는 뜻은 아닙니다.'}:{bg:'var(--wr)',fg:'var(--wi)',title:'GTIN 체크섬 불일치',msg:'마지막 자리(검사 숫자)가 맞지 않습니다. 입력 오류를 확인하세요.'};
@@ -1545,7 +1546,7 @@ const SM={about:['센터 소개','센터장 인사','연구 분야','오시는 �
 SM.rnd=['연구자 로그인','산업안전 데이터','학술정보 심화','AI 문제점 분석','변경 제안·신고','공동 연구 연계','접수 관리'];
 const sitemap=[...navIds.filter(id=>id!=='know'),'rnd'].map(id=>({label:id==='rnd'?(L==='ko'?'R&D (연구자)':'R&D (Researchers)'):t[id],items:SM[id].map((l,k)=>({label:l,go:()=>this.goSub(id,k)})),itemsText:SM[id].join(' · '),go:()=>this.go(id)})).concat(HUBG.map(g=>({label:L==='ko'?g.label.ko:g.label.en,items:g.tabs.map(x=>({label:x.label,go:()=>this.openHub(g.id,x.id)})),itemsText:g.tabs.map(x=>x.label).join(' · '),go:()=>this.openHub(g.id)})));
 const scr=s.screen;const S=sub(s.subId);
-const nkq=s.sq?nk(s.sq):'';const casQ=/^\d{2,7}-\d{2}-\d$/.test((s.sq||'').trim())?s.sq.trim():'';const filtered=SUBS.filter(x=>(s.cat==='전체'||x.cat===s.cat)&&(casQ?x.cas===casQ:!s.sq||(x.ko+x.en+x.cas+x.products+(x.syn||[]).join(' ')).toLowerCase().includes(s.sq.toLowerCase())||(nkq&&(x._k||(x._k=nk(x.ko+' '+x.en+' '+(x.syn||[]).join(' ')))).includes(nkq))||(/^[ㄱ-ㅎ]+$/.test(s.sq.trim())&&choOf(x.ko).includes(s.sq.trim()))));
+const nkq=s.sq?nk(s.sq):'';const casN=casNorm((s.sq||'').trim());const casQ=/^\d{2,7}-\d{2}-\d$/.test(casN)?casN:'';const filtered=SUBS.filter(x=>(s.cat==='전체'||x.cat===s.cat)&&(casQ?x.cas===casQ:!s.sq||(x.ko+x.en+x.cas+x.products+(x.syn||[]).join(' ')).toLowerCase().includes(s.sq.toLowerCase())||(nkq&&(x._k||(x._k=nk(x.ko+' '+x.en+' '+(x.syn||[]).join(' ')))).includes(nkq))||(/^[ㄱ-ㅎ]+$/.test(s.sq.trim())&&choOf(x.ko).includes(s.sq.trim()))));
 const lvC=lv=>lv===3?['var(--wr)','var(--wi)']:lv===2?['var(--so)','var(--ink)']:['var(--bg)','var(--mu)'];
 const repMeta={incident:{label:'중독 사고 신고',desc:'노출된 사람의 상태가 위급하면 이 양식 대신 119에 먼저 연락하세요.',f:[['who','노출된 사람','예: 만 3세 아동'],['what','원인 제품·물질','예: 락스, 세제 캡슐'],['when','노출 시각','예: 오늘 오후 2시경'],['contact','연락처','010-0000-0000']]},consult:{label:'전문가 상담',desc:'의료기관·행정기관 대상 독성 자문 요청입니다.',f:[['org','소속 기관','예: ○○병원 응급의학과'],['what','관련 물질','예: 메탄올'],['contact','회신 연락처','이메일 또는 전화']]},product:{label:'나쁜 제품 경험 리포트',desc:'맞지 않았던 제품과 증상을 남기면 연구 자료로 활용되고 내 생활 기록에도 저장됩니다.',f:[['product','제품명·브랜드','예: ○○ 물티슈'],['what','의심 성분 (알면)','예: MIT'],['when','사용 시기','예: 2026년 11월'],['symptom','증상','예: 손등 발진']]}};
 const rm=repMeta[s.repKind];
