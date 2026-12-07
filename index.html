@@ -3077,7 +3077,7 @@ input,textarea,select,button{font:inherit;color:inherit}
               <sc-for list="{{ hs.ps }}" as="hp"><p style="margin:0;font-size:15px;text-wrap:pretty">{{ hp }}</p></sc-for>
               <sc-if value="{{ hs.hasUl }}">
                 <div style="display:flex;flex-direction:column;gap:6px">
-                  <sc-for list="{{ hs.ul }}" as="hl"><div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px"><span style="color:var(--gr);font-weight:800">•</span><span style="text-wrap:pretty">{{ hl }}</span></div></sc-for>
+                  <sc-for list="{{ hs.ul }}" as="hl"><div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px"><span style="color:var(--gr);font-weight:800">•</span><span style="text-wrap:pretty;min-width:0;overflow-wrap:anywhere"><sc-for list="{{ hl.parts }}" as="hq"><sc-if value="{{ hq.isUrl }}"><a href="{{ hq.t }}" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:underline">{{ hq.t }}</a></sc-if><sc-if value="{{ hq.isText }}">{{ hq.t }}</sc-if></sc-for></span></div></sc-for>
                 </div>
               </sc-if>
               <sc-if value="{{ hs.hasTbl }}">
@@ -3690,7 +3690,7 @@ hubVals(){const s=this.state,L=s.lang;const g=HUBG.find(x=>x.id===s.hubGroup)||H
 const base={hubGroups:HUBG.map(x=>({icon:GICON[x.id],label:x.label[L],pick:()=>this.openHub(x.id),bg:x.id===g.id?'var(--ac)':'transparent',fg:x.id===g.id?'var(--ai)':'var(--ink)'})),
 hubTabs:g.tabs.map(x=>({label:x.label,pick:()=>this.setState({hubTab:x.id,xQ:'',xF:['all','all','all'],xMore:30,xSel:-1}),bg:x.id===tb.id?'var(--gr)':'transparent',fg:x.id===tb.id?'#FFFFFF':'var(--ink)'})),
 hubTitle:tb.label,hubLead:tb.lead,hubPts:tb.pts,
-hubSections:tb.sections.map(x=>({h:x.h,hasH:!!x.h,ps:x.ps,ul:x.ul,hasUl:x.ul.length>0,hasTbl:!!x.tbl,head:x.tbl?x.tbl.h:[],cols:x.tbl?x.tbl.cols:'1fr',rows:x.tbl?x.tbl.r.map(c=>({cells:c})):[],note:x.note,hasNote:!!x.note})),
+hubSections:tb.sections.map(x=>({h:x.h,hasH:!!x.h,ps:x.ps,ul:x.ul.map(t=>({parts:t.split(/(https?:\/\/[^\s<>"가-힣]+)/).flatMap((v,i)=>{if(i%2===0)return v?[{t:v,isText:true,isUrl:false}]:[];let u=v,tail='';while(/[.,;:]$/.test(u)||(u.endsWith(')')&&u.split(')').length>u.split('(').length)){tail=u.slice(-1)+tail;u=u.slice(0,-1)}return[{t:u,isText:false,isUrl:true}].concat(tail?[{t:tail,isText:true,isUrl:false}]:[])})})),hasUl:x.ul.length>0,hasTbl:!!x.tbl,head:x.tbl?x.tbl.h:[],cols:x.tbl?x.tbl.cols:'1fr',rows:x.tbl?x.tbl.r.map(c=>({cells:c})):[],note:x.note,hasNote:!!x.note})),
 wIdcheck:tb.widget==='idcheck',wRes:tb.widget==='res',wGene:tb.widget==='gene',wSs:tb.widget==='ss',wX:['cases','lit','countries','aiev','res'].includes(tb.widget)};
 const dflt={idIn:'',onIdIn:()=>{},idRes:{bg:'',fg:'',title:'',msg:''},idSamples:[],resQ:'',onResQ:()=>{},resEvChips:[],resAccChips:[],resKrToggle:()=>{},resKrBg:'',resKrFg:'',resCount:'',resRows:[],resHasMore:false,resMoreGo:()=>{},covHead:[],covRows:[],genePanels:[],geneHead:[],geneRows:[],geneSelTitle:'',geneSelName:'',geneSelLines:[],ssP:'',onSsP:()=>{},ssVol:'',onSsVol:()=>{},ssShare:'',onSsShare:()=>{},ssKChips:[],ssResult:'',ssMonths:'',ssRef:[],xTitle:'',xPh:'',xQ:'',onXQ:()=>{},xFilters:[],xCount:'',xRows:[],xHasMore:false,xMoreGo:()=>{}};
 return{...dflt,...base,...(base.wIdcheck?this.idVals():{}),...(base.wRes?this.resVals():{}),...(base.wGene?this.geneVals():{}),...(base.wSs?this.ssVals():{}),...(base.wX?this.xdVals(tb.widget,tb.label):{})};}
