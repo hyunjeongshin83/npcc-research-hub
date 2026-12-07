@@ -59,3 +59,34 @@ bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 대상 탭이 화�
 ### E 기능안 · F 연구 DB (2차)
 - E: CSV 불러오기에 읽을 행이 없을 때 안내 — [AI 초안] PR #18.
 - F: Drive 업로드는 이번에도 **저장 용량 초과**로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 3차 실행 (KST 04시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 한국 사례(kcase), 거버넌스·재원(governance), 장기·내분비·내피 발현(gene)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| kcase | korea.kr 148957088 | https://www.korea.kr/news/policyNewsView.do?newsId=148957088 | 2025-12-24 정책뉴스: 가습기살균제 사건을 '참사'로 규정, 배상체계 전환 방침 | 반영(후보 1줄) |
+| kcase | 파이낸셜뉴스 | https://www.fnnews.com/news/202609220931078007 | 2026-09-22 보도: 개정 시행령 의결, 공동책임 배상체계 2026-10-08 시행 예정 | 반영(후보 1줄) |
+| kcase | 뉴스핌 | https://www.newspim.com/news/view/20261021001139 | 2026-10-21 국감 보도: 태아기 노출 피해 판정 지연 지적 | 미반영(후보) |
+| kcase | PMID 42495931 | https://doi.org/10.1080/15563650.2026.2703877 | 전국 응급실 손상심층감시 자료의 소아·청소년 일반의약품 중독, 코로나19 전후 비교(Clin Toxicol 2026) | 미반영(후보) |
+| kcase | PMID 41380047 | https://doi.org/10.5811/westjem.47064 | 한국 중독 심정지 환자의 퇴원 생존 관련 점수 개발·검증(West J Emerg Med 2025) | 미반영(후보) |
+| kcase | PMID 42309850 | https://doi.org/10.1016/j.injury.2026.113425 | 119 이송 고령 중증손상 역학(중독 포함, Injury 2026) | 미반영(후보) |
+| kcase | PMID 39941608 | https://doi.org/10.3390/jcm14030937 | 일산화탄소 중독 후 내부 악성종양 위험, 건강보험 코호트(J Clin Med 2025) | 미반영(후보) |
+| kcase | DOI 10.1111/risa.14160 | https://doi.org/10.1111/risa.14160 | 살생물제 위해평가·관리 개관, 국내 소비자 위해감시(CISS) 설명 포함(Risk Analysis, Wiley 발췌) | 미반영(후보) |
+| gene | PMID 41535591 | https://doi.org/10.1007/s00204-025-04296-6 | 아세트아미노펜에 대한 사람 간 2D·3D 미세조직의 단일세포 전사체 반응(Arch Toxicol 2026) | 미반영(후보) |
+| gene | PMID 41610516 | https://doi.org/10.1016/j.redox.2026.104048 | 카드뮴 노출과 죽상경화, 내피 관련 다중오믹스(Redox Biol 2026) | 미반영(후보) |
+| governance | — | — | PubMed 'poison control center funding governance model'(2024~) 결과에서 직접 관련 문헌 확인 못 함 | 해당 없음 |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색.
+ClinicalTrials.gov: 'humidifier disinfectant OR chemical poisoning'·Korea 상위 10건에서 대상 탭에 직접 쓸 연구 없음(일산화탄소 중독 관찰 연구 3건은 임상 주제).
+bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### D 웹 수집
+위 정책·보도 3건은 원문을 열어 확인함. 중독감시센터 직접 관련 새 보도는 확인하지 못함. data/news.json 변경 없음.
+
+### E 기능안 · F 연구 DB (3차)
+- E: CAS 번호의 특수 하이픈·전각 숫자 인식 — [AI 초안] PR #19.
+- F: 아래 QA 보고 참고.
