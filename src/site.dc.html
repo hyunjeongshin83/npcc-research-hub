@@ -286,7 +286,8 @@ input,textarea,select,button{font:inherit;color:inherit}
       <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
         <section style="padding:48px 0;display:flex;flex-direction:column;gap:20px">
           <h1 style="margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(28px,4vw,40px)">{{ t.search }}</h1>
-          <sc-if value="{{ searchShowList }}" hint-placeholder-val="{{ true }}"><input value="{{ sq }}" onChange="{{ onSq }}" placeholder="{{ t.searchPh }}" style="min-height:56px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 18px;font-size:17px;outline:none">
+          <sc-if value="{{ searchShowList }}" hint-placeholder-val="{{ true }}"><input value="{{ sq }}" onChange="{{ onSq }}" aria-label="{{ t.searchPh }}" placeholder="{{ t.searchPh }}" style="min-height:56px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 18px;font-size:17px;outline:none">
+          <sc-if value="{{ sqHas }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearSq }}" style="align-self:flex-start;border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:40px">{{ clearSqLabel }}</button></sc-if>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <sc-for list="{{ catChips }}" as="cc" hint-placeholder-count="5">
               <button onClick="{{ cc.pick }}" style="border:1px solid var(--ln);background:{{ cc.bg }};color:{{ cc.fg }};border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer">{{ cc.label }}</button>
@@ -1570,7 +1571,7 @@ newsTop:NEWS.slice(0,3),newsAll:NEWS,
 areas:[{no:'—',title:'연구 분야 문안 준비 중',desc:'센터에서 확인한 연구 분야를 게시할 예정입니다.'}],
 resTabs:[['all','전체'],['research','논문'],['project','연구과제'],['data','데이터']].map(([k,l])=>({label:l,pick:()=>this.setState({resTab:k}),bg:s.resTab===k?'var(--ink)':'transparent',fg:s.resTab===k?'var(--bg)':'var(--ink)'})),
 papers:PAPERS.filter(p=>s.resTab==='all'||p.t===s.resTab),papersEmpty:!PAPERS.filter(p=>s.resTab==='all'||p.t===s.resTab).length,
-sq:s.sq,onSq:e=>this.setState({sq:e.target.value,subMore:24}),
+sq:s.sq,onSq:e=>this.setState({sq:e.target.value,subMore:24}),sqHas:!!s.sq,clearSq:()=>this.setState({sq:'',subMore:24}),clearSqLabel:L==='ko'?'검색어 지우기':'Clear search',
 catChips:['전체',...new Set(SUBS.map(x=>x.cat))].map(c=>({label:c,pick:()=>this.setState({cat:c,subMore:24}),bg:s.cat===c?'var(--ink)':'transparent',fg:s.cat===c?'var(--bg)':'var(--ink)'})),
 resultCount:filtered.length+(L==='ko'?'개 물질':' substances'),
 subHasMore:filtered.length>s.subMore,subMoreGo:()=>this.setState({subMore:s.subMore+24}),subMoreLabel:'더 보기 ('+Math.min(24,filtered.length-s.subMore)+'개 더, 전체 '+filtered.length+'개)',dbNote:'요약이 있는 시안 물질 '+CORE_S+'종과, 식별 정보·연구 자료 링크만 있는 물질 '+CORE_X+'종'+(EXTDB.n?'에 더해, 공개 목록('+[EXTDB.fl.includes('K')?'KOSHA':'',EXTDB.fl.includes('P')?'PubChem':'',EXTDB.fl.includes('H')?'HSDB':''].filter(Boolean).join('·')+')에서 가져온 식별 정보 '+EXTDB.n.toLocaleString('en-US')+'종이 수록되어 있습니다. 한글명이 자동 변환·번역인 항목은 상세 화면에 표시되어 있고 미검증입니다.':'이 수록되어 있습니다.'+(EXTDB.state==='loading'?' 확장 목록을 불러오는 중입니다.':'')),subList:filtered.slice(0,s.subMore).map(x=>{const [b,f]=lvC(x.lv);return{name:L==='ko'?x.ko:x.en,cat:x.cat,cas:x.cas,products:x.big?(x.ko!==x.en?(L==='ko'?x.en:x.ko):''):x.products,level:LV[x.lv]||'식별 정보',lvBg:b,lvFg:f,open:()=>this.go('detail',{subId:x.id})}}),
