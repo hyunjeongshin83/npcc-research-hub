@@ -3670,12 +3670,12 @@ const lines=!sel.v?['GTEx v8·v10과 HPA 표에서 값을 얻지 못해 분석�
 return{genePanels:Object.entries(P).map(([k,l])=>({label:l,pick:()=>this.setState({genePanel:k,geneSel:HUBD.GEN.find(x=>x.p===k).g}),bg:s.genePanel===k?'var(--ac)':'transparent',fg:s.genePanel===k?'var(--ai)':'var(--ink)'})),
 geneHead:COLK,geneRows:list.map(x=>({g:x.g,gr:x.gr,pick:()=>this.setState({geneSel:x.g}),outline:x.g===sel.g?'2px solid var(--ink)':'none',cells:x.v?x.v.map(v=>({bg:heat(v)})):COLK.map(()=>({bg:'#E9ECEF'}))})),
 geneSelTitle:sel.g+' · '+sel.gr,geneSelName:sel.nm,geneSelLines:lines};}
-ssVals(){const s=this.state;const p=parseFloat(String(s.ssP).replace(',','.'))/100,a=parseFloat(String(s.ssA))/100||0.05,k=Number(s.ssK)||0,vol=parseFloat(String(s.ssVol).replace(',','.')),sh=parseFloat(String(s.ssShare).replace(',','.'))/100;
+ssVals(){const s=this.state;const p=parseFloat(String(s.ssP).replace(',','.'))/100,a=parseFloat(String(s.ssA))/100||0.05,k=Number(s.ssK)||0,vol=parseFloat(String(s.ssVol).replace(/,(?=\d{3}(?!\d))/g,'').replace(',','.')),sh=parseFloat(String(s.ssShare).replace(',','.'))/100;
 const n=minN(k,p,a);const months=(n&&vol>0&&sh>0&&sh<=1)?n/(vol*sh):null;
 return{ssP:s.ssP,onSsP:e=>this.setState({ssP:e.target.value}),ssVol:s.ssVol,onSsVol:e=>this.setState({ssVol:e.target.value}),ssShare:s.ssShare,onSsShare:e=>this.setState({ssShare:e.target.value}),
 ssKChips:[0,1,2,3].map(x=>({label:String(x),pick:()=>this.setState({ssK:x}),bg:k===x?'var(--ac)':'transparent',fg:k===x?'var(--ai)':'var(--ink)'})),
 ssResult:n==null?'입력값을 확인하세요':fmtN(n)+'건 (고위험 사례 기준)',
-ssMonths:months==null?'월 상담 건수와 고위험 비율을 입력하면 예상 평가 기간이 계산됩니다.':'월 '+vol+'건 × 고위험 '+(sh*100)+'% 가정 시 약 '+months.toFixed(1)+'개월 (그림자 모드 평가 기간 추정, 가정값)',
+ssMonths:months==null?'월 상담 건수와 고위험 비율을 입력하면 예상 평가 기간이 계산됩니다.':'월 '+vol+'건 × 고위험 '+(+(sh*100).toFixed(4))+'% 가정 시 약 '+months.toFixed(1)+'개월 (그림자 모드 평가 기간 추정, 가정값)',
 ssRef:[[0,0.05],[0,0.02],[0,0.01],[0,0.005],[0,0.001],[1,0.02],[2,0.01]].map(([kk,pp])=>({label:'k='+kk+', 상한 '+(pp*100)+'% 미만 (95% 단측)',n:fmtN(minN(kk,pp,0.05))}))};}
 xdVals(id,title){const s=this.state,ds=XD[id];const q=(s.xQ||'').trim().toLowerCase();
 if(!ds._s)ds._s=ds.rows.map(r=>(r.t+' '+r.m+' '+r.a+' '+r.d.map(x=>x[1]).join(' ')).toLowerCase());
