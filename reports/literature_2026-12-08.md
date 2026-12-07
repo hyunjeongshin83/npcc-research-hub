@@ -122,3 +122,32 @@ bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이
 ### E 기능안 · F 연구 DB (4차)
 - E: 연구 지식 탭 본문 URL 링크 표시 — [AI 초안] PR #20.
 - F: 아래 QA 보고 참고.
+
+---
+
+## 5차 실행 (KST 06시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: Tier·검증 단계(tiers), 시간 척도·AI 지위(time), 설계 제안(roadmap)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| tiers | PMID 42017801 | https://doi.org/10.1148/ryai.250964 | 흉부 X선 정상 분류 AI의 영국 다기관 전향 silent trial과 실패 분석(Radiology: AI 2026). 중독 연구 아님 | 반영(후보 1줄) |
+| tiers/roadmap | PMID 40890624 | https://doi.org/10.1186/s12873-025-01337-2 | 한국 3개 상급종합병원 응급실 대화로 상용 LLM 분류 후향 평가(BMC Emerg Med 2025) | 반영(후보 1줄) |
+| tiers | PMID 42932525 | https://doi.org/10.1056/AIcs2401132 | 수술 후 퇴원 예측 모델의 silent trial 실행 가능성(NEJM AI 2026) | 미반영(후보) |
+| time/aieval | PMID 43023768 | https://doi.org/10.5811/westjem.63917 | 응급실 각성제 중독 예측 머신러닝, 다기관·시간 분할 검증(West J Emerg Med 2026) | 미반영(후보) |
+| time | PMID 41167134 | https://doi.org/10.1016/j.watres.2025.124847 | 신종 정신활성물질의 다국가 하수 분석 감시(Water Research 2026) | 미반영(후보) |
+| time | PMID 42804123 | https://doi.org/10.1007/s13181-026-01152-6 | 미국 NPDS의 영유아 납 노출 추세(J Med Toxicol 2026) | 미반영(후보) |
+| tiers/aieval | DOI 10.1002/hkj2.70083 | https://doi.org/10.1002/hkj2.70083 | LLM의 튀르키예어 외상 분류 기록 후향 평가(Hong Kong J Emerg Med 2026, Wiley) | 미반영(후보) |
+| time | NCT06806163 | https://clinicaltrials.gov/study/NCT06806163 | 아편유사제 과다복용 위험 예측 표시의 전자의무기록 중재 시험(등록 정보) | 미반영(후보) |
+
+'시간 척도·AI 지위' 표의 '독성센터 상담 LLM 전향 검증: 찾지 못함'을 바꿀 문헌은 이번 PubMed 검색("poison center" AND LLM·AI, 2025-06 이후)에서 확인하지 못함(검색식 한계 가능). 표는 바꾸지 않음.
+출처: PubMed, Wiley Scholar Gateway, ClinicalTrials.gov. bioRxiv(키워드 검색 미지원)·ChEMBL(화합물 질문 아님)은 미조회.
+
+### D 웹 수집
+웹 검색 1회. 새로 확인해 추가할 뉴스 없음. 'KDI 경제정보센터의 중독감시센터 도입 방안 자료'(https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000176203)는 검색 결과에만 보았고 원문을 열지 않아 미확인. data/news.json 변경 없음.
+
+### E 기능안 (5차)
+물질 검색 '검색어 지우기' 버튼 — [AI 초안] PR #21.
+
+### F 연구 DB (5차)
+Drive에서 기존 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx는 실행 세션에서 파일로 전달.
