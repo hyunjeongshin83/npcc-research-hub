@@ -90,3 +90,35 @@ bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이
 ### E 기능안 · F 연구 DB (3차)
 - E: CAS 번호의 특수 하이픈·전각 숫자 인식 — [AI 초안] PR #19.
 - F: 아래 QA 보고 참고.
+
+---
+
+## 4차 실행 (KST 05시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 규제 현황(regulation), 방법론 지형도(methods), 제품·성분 DB(products)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| regulation | 법률 제21311호·제22076호 | https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=014820&chrClsCd=010202&lsRvsGubun=all | 국가법령정보센터 연혁: AI 기본법 일부개정 2026-01-20, 2026-10-20 공포(후자 시행 2027-04-21) | 반영(후보) |
+| regulation | Regulation (EU) 2026/1744 | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744 | 개정 제113조의 고위험 적용일 확인. 제50조(2) 관련 경과 규정(2026-08-02 전 출시 시스템은 2026-12-02까지)도 발췌에 있음 | 반영(후보, 적용일만) |
+| regulation | 국회도서관 NSP TREN0000004090 | https://nsp.nanet.go.kr/trend/latest/detail.do?latestTrendControlNo=TREN0000004090 | 2026-05-21 AI 기본법 시행령 개정안 입법예고 | 미반영(후보) |
+| methods | PMID 42378515 | https://doi.org/10.2196/91222 | 급성 중독 환자 회진기록의 LLM 작성 품질 비교(Zhu 외, J Med Internet Res 2026) | 미반영(후보) |
+| methods | PMID 43002843 | https://doi.org/10.1016/j.envpol.2026.129513 | 신접근법(NAM)과 AI 결합 위해평가 개관(Zheng 외, Environ Pollut) | 미반영(후보) |
+| methods/aieval | PMID 42757445 | https://doi.org/10.1111/liv.70879 | 약물유발 간손상 예후에서 LLM과 간 전문의 비교(Fu 외, Liver Int 2026) | 미반영(후보) |
+| products | PMID 35642859 | https://doi.org/10.1016/j.ecoenv.2022.113677 | 한국 연구진의 생활화학제품 성분 목록 분석, 내분비계 교란 물질 조합(Lee·Ji 2022) | 미반영(후보) |
+| products | DOI 10.1111/cod.70202 | https://doi.org/10.1111/cod.70202 | 덴마크 화장품 DB와 화학분석으로 MCI/MI 사용 점검(Contact Dermatitis 2026, Wiley 초록) | 미반영(후보) |
+| methods | NCT07658885 | https://clinicaltrials.gov/study/NCT07658885 | AI 뱀 종 식별 보조의 다기관 관찰 연구(등록 정보) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, ClinicalTrials.gov, 웹 검색·가져오기(법령정보센터·EUR-Lex는 도구에 저장된 사본일 수 있음).
+bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+한계: PubMed 'poison center product database ingredient composition' 결과는 1건(관련성 낮음)이었음.
+
+### 사람이 결정할 것(제안)
+- 규제 현황 표의 'AI 기본법' 행(2025-01-21 공포)에 개정 연혁을 반영할지, 'EU AI Act 고위험 적용일' 행의 확인 수준(중간)을 EUR-Lex 대조 후 올릴지. 표의 기존 행은 AI가 바꾸지 않았음.
+
+### D 웹 수집
+법령·관보 페이지만 확인. 새 뉴스 후보 없음(data/news.json 변경 없음).
+
+### E 기능안 · F 연구 DB (4차)
+- E: 연구 지식 탭 본문 URL 링크 표시 — [AI 초안] PR #20.
+- F: 아래 QA 보고 참고.
