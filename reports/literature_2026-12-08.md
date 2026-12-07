@@ -151,3 +151,26 @@ bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이
 
 ### F 연구 DB (5차)
 Drive에서 기존 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx는 실행 세션에서 파일로 전달.
+
+---
+
+## 6차 실행 (KST 07시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 체내 독성·바이오모니터링(bodytox), 생활용품·생리용품(daily)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | PMID 42956561 | https://doi.org/10.1016/j.ijheh.2026.114933 | KoNEHS 3–5기 요중 파라벤 추세(Jo 외, Int J Hyg Environ Health) | 반영(후보 1줄) |
+| bodytox | PMID 42303082 | https://doi.org/10.1016/j.fct.2026.116224 | KoNEHS 성인 요중 BPA 추세와 가공식품 섭취(Kim 외, Food Chem Toxicol 2026) | 미반영(후보) |
+| bodytox | PMID 42546458 | https://doi.org/10.1016/j.ijheh.2026.114882 | KoNEHS 5기 취학 전 아동 요중 금속과 알레르기비염 연관(Heo 외, 2026) | 미반영(후보) |
+| daily | PMID 42966197 | https://doi.org/10.1016/j.envint.2026.110579 | 생활용품 착색제의 단계별 위해평가(Lee 외, Environ Int 2026) | 미반영(후보) |
+| daily | PMID 42133483 | https://doi.org/10.1021/acs.est.6c01360 | 가정용 세정제의 트리클로산 혼합 독성(Jung 외, Environ Sci Technol 2026) | 미반영(후보) |
+
+출처: PubMed. 'menstrual products chemicals exposure Korea' 검색은 상위 결과 중 연 것이 감염병·당뇨 질병부담 논문 등 무관한 것이었음(검색식 한계).
+Wiley·ClinicalTrials.gov·bioRxiv·ChEMBL: 이번 실행 미조회.
+
+### D 웹 수집
+웹 검색 2회. 새 뉴스 추가 없음(data/news.json 변경 없음). 5차에서 '미확인'으로 적은 KDI 게재 국회입법조사처 자료(2023-06-22)는 원문을 열어 확인했고, **이미 data/news.json 에 있다**.
+
+### F 연구 DB (6차)
+Drive에 'NPCC' 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx는 실행 세션에서 파일로 전달.
