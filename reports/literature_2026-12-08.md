@@ -254,3 +254,30 @@ ClinicalTrials.gov: poisoning · toxicology screening 0건. bioRxiv: 키워드 �
 
 ### F 연구 DB (9차)
 Drive에서 NPCC 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 10차 실행 (KST 11시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 예측·조기경보(pred), 제품·성분 DB(products)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pred | DOI 10.1002/pds.70469 | https://doi.org/10.1002/pds.70469 | 온라인 언급량과 미국 중독센터 상담 건수의 선후 관계, 탐색적 연구(Altholz 외, Pharmacoepidemiol Drug Saf 2026) | 반영(후보 1줄) |
+| pred | DOI 10.1111/add.70511 | https://doi.org/10.1111/add.70511 | 네덜란드 독성정보센터의 신종 향정신성 물질 중독 추세 2012–2025(Addiction 2026) | 미반영(후보) |
+| pred | PMID 42495931 | https://doi.org/10.1080/15563650.2026.2703877 | 국내 응급실 손상심층조사의 소아·청소년 약물 중독, 코로나19 전후 비교(Clin Toxicol 2026). 조기경보 방법 연구는 아님 | 미반영(후보) |
+| products | DOI 10.1111/jiec.13626 | https://doi.org/10.1111/jiec.13626 | 공개 DB를 연결해 화학물질의 용도·제품 흐름을 추적하는 방법(Chea 외, J Ind Ecol 2025). 미국 자료 기준 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway.
+ClinicalTrials.gov: poisoning surveillance OR toxicovigilance 상위 5건에서 대상 탭에 쓸 연구 없음. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+한계: PubMed 'Korea household chemical products ingredient disclosure poisoning' 0건, 'Korea poisoning surveillance syndromic early warning' 은 무관한 1건(검색식 한계 가능).
+
+### D 웹 수집
+- 뉴스 후보(웹 가져오기의 저장본(2026-12-07 조회)으로 제목·게시일·매체 확인, **data/news.json 미반영**): 이투데이, 2026-02-24, 정부의 식중독 예방 대책(AI 활용 원인 추정 포함) 보도 — https://www.etoday.co.kr/news/view/2559069 . 식중독 주제라 센터 소식에 맞는지는 사람이 결정.
+- 기존 뉴스 링크 7건: 6건 200, 후생신보 503 지속.
+
+### E 개선안 (10차, PR 없이 제안만)
+좁은 화면(360px)에서 연구 지식의 하위 탭 단추가 여러 줄을 차지해 본문이 첫 화면 아래로 밀린다(해외 사례·비교 묶음에서 확인). 좁은 화면에서는 하위 탭을 선택 상자 하나 또는 가로 스크롤 한 줄로 바꾸는 안. 병합 대기 PR이 6건이라 새 PR은 열지 않음.
+
+### F 연구 DB (10차)
+Drive에서 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
