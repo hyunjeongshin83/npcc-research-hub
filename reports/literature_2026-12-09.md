@@ -115,3 +115,29 @@ ClinicalTrials.gov: poisoning/intoxication·한국·2025년 이후 시작 1건(N
 - 안: aria-label "GTIN 또는 CAS 번호", "국가·센터명·핫라인 검색" 추가. 화면 모양은 바뀌지 않음.
 - 화면 낭독기 실기 점검은 하지 않았습니다.
 - 템플릿 변경이라 PR 대상. 같은 빌드 산출물을 바꾸는 PR(#27, #26, #24)이 병합 대기 중이라 이번에는 만들지 않음.
+
+---
+# 5차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 확인, 수치는 인용하지 않음.
+대상 탭: 산업·직업 데이터(industry), Tier·검증 단계(tiers), 거버넌스·재원 유형(governance)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| industry | PMID 41807263 | https://doi.org/10.35371/aoem.2026.38.e5 | 국내 실내사격장 직업성 납중독 사례군(Lee·Park, Ann Occup Environ Med 2026) | 1줄 반영 |
+| industry | PMID 42487434 | https://doi.org/10.35371/aoem.2026.38.e20 | 용접공 파킨슨증의 산재 인정 논점 서술 고찰(Lee, 2026, 한국). 만성 노출 | 미반영(후보) |
+| industry | DOI 10.1002/ajim.23618 | https://doi.org/10.1002/ajim.23618 | 건설용 나노제품의 SDS 품질 평가(Lippy 외, Am J Ind Med 2024) | 미반영(후보) |
+| tiers | PMID 42612553 | https://doi.org/10.1016/j.ijmedinf.2026.106652 | 응급 분류 다중 에이전트 LLM, 표준 증례 평가(Sharma 외, 2026). 중독 아님, 전향 검증 전 | 미반영(후보) |
+| tiers | PMID 42269186 | https://doi.org/10.1016/j.pedn.2026.06.004 | 소아 응급 분류의 LLM 대 간호사 전향 관찰(Erdem 외, 2026). 단일기관, 중독 아님 | 미반영(후보) |
+| governance | PMID 42340273 | https://doi.org/10.1080/15563650.2026.2680175 | 유럽 4개국 중독센터 자료의 의도적 중독 분석, 국가 간 자료 조화 과제(Koppen 외, 2026) | 미반영(후보) |
+
+ClinicalTrials.gov: occupational poisoning/chemical exposure·한국 1건(NCT04679168, 환경 노출·신장질환 연구라 제외). bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+출처: PubMed, Wiley Scholar Gateway(요약은 AI 생성, 원문 확인 필요), ClinicalTrials.gov.
+
+## D 웹 수집 (5차)
+웹 검색 2회(산업 급성중독, 국가 중독관리센터 토론회). 원문을 열어 확인한 새 항목 없음. data/news.json 변경 없음.
+
+## E 기능 개선 (PR #28)
+식별자 검사기·탐색기 검색창에 aria-label 추가(4차 제안을 초안 PR 로 만듦).
+
+## F 연구 DB (5차)
+Drive 검색(title 'NPCC') 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
