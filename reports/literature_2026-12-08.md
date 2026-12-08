@@ -431,3 +431,33 @@ ClinicalTrials.gov: poisoning·overdose·adverse drug reaction × Korea(2026년 
 
 ### F 연구 DB (15차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 16차 실행 (KST 17시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 규제 현황(regulation), 산업·직업 데이터(industry)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| regulation | 법률방송뉴스 60463 | https://www.lawtv.kr/news/articleView.html?idxno=60463 | 2026-07-21 보도: 개정 AI 기본법·시행령 시행(웹 가져오기 저장본) | 반영(기존 후보 줄에 한 문장) |
+| regulation | PMID 42237173 | https://doi.org/10.3346/jkms.2026.41.e155 | 디지털의료제품법 제정·시행의 비교 연구(Chung 외, J Korean Med Sci 2026) | 미반영(후보) |
+| regulation | PMID 42531375 | https://doi.org/10.2196/94846 | 한국·미국·EU의 AI 의료기기 소프트웨어 사이버보안 규제 비교(Jung·Son, JMIR Med Inform 2026) | 미반영(후보) |
+| regulation | DOI 10.1002/hcs2.70113 | https://doi.org/10.1002/hcs2.70113 | 국가별 보건 AI 거버넌스 비교(Leal 외, Health Care Science 2026). 디지털의료제품법과 AI 기본법의 우선 관계 서술은 법령 원문 대조 필요 | 미반영(후보) |
+| industry | PMID 42487434 | https://doi.org/10.35371/aoem.2026.38.e20 | 용접공 파킨슨증의 인과·산재 인정 서술적 고찰(Lee CG, Ann Occup Environ Med 2026) | 미반영(후보) |
+| industry | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 질병부담(Lancet Public Health 2026). 의약품·불법물질 중독은 정의에서 제외 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기.
+ClinicalTrials.gov: occupational poisoning·solvent toxicity × Korea 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (16차)
+규제 현황 탭의 기존 후보 줄에 개정 AI 기본법 시행 보도 한 문장을 덧붙였다(fb0bb7d). 표의 기존 문장은 바꾸지 않았다. 법령 원문(국가법령정보센터)의 시행일 대조는 하지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(급성중독 검색 상위는 신규화학물질 유해성 공표 등 주제 밖).
+
+### E 개선안 (16차, 제안만)
+규제 현황 표는 기준일이 2026-11-04 하나인데 후속 확인은 그 뒤에 쌓인다. 행마다 '확인일' 열을 두어 어느 항목이 낡았는지 보이게 하는 안을 제안한다. 열린 PR(#26, #24)이 있어 이번에는 PR 을 만들지 않았다.
+
+### F 연구 DB (16차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
