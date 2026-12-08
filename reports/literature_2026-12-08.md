@@ -370,3 +370,33 @@ CAS 검사 숫자가 틀린 입력에 대한 검색 0건 안내: 초안 PR #23.
 
 ### F 연구 DB (13차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 14차 실행 (KST 15시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·검색 목록만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 수돗물(water), 화장품(cosm), 병원 검체·검사 결과(specimen)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| water | PMID 42515142 | https://doi.org/10.3390/toxics14070577 | 국내 정수의 PFAS 전국 모니터링과 간 혼합 위해성 평가(Kim 외, Toxics 2026) | 미반영(후보) |
+| water | PMID 42556691 | https://doi.org/10.1016/j.envpol.2026.128916 | 국내 수돗물·지표수·폐수의 단쇄·초단쇄 PFAS 조사(Choi 외, Environ Pollut 2026) | 미반영(후보) |
+| water | PMID 42618120 | https://doi.org/10.1016/j.aca.2026.345914 | 정수장 PFAS 수동 시료채취의 활용과 한계(Kwon 외, Anal Chim Acta 2026) | 미반영(후보) |
+| cosm | PMID 42549860 | https://doi.org/10.1080/15569527.2026.2711640 | 서울 유통 화장품의 중금속 불순물·경피 위해성 평가(Kim 외, Cutan Ocul Toxicol 2026) | 미반영(후보) |
+| cosm | PMID 41819607 | https://pubmed.ncbi.nlm.nih.gov/41819607/ | 유럽 기본 첩포시험 2021/2022 결과(Contact Dermatitis 2026, doi:10.1111/cod.70134). 검색 목록의 제목만 확인 | 약어 확인에만 사용 |
+
+specimen: PubMed 2개 질의(국내 중독 독성 분석·응급)에서 새로 쓸 최근 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway(수돗물 질의 결과에서 국내 새 후보 없음), 웹 검색.
+ClinicalTrials.gov: poisoning × toxicology screening 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (14차)
+화장품 탭과 사례 표의 'ESSCAA' 3곳을 'ESSCA'로 고쳤다(오탈자). Contact Dermatitis 논문 제목이 'ESSCA'에 위첨자 A를 붙인 형태라 글자가 이어 붙은 것으로 보인다. 근거: https://onlinelibrary.wiley.com/doi/10.1111/cod.70134 (검색 결과의 제목 표기 확인). 후보 문헌 줄은 새로 쌓지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 상위는 지자체 물질·행위 중독 지원센터 소식 등 주제 밖).
+
+### E 개선안 (14차, 제안만)
+기간이 정해진 안내의 만료 표시: 한국 사례 탭의 가습기살균제 배상 신청 기간(2026-10-08~2027-04-07) 줄은 종료 후 낡은 안내가 된다. 종료일을 데이터로 두고 지나면 '신청 기간 종료'를 붙이거나 점검 목록에 올리는 방식을 제안한다. #25 가 같은 원본을 고치는 중이라 이번에는 PR 을 만들지 않았다.
+
+### F 연구 DB (14차)
+Drive 검색에서 NPCC 파일 없음. 이번 실행의 후보 문헌·변경 기록은 이 보고서와 전달 파일(xlsx)에 있다.
