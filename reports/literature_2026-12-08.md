@@ -400,3 +400,34 @@ ClinicalTrials.gov: poisoning × toxicology screening 0건. bioRxiv: 키워드 �
 
 ### F 연구 DB (14차)
 Drive 검색에서 NPCC 파일 없음. 이번 실행의 후보 문헌·변경 기록은 이 보고서와 전달 파일(xlsx)에 있다.
+
+---
+
+## 15차 실행 (KST 16시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 체내 독성·바이오모니터링(bodytox), 의약품(pharma), 시간 척도·AI 지위(time)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | PMID 42844207 | https://doi.org/10.2486/indhealth.2026-0048 | 벤젠 BEI와 국내 특수건강진단 서술적 고찰(Kim Y, Ind Health 2026) | 반영(기존 문장의 출처 표기) |
+| bodytox | PMID 42822080 | https://doi.org/10.1016/j.ijheh.2026.114914 | KoNEHS 4기 직업군별 환경유해물질 노출(Lee 외, Int J Hyg Environ Health) | 미반영(후보) |
+| bodytox | PMID 43120831 | https://doi.org/10.35371/aoem.2026.38.e43 | KoNEHS 3–5기 혈중 납과 직업 관리기준 검토(Ann Occup Environ Med 2026) | 미반영(후보) |
+| pharma | PMID 42837004 | https://doi.org/10.1007/s00228-026-04193-6 | KAERS 당뇨병 치료제 이상사례의 불균형 분석·기계학습 분류(Eur J Clin Pharmacol 2026) | 미반영(후보) |
+| time | DOI 10.1002/hkj2.70146 | https://doi.org/10.1002/hkj2.70146 | 홍콩 응급실 중증도 분류의 GPT-4 후향 평가(Hong Kong J Emerg Med 2026) | 미반영(후보) |
+| time | DOI 10.1002/hkj2.70031 | https://doi.org/10.1002/hkj2.70031 | 독성 노출 시나리오에서 GPT-4o와 응급의학 전공의 비교(Hong Kong J Emerg Med 2025) | 미반영(후보) |
+
+기존 후보 줄 대조: bodytox·pharma 탭의 PMID 41265405, 42956561, 43118971 은 PubMed 서지(저자·학술지·DOI·연도)와 일치.
+출처: PubMed, Wiley Scholar Gateway.
+ClinicalTrials.gov: poisoning·overdose·adverse drug reaction × Korea(2026년 이후 시작) 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (15차)
+체내 독성 탭의 벤젠 TLV·BEI 문장에 출처 후보(PMID 42844207)를 덧붙였다(5ab8d2f). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**, 웹 가져오기의 저장본(2026-12-08 00:18 UTC)으로 제목·게시일·매체 확인): Korea JoongAng Daily, 2026-08-26, 질병관리청 자료의 청년층 의도적 중독 증가 보도 — https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208 . 영문 보도이고 자해 관련 주제라 게시 여부와 표현은 사람이 정한다.
+
+### E 개선 (15차)
+물질 검색에서 공백만 입력하면 결과가 줄던 문제의 수정: 초안 PR #26.
+
+### F 연구 DB (15차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
