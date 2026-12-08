@@ -200,3 +200,30 @@ bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이
 
 ### E 개선안 (7차, PR 없이 제안만)
 연구 지식 탭의 '후속 문헌 후보' 줄을 본문 목록과 분리해 '미확인 문헌 후보' 상자로 모아 보여 주기. 확인된 설계 함의와 미확인 후보가 같은 목록에 섞여 있어 읽는 사람이 등급을 놓칠 수 있다. '근거 등급: 미확인' 문구는 그대로 둔다. 병합 대기 PR이 많아 이번에는 열지 않음.
+
+---
+
+## 8차 실행 (KST 09시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 지표·수용 기준(aieval), 독성 데이터 자원(res), 장기·내분비·내피 발현(gene)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| aieval | PMID 43088892 | https://doi.org/10.3390/diagnostics16223811 | 수술 후 시나리오에서 환자 압박 발화와 소비자용 챗봇의 과소분류 비교(Diagnostics 2026). 중독 연구 아님 | 반영(후보 1줄) |
+| aieval | PMID 42673790 | https://doi.org/10.1016/j.ijmedinf.2026.106687 | 의사용 근거검색 플랫폼의 트리아지 벤치마크(Int J Med Inform 2026). 탭의 '의사용 플랫폼 언더트리아지' 서술과 대조할 원문 후보 | 미반영(후보) |
+| aieval | PMID 43112574 | https://doi.org/10.2196/102691 | 손상 예방 질문(중독 포함)에 대한 LLM 5종 비교, 평가 대상에 Claude 계열 포함(JMIR Public Health Surveill 2026) | 미반영(후보) |
+| res | PMID 42922360 | https://doi.org/10.1093/nar/gkag1041 | Comparative Toxicogenomics Database 2027 갱신 논문(Nucleic Acids Res 2026): 새 웹 화면, 농도 큐레이션 등 | 미반영(후보) |
+| gene | PMID 42636583 | https://doi.org/10.1016/j.jhazmat.2026.143348 | 폴리에틸렌 미세플라스틱 흡입 노출 쥐 폐의 단일세포 전사체(J Hazard Mater 2026). 동물 연구 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway(aieval).
+ClinicalTrials.gov: LLM · poisoning OR overdose 검색 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+한계: PubMed 'large language model under-triage emergency Korea' 0건, 'toxicology database resource Korea ...' 결과는 무관해 한국 자원 문헌은 확인하지 못함(검색식 한계 가능).
+
+### D 웹 수집
+- 뉴스 후보(웹 가져오기 도구로 열어 확인, **data/news.json 미반영**): Korea JoongAng Daily, 2026-08-26, 질병관리청 자료로 본 청년층 의도적 약물 중독 증가 — https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208 . 영문 보도이고 자해 관련 주제라 게시 여부·문구는 사람이 결정. 수치는 질병관리청 원자료 대조 후 사용.
+
+### E 개선안 (8차, PR 없이 제안만)
+식별자 검사기에서 모든 자리가 0인 입력(예: 00000000)은 'GTIN 체크섬 유효'로 표시된다. 계산상 맞지만 자리표시 값일 수 있으니 이 경우에만 '자리표시 값으로 보입니다' 안내를 덧붙이는 안. 병합 대기 PR이 6건이라 새 PR은 열지 않음.
+
+### F 연구 DB (8차)
+Drive에서 'NPCC' 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
