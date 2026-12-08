@@ -235,3 +235,35 @@ ClinicalTrials.gov: poisoning/overdose·한국·2025-06 이후 시작 0건. Wile
 
 ## F 연구 DB (8차)
 Drive 검색(title 'NPCC') 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
+
+---
+# 9차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치는 인용하지 않음.
+대상 탭: 예측·조기경보(pred), 레드팀·거버넌스(redteam), 규제 현황(regulation)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| pred | PMID 42650607 | https://doi.org/10.3390/foods15162913 | 중국 저장성 버섯 중독 감시 자료의 시공간 군집 후향 분석(Xu 외, Foods 2026) | 1줄 반영 |
+| pred | PMID 41811812 | https://doi.org/10.1371/journal.pone.0342130 | 충칭 식품매개질환 집단발생 기술 역학(Chen 외, PLoS One 2026) | 미반영 |
+| redteam | PMID 42420260 | https://doi.org/10.1038/s41405-026-00462-9 | 의료·치과 LLM 적대적 시험 종설(Umer 외, BDJ Open 2026) | 미반영 |
+| redteam | PMID 42251377 | https://doi.org/10.1186/s12913-026-14851-1 | 의료 AI 환각 완화 전략 체계적 고찰(Basu·Huynh, BMC Health Serv Res 2026) | 미반영 |
+| (compare) | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 부담(Lancet Public Health 2026). 정의에 의약품 중독 제외 | 미반영 |
+| (kcase) | PMID 42309850 | https://doi.org/10.1016/j.injury.2026.113425 | 국내 노인 중증손상 역학, 손상 기전에 중독 포함(Lee 외, Injury 2026) | 미반영 |
+| regulation | — | https://www.kimchang.com/ko/insights/detail.kc?sch_section=4&idx=33598 | 2025-12-24자 법률사무소 소식. 새로 반영할 내용 없음 | 해당 없음 |
+
+ClinicalTrials.gov: poisoning + AI/LLM 검색 5건 중 NCT07658885(뱀 종 식별 AI, 중국)만 중독 관련. 한국 연구는 보이지 않음.
+bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회. Wiley: 무료 한도 소진 기록(8차)에 따라 미조회.
+출처: PubMed, ClinicalTrials.gov, 웹 검색·가져오기.
+
+## D 웹 수집 (9차) — 후보 (data/news.json 미반영)
+| 제목(내 요약) | 게시일 | 매체 | URL | 처리 |
+|---|---|---|---|---|
+| 의료용 마약류 허가 때 오남용·중독 방지계획 제출을 요구하는 법 개정안 발의 | 2026.11.24 | 뉴스1 | https://www.news1.kr/bio/welfare-medical/6363599 | 후보(저장 사본으로 확인). 중독센터 직접 관련은 낮음 |
+
+## E 기능 개선안 (9차, 제안만, 코드 변경 없음)
+**탭 상단에 '마지막 자료 조회일' 표시** — 규제 현황 탭은 설명에 기준일 2026-11-04를 적지만 아래에는 2026-12-08 조회 자료가 함께 있어 읽는 사람이 시점을 헷갈릴 수 있음.
+- 안: 기준일 옆에 '후속 후보 조회: YYYY-MM-DD'를 따로 표시. 기존 '확인' 내용의 기준일은 바꾸지 않음.
+- 화면 변경이라 PR 대상. 열린 AI 초안 PR을 먼저 처리한 뒤 만드는 것을 제안.
+
+## F 연구 DB (9차)
+Drive 검색(title 'NPCC') 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
