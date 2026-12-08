@@ -1499,7 +1499,7 @@ go(screen,extra){this.setState({screen,menuOpen:false,aboutSub:0,newsSub:-1,stat
 card(call){const [fn,arg]=call;const ko=this.state.lang;const warn=fn==='emergency_guide';
 const base={warn,bullets:[],links:[],go:()=>this.go('home')};let c;
 if(fn==='emergency_guide')c={kicker:'EMERGENCY',title:'지금 위급하다면 119',body:'의식이 흐리거나 숨쉬기 힘들거나 경련이 있으면 바로 신고하세요.',bullets:['제품 용기·라벨을 챙기세요','억지로 토하게 하지 마세요','노출 시간과 양을 기록하세요'],cta:'중독 사고 신고',go:()=>this.go('report',{repKind:'incident',repDone:false})};
-else if(fn==='show_substance'){const s=sub(arg);c={kicker:'물질 정보 · CAS '+s.cas,title:s.ko,body:s.sym,bullets:[s.first],cta:'상세 보기',go:()=>this.go('detail',{subId:s.id,view:'citizen'})};}
+else if(fn==='show_substance'){const s=sub(arg);c={kicker:'물질 정보 · CAS '+s.cas,title:s.ko,body:s.sym,bullets:s.ext?[s.first]:[s.first,'※ 프로토타입용 요약 정보입니다. 실제 진료·응급 판단은 의료진과 119의 지시를 따르세요.'],cta:'상세 보기',go:()=>this.go('detail',{subId:s.id,view:'citizen'})};}
 else if(fn==='clinical_protocol'){const s=sub(arg);c={kicker:'의료진용 프로토콜',title:s.ko,body:s.pro.tx,bullets:['검사: '+s.pro.test,'관찰: '+s.pro.obs],cta:'전문 정보 보기',go:()=>this.go('detail',{subId:s.id,view:'pro'})};}
 else if(fn==='search_db')c={kicker:'DATABASE',title:'독성물질 검색',body:arg?('“'+arg+'” 관련 물질을 찾아볼 수 있습니다.'):'물질명, CAS 번호, 제품명으로 찾아보세요.',bullets:[],cta:'검색하기',go:()=>this.go('search',{sq:arg||''})};
 else if(fn==='report_form'){const m={incident:['중독 사고 신고','노출 상황을 접수하면 연구원이 확인합니다.'],consult:['전문가 상담','의료진·기관 대상 독성 자문 요청'],product:['나쁜 제품 경험 리포트','맞지 않았던 제품과 증상을 기록하면 연구와 내 기록에 함께 쌓입니다.']}[arg||'incident']||[];c={kicker:'REPORT',title:m[0],body:m[1],cta:'작성하기',go:()=>this.go('report',{repKind:arg||'incident',repDone:false})};}
