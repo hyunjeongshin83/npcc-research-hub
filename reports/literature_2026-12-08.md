@@ -548,3 +548,31 @@ gene: 쓸 만한 후보 없음. 한국 사례: 대상 탭에 쓸 새 한국 문�
 
 ### F 연구 DB (19차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 20차 실행 (KST 21시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 제품·성분 DB(products), 레드팀·거버넌스(redteam), 방법론 지형도(methods)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| redteam | PMID 42113381 | https://doi.org/10.1007/s10916-026-02405-1 | 의료 LLM 강건성 시험의 임상 현실성 범위 문헌고찰(Chang 외, J Med Syst 2026) | 반영(후보 줄) |
+| redteam | PMID 42420260 | https://doi.org/10.1038/s41405-026-00462-9 | 의료·치의학 LLM 적대적 시험 방법 총설(Umer 외, BDJ Open 2026) | 미반영(후보) |
+| redteam | PMID 42632419 | https://doi.org/10.1016/j.cmi.2026.08.025 | 항생제 관리 시나리오의 LLM 함정 평가(Abejez-Arrizabalaga 외, Clin Microbiol Infect 2026) | 미반영(후보) |
+| redteam | DOI 10.1111/phn.70217 | https://doi.org/10.1111/phn.70217 | 뇌우 천식 질의의 LLM 답변 종단 비교(Zhu 외, Public Health Nursing 2026). 중독 연구 아님 | 미반영(후보) |
+| methods | PMID 42694268 | https://doi.org/10.1007/s43188-026-00376-6 | 폐독성 예측 NAM 총설(Lee 외, Toxicol Res 2026, 강원대) | 미반영(후보) |
+| methods | PMID 42484809 | https://doi.org/10.1186/s40580-026-00566-w | 나노물질 차세대 위해성평가 NAM 총설(Lee 외, Nano Convergence 2026, 한양대 등) | 미반영(후보) |
+| products | PMID 42645717 | https://doi.org/10.1007/s11306-026-02481-x | 외인성 독성물질 MS/MS 스펙트럼 라이브러리 ExpoLib(Hernandes 외, Metabolomics 2026). 제품-성분 DB 자체는 아님 | 미반영(후보) |
+
+products: 한국 제품-성분 DB에 쓸 새 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기. ClinicalTrials.gov: poisoning × LLM/chatbot 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (20차)
+레드팀·거버넌스 탭의 거버넌스 목록 끝에 후속 문헌 후보 한 줄을 추가했다(e5ef619). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**): 열린국회 감시 페이지에서 '생활화학제품 및 살생물제의 안전관리에 관한 법률 일부개정법률안(대안)'(발의 2025-12-10, 본회의 원안가결 2025-12-30) 확인 — https://watch.peoplepower21.org/BillDetail/2215135 . 개정 내용은 페이지에 없고 약 1년 지난 자료라 의안정보시스템 원문 대조 후 사람이 판단한다.
+
+### E 개선안 (20차, 제안만)
+식별자 검사기에서 CAS 체크섬이 유효하면 '이 번호로 물질 검색' 버튼을 보여 검사에서 검색으로 바로 이어지게 하는 안. 목록에 없을 때는 '없음'만 알리고 안전 판단을 하지 않는다. 열린 초안 PR(#27, #26)이 병합 대기라 이번에는 PR 을 만들지 않았다.
