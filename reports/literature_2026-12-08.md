@@ -518,3 +518,33 @@ AI 근거 탭에 '후속 문헌 후보' 단락 한 줄을 추가했다(96c4906).
 
 ### F 연구 DB (18차)
 Drive 검색(title 'NPCC') 결과 없음.
+
+---
+
+## 19차 실행 (KST 20시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 예측·조기경보(pred), 거버넌스·재원 유형(governance), 장기·내분비·내피 발현(gene)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pred | PMID 41668237 | https://doi.org/10.1097/ADM.0000000000001665 | 미국 다기관 응급실 표본 독성감시(Stolbach 외, J Addict Med 2026) | 반영(후보 줄) |
+| pred | PMID 42225527 | https://doi.org/10.1016/j.drugpo.2026.105367 | 호주 응급실 표본 등록자료의 신종 벤조디아제핀 분석(Greene 외, Int J Drug Policy 2026) | 미반영(후보) |
+| pred | DOI 10.1002/ppp3.70258 | https://doi.org/10.1002/ppp3.70258 | 프랑스 중독센터 10년 식물 노출 자료(Le Roux 외 2026) | 미반영(후보) |
+| governance | DOI 10.1111/1742-6723.70366 | https://doi.org/10.1111/1742-6723.70366 | 뉴질랜드 중독센터 해독제 자문 기록 분석(Kumpula·Boroughf, Emerg Med Australas 2026) | 미반영(후보) |
+| governance | DOI 10.1002/hkj2.70141 | https://doi.org/10.1002/hkj2.70141 | 홍콩 중독정보센터 2022 연보(Chow 외 2026) | 미반영(후보) |
+| governance | PMID 42306904 | https://doi.org/10.1080/15563650.2026.2675033 | 태국 중독센터 크라톰 상담의 합법화 전후 비교(Tansuwannarat 외, Clin Toxicol 2026) | 미반영(후보) |
+
+gene: 쓸 만한 후보 없음. 한국 사례: 대상 탭에 쓸 새 한국 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: poisoning·surveillance × Korea 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (19차)
+예측·조기경보 탭에 후속 문헌 후보 한 줄을 추가했다(1474fef). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 결과는 기존 수록 자료이거나 의존 중독·주제 밖 법안).
+
+### E 개선 (19차)
+평가 기간 계산기의 "약 0.0개월" 표시 수정: 초안 PR #27.
+
+### F 연구 DB (19차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
