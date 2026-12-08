@@ -227,3 +227,30 @@ ClinicalTrials.gov: LLM · poisoning OR overdose 검색 0건. bioRxiv: 키워드
 
 ### F 연구 DB (8차)
 Drive에서 'NPCC' 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 9차 실행 (KST 10시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 거버넌스·재원 유형(governance), Tox-Info 비교(toxinfo), 병원 검체·검사 결과(specimen)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| governance | PMID 42624306 | https://doi.org/10.1016/j.amepre.2026.108549 | 미국 지역 독성센터 상담의 의료비 회피를 모형으로 추정(Suh 외, Am J Prev Med 2026) | 반영(후보 1줄) |
+| governance | PMID 41972191 | https://doi.org/10.1016/j.toxrep.2026.102241 | 쿠웨이트 독성센터 설립 과정(Toxicol Rep 2026). 사례 탐색기에 쿠웨이트 항목(PRED-27)이 이미 있어 대조 대상 | 미반영(후보) |
+| governance | DOI 10.1111/1742-6723.70366 | https://doi.org/10.1111/1742-6723.70366 | 뉴질랜드 국립독성센터의 해독제 관련 자문 분석 2020–2025(Emerg Med Australas 2026, Wiley 발췌) | 미반영(후보) |
+| toxinfo | — | — | 중독 정보 웹 자원 PubMed 검색 0건(검색식 한계 가능) | 해당 없음 |
+| specimen | — | — | 한국 검사실 LC-MS 검색 0건, 포괄 독성선별 검색 상위 결과 중 연 3건은 무관 | 해당 없음 |
+
+출처: PubMed, Wiley Scholar Gateway(governance).
+ClinicalTrials.gov: poisoning · toxicology screening 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### D 웹 수집
+- 뉴스 후보(원문을 열어 확인, **data/news.json 미반영**): 팜뉴스, 2023-03-24, 서울시 독성물질 중독관리센터의 WHO 중독센터 목록 등재 보도 — https://www.pharmnews.com/news/articleView.html?idxno=220625 . 운영 초기 게시 보류 규칙에 따라 사람이 게시 여부를 정한다. WHO 공식 목록 대조는 하지 않음.
+- 기존 뉴스 링크 7건: 6건 200, 후생신보(https://www.whosaeng.com/133386) 503 지속.
+
+### E 개선안 (9차, PR 없이 제안만)
+공지·소식 목록의 각 항목에 '링크 확인일'을 표시하는 안. 후생신보 링크처럼 원문이 일시적으로 열리지 않을 때 방문자가 마지막 확인 시점을 알 수 있다. 데이터에 확인일 필드를 추가해야 하므로 사람 결정 필요.
+
+### F 연구 DB (9차)
+Drive에서 NPCC 파일 없음, 업로드는 저장 용량 초과로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
