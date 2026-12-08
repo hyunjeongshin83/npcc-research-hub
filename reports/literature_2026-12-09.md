@@ -88,3 +88,30 @@ ClinicalTrials.gov: poisoning + AI/ML/LLM 5건 중 관련은 뱀 종 식별 AI 1
 
 ## F 연구 DB (3차)
 Drive 검색(title 'NPCC') 결과 없음. 업로드 결과는 qa/2026-12-09.md 참고.
+
+---
+# 4차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 확인, 수치는 인용하지 않음.
+대상 탭: 한국 사례(kcase), 지표·수용 기준(aieval), 국가별 표(countries)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| kcase | PMID 42928282 | https://doi.org/10.1038/s41370-026-00998-w | 가습기살균제 노출과 호흡기 질환의 체계적 문헌고찰·메타분석(Lee 외, J Expo Sci Environ Epidemiol 2026, 한국). 12/4 보고에도 있음 | 1줄 반영 |
+| kcase | PMID 42841420 | https://doi.org/10.1080/15563650.2026.2740742 | 질병청 응급실손상심층감시 자료의 고령 급성중독 사망 예측 점수(Lee·Lee, Clin Toxicol 2026). 외부 검증 전 | 미반영(후보) |
+| kcase | PMID 42815841 | https://doi.org/10.1016/j.yrtph.2026.106266 | 트리클로로에틸렌 과민반응 고찰(Kang 외, Regul Toxicol Pharmacol, 한국). 산업 중독 주제 | 미반영(후보) |
+| aieval | DOI 10.1111/acem.70305 | https://doi.org/10.1111/acem.70305 | 독성학 증례에서 LLM 7종 비교(SAEM26 학회 초록집, 동료심사 논문 아님) | 미반영(후보) |
+| aieval | PMID 41108346 | https://doi.org/10.1007/s10916-025-02284-y | 짧은 임상 시나리오에서 LLM 8종의 진단·분류(Xu 외, J Med Syst 2025). 중독 특화 아님 | 미반영(후보) |
+| countries | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 부담(Lancet Public Health 2026). 의약품·불법물질 중독은 정의에서 제외 | 미반영(후보) |
+| countries | — | — | 'poison center establishment low middle income country' 검색에서 새 센터 운영 문헌 없음(네팔 문헌은 이미 반영) | 해당 없음 |
+
+ClinicalTrials.gov: poisoning/intoxication·한국·2025년 이후 시작 1건(NCT06963424, 중독 연구 아님). bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+출처: PubMed, Wiley Scholar Gateway(요약은 AI 생성, 원문 확인 필요), ClinicalTrials.gov.
+
+## D 웹 수집 (4차)
+웹 검색 1회(중독관리센터·국회 토론회). 새로 추가할 뉴스 없음. data/news.json 변경 없음.
+
+## E 기능 개선안 (제안만, 코드 변경 없음)
+**식별자 검사기·국가별 표 검색창에 접근성 이름 추가** — 두 입력창은 안내 글(placeholder)만 있고 aria-label·label 이 없습니다(400px Chromium 에서 확인. 평가 건수 계산기 입력 3개에는 있음).
+- 안: aria-label "GTIN 또는 CAS 번호", "국가·센터명·핫라인 검색" 추가. 화면 모양은 바뀌지 않음.
+- 화면 낭독기 실기 점검은 하지 않았습니다.
+- 템플릿 변경이라 PR 대상. 같은 빌드 산출물을 바꾸는 PR(#27, #26, #24)이 병합 대기 중이라 이번에는 만들지 않음.
