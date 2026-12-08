@@ -461,3 +461,31 @@ ClinicalTrials.gov: occupational poisoning·solvent toxicity × Korea 0건. bioR
 
 ### F 연구 DB (16차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 17차 실행 (KST 18시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 독성 데이터 자원(res), Tox-Info 비교(toxinfo), 생활용품·생리용품(daily)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 42966197 | https://doi.org/10.1016/j.envint.2026.110579 | 생활용품 착색제의 단계적 인체 위해성 평가(Lee 외, Environ Int 2026, 고려대) | 미반영(후보) |
+| res | PMID 42762869 | https://doi.org/10.1016/j.tox.2026.154592 | EU 유통 윤활유 성분 DB와 QSAR 독성 선별(Sørli 외, Toxicology 2026) | 미반영(후보) |
+| res | DOI 10.1002/wcms.70065 | https://doi.org/10.1002/wcms.70065 | 예측 독성학 총설, 공개 독성 DB 목록 포함(Gianquinto 외 2026) | 미반영(후보) |
+| res | DOI 10.1002/advs.202413405 | https://doi.org/10.1002/advs.202413405 | 약물 독성 예측용 DB·도구 총설(Bai 외, Adv Sci 2025) | 미반영(후보) |
+| toxinfo | 이데일리 | https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02233686622393144 | 2019-02-22 톡스인포 개편 보도(과거 자료, 수록 건수는 현재와 다를 수 있음) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기. ClinicalTrials.gov: 상위 5건에서 대상 탭에 쓸 연구 없음. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (17차)
+Tox-Info 비교 탭의 '시안 8종만 가능' 등 두 칸을 현재 화면(식별 정보 물질까지 이름·CAS·초성 검색, 요약은 8종)에 맞게 고치고 표 아래에 확인 메모를 붙였다(0d35ad1). 근거는 로컬 빌드의 브라우저 검색 결과.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**, 웹 가져오기 저장본으로 제목·게시일·매체 확인): 더팩트, 2026-01-27, 기후에너지환경부 2026년 환경보건 업무계획 보도 — https://news.tf.co.kr/read/economy/2286364.htm . 10개월이 지난 자료라 게시 여부는 사람이 정한다.
+
+### E 개선안 (17차, 제안만)
+물질 검색에 '요약 있음(시안)' 필터를 두면 5천여 개 식별 정보 중에서 요약이 있는 항목을 바로 찾을 수 있다. 요약은 검증 전 표시를 유지해야 한다. 검색 코드를 고치는 #26 이 열려 있어 PR 은 만들지 않았다.
+
+### F 연구 DB (17차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 이번 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
