@@ -338,3 +338,35 @@ ClinicalTrials.gov: poisoning × AI/LLM/의사결정지원 6건 중 관련은 NC
 
 ### F 연구 DB (12차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 13차 실행 (KST 14시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌·정책뉴스만 보았고 논문 수치는 인용하지 않음.
+대상 탭: 한국 사례(kcase), 방법론 지형도(methods)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| kcase | korea.kr 148973155 | https://www.korea.kr/news/policyNewsView.do?newsId=148973155 | 2026-10-07 정책뉴스: 가습기살균제 국가 주도 배상체계 가동, 신청 2026-10-08~2027-04-07 | 반영(기존 줄 갱신) |
+| kcase | PMID 42526877 | https://doi.org/10.3961/jpmph.26.248 | 가습기살균제 참사의 예방의학·공중보건 함의(Park SK 외, J Prev Med Public Health 2026) | 미반영(후보) |
+| kcase | PMID 42815841 | https://doi.org/10.1016/j.yrtph.2026.106266 | 트리클로로에틸렌 과민반응의 임상 양상 개관(국내 저자, Regul Toxicol Pharmacol) | 미반영(후보) |
+| kcase | PMID 42700811 | https://doi.org/10.1016/j.yrtph.2026.106239 | 클로로포름·HCFC-123 직업 노출 사례 개관(국내 저자, 국외 사례 포함 여부 미확인) | 미반영(후보) |
+| methods | PMID 42752649 | https://doi.org/10.1007/s00204-026-04551-4 | 독성학 AI 개관(Kuca 외, Arch Toxicol 2026) | 미반영(후보) |
+| methods | PMID 42878613 | https://doi.org/10.1097/CCM.0000000000007376 | 급성 중독 중환자 결과 예측 모형, 다국가 전향 코호트(Crit Care Med 2026) | 미반영(후보) |
+| methods | PMID 41826786 | https://doi.org/10.1002/phar.70131 | 약물 유발 간손상 평가용 다중 에이전트 LLM(Pharmacotherapy 2026) | 미반영(후보) |
+| methods | DOI 10.1111/fcp.70099 | https://doi.org/10.1111/fcp.70099 | 학회 초록집의 노출 후 의료 개입 필요 예측 설명가능 AI 도구(동료심사 논문 아님) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기.
+ClinicalTrials.gov: poisoning/intoxication × Korea(2025년 이후 시작) 1건, 중독 연구 아님. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (13차)
+후보 줄을 새로 쌓지 않고(10차 질문 미결), 한국 사례 탭의 기존 줄을 갱신했다. '2026-10-08 시행된다'(보도, 예정형)를 정부 정책뉴스의 가동·신청 기간 안내로 바꿨다(2376084). 신청 기간 종료일(2027-04-07) 이후 다시 손봐야 한다.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**): 대한민국 정책브리핑, 2026-10-07, 가습기살균제 국가 주도 배상체계 가동 — https://www.korea.kr/news/policyNewsView.do?newsId=148973155 . 게시 여부는 사람이 정한다.
+
+### E 개선 (13차)
+CAS 검사 숫자가 틀린 입력에 대한 검색 0건 안내: 초안 PR #23.
+
+### F 연구 DB (13차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
