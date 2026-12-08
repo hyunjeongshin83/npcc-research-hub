@@ -141,3 +141,36 @@ ClinicalTrials.gov: occupational poisoning/chemical exposure·한국 1건(NCT046
 
 ## F 연구 DB (5차)
 Drive 검색(title 'NPCC') 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
+
+---
+# 6차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 확인, 수치는 인용하지 않음.
+대상 탭: 독성 데이터 자원(res), 체내 독성·바이오모니터링(bodytox), 국가 비교(compare)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| res | PMID 42922360 | https://doi.org/10.1093/nar/gkag1041 | 비교독성유전체 DB(CTD) update 2027 (Davis 외, Nucleic Acids Res 2026). 12/8 보고에도 있음 | 1줄 반영 |
+| res | PMID 42693954 | https://doi.org/10.1093/toxsci/kfag113 | DrugMatrix 결측값을 예측으로 채운 ToxCompl (Word 외, Toxicol Sci 2026). 예측값이며 측정값 아님 | 미반영(후보) |
+| bodytox | PMID 42105546 | https://doi.org/10.1016/j.jhazmat.2026.142314 | KoNEHS·NHANES 자료의 DiDP 역산 노출 추정(Jang 외, J Hazard Mater 2026, 한국). 모델 추정 | 미반영(후보) |
+| bodytox | PMID 40930470 | https://doi.org/10.1016/j.toxlet.2025.111722 | KoNEHS 요중 페놀류의 PBTK 역산 노출 평가(Choi 외, Toxicol Lett 2025). 모델 추정 | 미반영(후보) |
+| compare | PMID 43017926 | https://doi.org/10.1080/15563650.2026.2754283 | 네팔 중독정보센터 시범기 상담 자료(Kharel 외, Clin Toxicol 2026) | 미반영(후보) |
+| compare | PMID 41972191 | https://doi.org/10.1016/j.toxrep.2026.102241 | 쿠웨이트 중독센터 설립 과정(Aloumi 외, Toxicol Rep 2026) | 미반영(후보) |
+
+ClinicalTrials.gov: poisoning/chemical exposure·biomonitoring·한국 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+Wiley Scholar Gateway 1회: 바로 쓸 새 후보 없음.
+출처: PubMed, Wiley Scholar Gateway(요약은 AI 생성, 원문 확인 필요), ClinicalTrials.gov.
+
+## D 웹 수집 (6차) — 뉴스 후보 2건 (원문을 열어 확인, data/news.json 미반영)
+| 제목(내 요약) | 게시일 | 매체 | URL | 처리 |
+|---|---|---|---|---|
+| 10대 의약품 중독 증가와 원인 성분 파악의 한계를 다룬 국회 자료 보도 | 2026.10.06 | 데일리팜 | https://www.dailypharm.com/user/news/343087 | 후보(저장된 사본으로 확인). 자해 관련 주제라 게재 여부와 제목은 사람이 결정 |
+| 일반의약품 위험도별 관리 필요성에 대한 복지부 관계자 발언 보도 | 2026.11.25 | 데일리팜 | https://dailypharm.com/user/news/345027 | 후보. 중독센터를 직접 다루지는 않음 |
+
+## E 기능 개선안 (6차, 제안만, 코드 변경 없음)
+**연구 지식 탭 바로가기 주소** — 지금 주소 매개변수는 ?lang·?clean 계열이고 탭을 가리키는 값이 없어, 특정 탭(예: 독성 데이터 자원)을 동료에게 링크로 보낼 수 없습니다.
+- 안: ?hub=<탭 id> 를 읽어 해당 탭을 열고, 탭을 바꿀 때 주소를 갱신. 알 수 없는 값은 무시하고 첫 화면.
+- 점검: ?lang=en 과 함께 쓰기, /m/ 화면, 새로고침, 400·360px.
+- 화면 변경이라 PR 대상. 병합 대기 AI 초안 PR(#28, #27, #26, #24)이 같은 빌드 산출물을 바꾸므로 이번에는 만들지 않음.
+
+## F 연구 DB (6차)
+Drive 검색(title 'NPCC') 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
