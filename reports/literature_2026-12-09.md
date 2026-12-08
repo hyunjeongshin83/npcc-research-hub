@@ -59,3 +59,32 @@ ClinicalTrials.gov: poisoning/intoxication·한국·2025-06 이후 시작 0건. 
 
 ## F 연구 DB
 Drive 검색(title 'NPCC', 본문 'NPCC') 결과 없음. 업로드 결과는 실행 요약 메일에 기록.
+
+---
+# 3차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 확인, 수치는 인용하지 않음.
+대상 탭: 방법론 지형도(methods), 시간 척도·AI 지위(time), 설계 제안(roadmap)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| methods | PMID 42807051 | https://doi.org/10.5847/wjem.j.1920-8642.2026.075 | 급성중독 분야 AI 적용 서술적 문헌고찰(He 외, World J Emerg Med 2026) | 1줄 반영 |
+| methods | PMID 41150592 | https://doi.org/10.3390/toxics13100893 | 급성 농약중독 원내사망 예측 모델(Jeon 외, Toxics 2025, 한국 단일기관 후향) | 미반영(후보) |
+| methods | PMID 40506230 | https://doi.org/10.3174/ajnr.A8870 | 일산화탄소 중독 지연성 신경후유증의 MRI 기계학습 예측(Lee 외, AJNR 2025, 한국 단일기관) | 미반영(후보) |
+| time | DOI 10.1002/sim.70075 | https://doi.org/10.1002/sim.70075 | 과거 이상치가 있을 때 감시 이상탐지 알고리즘 비교 모의연구(Gopaluni 외, Stat Med 2025). 감염병 자료이며 중독 자료 아님 | 미반영(후보) |
+| time | DOI 10.1111/add.16674 | https://doi.org/10.1111/add.16674 | 약물 과다복용 감시의 Farrington 알고리즘(Patton 외, Addiction). 12/8 보고에도 있음 | 미반영(후보) |
+| roadmap | — | — | PubMed 'poison center chatbot / large language model poisoning triage' 검색 0건(검색식이 좁았을 수 있음, 문헌이 없다는 뜻 아님) | 해당 없음 |
+
+ClinicalTrials.gov: poisoning + AI/ML/LLM 5건 중 관련은 뱀 종 식별 AI 1건(NCT07658885, 12/8 보고에 있음). bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+출처: PubMed, Wiley Scholar Gateway(요약은 AI 생성, 원문 확인 필요), ClinicalTrials.gov.
+
+## D 웹 수집 (3차)
+웹 검색 1회(중독관리센터 국회 토론회 2026년 11~12월). 새로 추가할 뉴스 없음. data/news.json 변경 없음.
+
+## E 기능 개선안 (제안만, 코드 변경 없음)
+**탭 본문의 DOI·PMID를 누를 수 있는 링크로 표시** — 후보 문헌 줄의 doi:… / PMID … / https://doi.org/… 가 글자로만 나와, 검증하려면 복사해 붙여야 합니다.
+- 안: 본문 목록을 그릴 때 DOI·PMID 형식만 골라 doi.org·pubmed 링크(새 창)로 바꾸고, 문장과 '미확인' 표시는 그대로 둡니다.
+- 점검: 400·360px 에서 긴 DOI 줄바꿈, 괄호·마침표가 링크에 붙지 않는지.
+- 화면 변경이므로 PR 대상. 같은 빌드 산출물을 바꾸는 PR(#27, #26, #24)이 병합 대기 중이라 이번에는 만들지 않음.
+
+## F 연구 DB (3차)
+Drive 검색(title 'NPCC') 결과 없음. 업로드 결과는 qa/2026-12-09.md 참고.
