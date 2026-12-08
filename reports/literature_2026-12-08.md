@@ -281,3 +281,26 @@ ClinicalTrials.gov: poisoning surveillance OR toxicovigilance 상위 5건에서 
 
 ### F 연구 DB (10차)
 Drive에서 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(substances_ext·후보 문헌 로그·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 11차 실행 (KST 12시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 국가별 표(countries), AI 근거(aievid)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| countries | PMID 43017926 | https://doi.org/10.1080/15563650.2026.2754283 | 네팔 첫 병원 기반 중독정보센터 시범 운영 기술(Clin Toxicol 2026). 2차 실행의 후보를 반영 | 반영(후보 1줄) |
+| aievid | PMID 43112574 | https://doi.org/10.2196/102691 | 손상 예방 질문(중독 포함)에 대한 LLM 5종 비교(JMIR Public Health Surveill 2026). 평가 대상에 Claude 계열 포함 | 미반영(후보) |
+| aievid | PMID 43133450 | https://doi.org/10.1186/s13321-026-01344-w | 여러 출처의 화학물질 독성 근거를 모아 보고서를 만드는 다중 에이전트 시스템(J Cheminform 2026). 상담·트리아지 연구는 아님 | 미반영(후보) |
+| aievid | PMID 43023768 | https://doi.org/10.5811/westjem.63917 | 대만 응급실의 정신자극제 중독 예측 기계학습 다기관 연구(West J Emerg Med 2026). LLM 연구 아님 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway(countries).
+ClinicalTrials.gov: poisoning × AI/LLM/chatbot 5건 중 관련은 NCT07658885(뱀 종 식별, 4차에 기록)뿐. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+한계: PubMed 'Korea poisoning emergency department nationwide registry'(2026-01~ 지정) 결과 6건은 PMID 로 보아 대부분 이전 연도로 보여 쓰지 않음(날짜 미확인).
+
+### D 웹 수집
+센터 소식에 맞는 새 후보 없음(검색 상위는 물질·행위 중독 지원센터 소식이거나 기존에 기록한 주제).
+
+### E 개선안 (11차, PR 없이 제안만)
+홈 물질 카드에 프로토타입 요약 고지 표시(치료·응급 문구 영역이라 사람 결정). 상세는 reports/qa/2026-12-08.md.
