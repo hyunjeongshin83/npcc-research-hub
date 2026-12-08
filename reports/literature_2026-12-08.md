@@ -489,3 +489,32 @@ Tox-Info 비교 탭의 '시안 8종만 가능' 등 두 칸을 현재 화면(식�
 
 ### F 연구 DB (17차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 이번 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 18차 실행 (KST 19시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: AI 근거(aievid), Tier·검증 단계(tiers)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| aievid | PMID 43112574 | https://doi.org/10.2196/102691 | 공개 LLM 5종의 손상 예방 질문 답변 비교(Nget 외, JMIR Public Health Surveill 2026) | 반영(후보 줄) |
+| aievid | PMID 43133450 | https://doi.org/10.1186/s13321-026-01344-w | 다중 출처 화학물질 독성 근거 통합·보고서 생성 시스템(Yang 외, J Cheminform 2026) | 반영(후보 줄) |
+| aievid | PMID 42863558 | https://doi.org/10.1016/j.yrtph.2026.106275 | 노출 한계값 산출에 쓰는 AI 도구의 위험 기반 관리(Barle, Regul Toxicol Pharmacol) | 미반영(후보) |
+| aievid | PMID 42356094 | https://doi.org/10.3390/medicina62061081 | 일산화탄소 중독 심근병증의 AI 심전도 후향 연구(Yang 외, Medicina 2026). 소속 국가는 확인하지 않음 | 미반영(후보) |
+| tiers | PMID 42392410 | https://doi.org/10.1016/j.neuro.2026.103504 | 제브라피시 행동시험을 발달신경독성 1단계 NAM으로 본 다기관 평가(Truong 외, Neurotoxicology 2026). 화학물질 시험의 tier 이며 사이트의 상담 AI Tier 와 다른 뜻 | 미반영(후보) |
+| tiers | DOI 10.1002/jat.70394 | https://doi.org/10.1002/jat.70394 | 식품 오염물질 in vitro NAM 검증 로드맵 제안(Hardjo·Sophian, J Appl Toxicol 2026) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: poisoning/overdose/toxicity × AI 상위 8건 중 참고할 만한 것은 NCT07658885(뱀 종 식별 AI, 관찰연구, 한국 아님)뿐이며 미반영. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (18차)
+AI 근거 탭에 '후속 문헌 후보' 단락 한 줄을 추가했다(96c4906). 79건 집계는 바꾸지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 결과는 기존 수록 자료이거나 마약·알코올 등 의존 중독 보도).
+
+### E 개선안 (18차, 제안만)
+지표·수용 기준 탭의 평가 기간 계산기는 월 상담 건수가 아주 크면 "약 0.0개월"로 표시된다. 반올림 결과가 0.0이면 "0.1개월 미만"으로 보이게 하는 안을 제안한다(실제 사용 범위에서는 드묾).
+
+### F 연구 DB (18차)
+Drive 검색(title 'NPCC') 결과 없음.
