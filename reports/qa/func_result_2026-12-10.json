@@ -8,7 +8,7 @@
   "en": true,
   "junk_ok": true,
   "empty_ok": true,
-  "symptom_open": false,
+  "symptom_open": true,
   "symptom_119": true,
   "overflow": 0,
   "pageerrors": []
@@ -22,7 +22,7 @@
   "en": true,
   "junk_ok": true,
   "empty_ok": true,
-  "symptom_open": false,
+  "symptom_open": true,
   "symptom_119": true,
   "overflow": 0,
   "pageerrors": []
@@ -36,7 +36,7 @@
   "en": true,
   "junk_ok": true,
   "empty_ok": true,
-  "symptom_open": false,
+  "symptom_open": true,
   "symptom_119": true,
   "overflow": 0,
   "pageerrors": []
@@ -50,7 +50,7 @@
   "en": true,
   "junk_ok": true,
   "empty_ok": true,
-  "symptom_open": false,
+  "symptom_open": true,
   "symptom_119": true,
   "overflow": 0,
   "pageerrors": []

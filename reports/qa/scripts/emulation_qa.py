@@ -32,7 +32,9 @@ def run(p,name,ctxargs,browser='chromium'):
     junk=pg.evaluate('()=>/<x-dc|import React|ReactDOM\\.createRoot/.test(document.body.innerText)')
     func={}
     try:
-        inp=pg.locator('input[type=search],input[type=text],input:not([type])').first
+        pg.evaluate('()=>{const go=t=>{const b=[...document.querySelectorAll("button,a")].find(x=>x.textContent.trim()===t);if(b)b.click()};go("시작하기");go("전체메뉴")}'); time.sleep(.8)
+        pg.evaluate('()=>{const b=[...document.querySelectorAll("button,a")].find(x=>x.textContent.trim()==="독성물질 검색"&&x.offsetParent);if(b)b.click()}'); time.sleep(1.2)
+        inp=pg.locator('input[placeholder*="CAS"]').first
         func['search_input']=inp.count()>0
         if func['search_input']:
             inp.fill('616-23-9'); time.sleep(1.2)

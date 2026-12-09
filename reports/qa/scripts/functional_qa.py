@@ -33,7 +33,7 @@ with sync_playwright() as p:
             inp.fill('');time.sleep(.5);inp.fill('   ');time.sleep(.8)
             r['empty_ok']=pg.evaluate('()=>document.body.innerText.length>200')
         # symptom check opens
-        ok=click(pg,'신고·상담') ; time.sleep(.8); ok2=click(pg,'증상·노출 단서 점검',True); time.sleep(1.2)
+        click(pg,'전체메뉴') ; time.sleep(.8); ok2=click(pg,'증상·노출 단서 점검'); time.sleep(1.2)
         r['symptom_open']=bool(ok2) and pg.evaluate('()=>document.body.innerText.includes("연구용 프로토타입")')
         r['symptom_119']=pg.evaluate('()=>document.body.innerText.includes("119")')
         r['overflow']=pg.evaluate('()=>document.documentElement.scrollWidth-document.documentElement.clientWidth')
