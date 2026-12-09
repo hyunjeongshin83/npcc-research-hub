@@ -16,7 +16,7 @@ jobs:
     env:
       HAS_PAT: ${{ secrets.COPILOT_PAT != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check for an open auto-news issue
         if: env.HAS_PAT == 'true'
         id: open
