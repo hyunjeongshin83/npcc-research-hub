@@ -38,3 +38,20 @@ ClinicalTrials.gov·bioRxiv·ChEMBL: 대상 탭 성격상 미조회. D(웹 수�
 웹 수집: Tox-Info 개편 관련 검색 1회, 새로 추가할 보도 없음. ClinicalTrials.gov·bioRxiv·ChEMBL: 대상 탭 성격상 미조회.
 
 개선안(E): 사이트에 쌓인 미확인 후보 문장을 사람이 한 번에 검토할 수 있도록 `reports/candidate_review_queue_KO.md` 를 만듦(화면 변경 없음).
+
+## 5차 (조회일 2026-12-10)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 열람, 수치 미인용. 대상 탭: 제품·성분 DB(products), 장기 발현(gene), 설계 제안(roadmap).
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| products | PMID 27365999 | https://doi.org/10.3346/jkms.2016.31.7.1037 | 국내 중독정보 DB 수록 물질의 응급실 중독 사례 포괄성 평가(2016). 문헌 탐색기에는 이미 있음 | 1줄 반영 |
+| products | PMID 30978367 | https://doi.org/10.1016/j.yrtph.2019.04.004 | EU 중독센터 4곳의 세제 눈 노출 증상과 GHS/CLP 분류 비교(2019). 산업계 단체 소속 저자 참여 | 미반영 |
+| roadmap | PMID 38832480 | https://doi.org/10.3346/jkms.2024.39.e178 | 가습기살균제 사건 교훈과 화학 중독감시 체계 권고(2024). 사이트에 이미 DOI 있음 | 해당 없음 |
+| gene | PMID 36653537 | https://doi.org/10.1007/s00204-023-03442-2 | 내분비교란물질 노출 랫드 난소 발달 전사체(2023) | 미반영 |
+| gene | PMID 42800621 | https://doi.org/10.1016/j.reprotox.2026.109368 | PFDA 과립막세포 독성, 네트워크 독성학·세포 실험(2026) | 미반영 |
+
+- bioRxiv pharmacology and toxicology 최근 10일 상위 30건: 대상 탭에 직접 해당하는 것 없음.
+- ClinicalTrials.gov(poisoning, Korea, 2024년 이후 시작): 1건, 중독 연구 아님.
+- Wiley Scholar Gateway: 무료 한도 소진(2027-01-01 초기화)으로 검색 안 됨. ChEMBL: 대상 탭 성격상 미조회.
+- 웹 수집: '국가 중독관리센터' 검색 1회. 새로 추가할 보도 없음(원문을 새로 열어 확인한 항목 없음).
+- 출처: PubMed.
