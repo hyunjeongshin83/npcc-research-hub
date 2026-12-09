@@ -349,3 +349,29 @@ Drive 검색(title 'NPCC') 결과 없음. 업로드는 저장 용량 초과로 �
 
 ## F 연구 DB (12차)
 Drive 검색(title 'NPCC') 결과 없음. 작은 CSV 업로드도 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
+
+---
+# 13차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치는 인용하지 않음.
+대상 탭: 지표·수용 기준(aieval), 산업·직업 데이터(industry), 수돗물(water)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| aieval | PMID 42378515 | https://doi.org/10.2196/91222 | 급성중독 환자의 첫 상급의 회진 기록을 LLM과 의사 작성본으로 비교, 눈가림 평가(Zhu 외, J Med Internet Res 2026, 중국). 초록은 LLM 기록에 의사 검토가 필요하다고 적음 | 미반영(앞선 보고에 이미 있음) |
+| aieval | PMID 42757445 | https://doi.org/10.1111/liv.70879 | 약인성 간손상 예후 예측의 LLM·간전문의 비교(Fu 외, Liver Int 2026). 중독 상담 연구 아님 | 미반영(앞선 보고에 이미 있음) |
+| industry | — | — | 'occupational poisoning surveillance Korea workers'(2026-06~) 상위 결과에서 새로 쓸 문헌을 확인하지 못함 | 해당 없음 |
+| water | — | — | 'drinking water chemical contamination health Korea outbreak'(2026-06~)에서 새 후보 확인 못 함 | 해당 없음 |
+
+ClinicalTrials.gov: poisoning/intoxication·한국·2026-06-01 이후 시작 0건. bioRxiv·ChEMBL·Wiley 미조회(앞 실행과 같은 사유). 출처: PubMed, ClinicalTrials.gov, 웹 검색.
+
+## C 내용 개선 (13차)
+반영 없음. 미확인 후보 줄을 공개 화면에 계속 늘릴지에 대한 답을 확인하지 못함(Gmail 'NPCC' 최근 5일 검색 결과에 답장 없음).
+
+## D 웹 수집 (13차)
+웹 검색 1회. 원문을 열어 확인하지 않았으므로 후보에 넣은 항목 없음, data/news.json 변경 없음.
+
+## E 기능 개선안 (13차)
+새 제안 없음. 앞 실행의 제안과 열린 AI 초안 PR 처리가 대기 중.
+
+## F 연구 DB (13차)
+Drive 검색(title 'NPCC') 결과 없음. xlsx 는 실행 세션에 파일로 전달.
