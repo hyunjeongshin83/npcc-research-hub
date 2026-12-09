@@ -884,7 +884,7 @@ input,textarea,select,button{font:inherit;color:inherit}
           <sc-if value="{{ wX }}">
             <div style="background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--gr);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px">
               <span style="font-family:var(--hf);font-weight:var(--hw);font-size:18px;color:var(--ac)">{{ xTitle }}</span>
-              <input value="{{ xQ }}" onChange="{{ onXQ }}" placeholder="{{ xPh }}" style="min-height:48px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none">
+              <input value="{{ xQ }}" onChange="{{ onXQ }}" aria-label="{{ xPh }}" placeholder="{{ xPh }}" style="min-height:48px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none">
               <sc-for list="{{ xFilters }}" as="xg">
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
                   <span style="font-size:13px;color:var(--mu);min-width:44px">{{ xg.label }}</span>
@@ -920,7 +920,7 @@ input,textarea,select,button{font:inherit;color:inherit}
             <div style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px">
               <span style="font-family:var(--hf);font-weight:var(--hw);font-size:18px;color:var(--ac)">식별자 검사기 (GTIN · CAS)</span>
               <p style="margin:0;font-size:14px;color:var(--mu)">형식과 체크섬만 검사합니다. 체크섬이 맞아도 그 식별자가 의도한 제품·물질을 가리킨다는 뜻은 아닙니다.</p>
-              <input value="{{ idIn }}" onChange="{{ onIdIn }}" placeholder="예: 4006381333931 또는 64-17-5" style="min-height:48px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none;font-family:'IBM Plex Mono',monospace">
+              <input value="{{ idIn }}" onChange="{{ onIdIn }}" aria-label="GTIN 또는 CAS 번호" placeholder="예: 4006381333931 또는 64-17-5" style="min-height:48px;border:1.5px solid var(--ink);background:var(--sf);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none;font-family:'IBM Plex Mono',monospace">
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ idSamples }}" as="ids"><button onClick="{{ ids.pick }}" style="border:1px solid var(--ln);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer">{{ ids.label }}</button></sc-for>
               </div>
