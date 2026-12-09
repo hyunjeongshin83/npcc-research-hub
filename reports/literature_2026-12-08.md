@@ -371,6 +371,270 @@ CAS 검사 숫자가 틀린 입력에 대한 검색 0건 안내: 초안 PR #23.
 ### F 연구 DB (13차)
 Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
 
+---
+
+## 14차 실행 (KST 15시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·검색 목록만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 수돗물(water), 화장품(cosm), 병원 검체·검사 결과(specimen)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| water | PMID 42515142 | https://doi.org/10.3390/toxics14070577 | 국내 정수의 PFAS 전국 모니터링과 간 혼합 위해성 평가(Kim 외, Toxics 2026) | 미반영(후보) |
+| water | PMID 42556691 | https://doi.org/10.1016/j.envpol.2026.128916 | 국내 수돗물·지표수·폐수의 단쇄·초단쇄 PFAS 조사(Choi 외, Environ Pollut 2026) | 미반영(후보) |
+| water | PMID 42618120 | https://doi.org/10.1016/j.aca.2026.345914 | 정수장 PFAS 수동 시료채취의 활용과 한계(Kwon 외, Anal Chim Acta 2026) | 미반영(후보) |
+| cosm | PMID 42549860 | https://doi.org/10.1080/15569527.2026.2711640 | 서울 유통 화장품의 중금속 불순물·경피 위해성 평가(Kim 외, Cutan Ocul Toxicol 2026) | 미반영(후보) |
+| cosm | PMID 41819607 | https://pubmed.ncbi.nlm.nih.gov/41819607/ | 유럽 기본 첩포시험 2021/2022 결과(Contact Dermatitis 2026, doi:10.1111/cod.70134). 검색 목록의 제목만 확인 | 약어 확인에만 사용 |
+
+specimen: PubMed 2개 질의(국내 중독 독성 분석·응급)에서 새로 쓸 최근 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway(수돗물 질의 결과에서 국내 새 후보 없음), 웹 검색.
+ClinicalTrials.gov: poisoning × toxicology screening 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (14차)
+화장품 탭과 사례 표의 'ESSCAA' 3곳을 'ESSCA'로 고쳤다(오탈자). Contact Dermatitis 논문 제목이 'ESSCA'에 위첨자 A를 붙인 형태라 글자가 이어 붙은 것으로 보인다. 근거: https://onlinelibrary.wiley.com/doi/10.1111/cod.70134 (검색 결과의 제목 표기 확인). 후보 문헌 줄은 새로 쌓지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 상위는 지자체 물질·행위 중독 지원센터 소식 등 주제 밖).
+
+### E 개선안 (14차, 제안만)
+기간이 정해진 안내의 만료 표시: 한국 사례 탭의 가습기살균제 배상 신청 기간(2026-10-08~2027-04-07) 줄은 종료 후 낡은 안내가 된다. 종료일을 데이터로 두고 지나면 '신청 기간 종료'를 붙이거나 점검 목록에 올리는 방식을 제안한다. #25 가 같은 원본을 고치는 중이라 이번에는 PR 을 만들지 않았다.
+
+### F 연구 DB (14차)
+Drive 검색에서 NPCC 파일 없음. 이번 실행의 후보 문헌·변경 기록은 이 보고서와 전달 파일(xlsx)에 있다.
+
+---
+
+## 15차 실행 (KST 16시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 체내 독성·바이오모니터링(bodytox), 의약품(pharma), 시간 척도·AI 지위(time)
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | PMID 42844207 | https://doi.org/10.2486/indhealth.2026-0048 | 벤젠 BEI와 국내 특수건강진단 서술적 고찰(Kim Y, Ind Health 2026) | 반영(기존 문장의 출처 표기) |
+| bodytox | PMID 42822080 | https://doi.org/10.1016/j.ijheh.2026.114914 | KoNEHS 4기 직업군별 환경유해물질 노출(Lee 외, Int J Hyg Environ Health) | 미반영(후보) |
+| bodytox | PMID 43120831 | https://doi.org/10.35371/aoem.2026.38.e43 | KoNEHS 3–5기 혈중 납과 직업 관리기준 검토(Ann Occup Environ Med 2026) | 미반영(후보) |
+| pharma | PMID 42837004 | https://doi.org/10.1007/s00228-026-04193-6 | KAERS 당뇨병 치료제 이상사례의 불균형 분석·기계학습 분류(Eur J Clin Pharmacol 2026) | 미반영(후보) |
+| time | DOI 10.1002/hkj2.70146 | https://doi.org/10.1002/hkj2.70146 | 홍콩 응급실 중증도 분류의 GPT-4 후향 평가(Hong Kong J Emerg Med 2026) | 미반영(후보) |
+| time | DOI 10.1002/hkj2.70031 | https://doi.org/10.1002/hkj2.70031 | 독성 노출 시나리오에서 GPT-4o와 응급의학 전공의 비교(Hong Kong J Emerg Med 2025) | 미반영(후보) |
+
+기존 후보 줄 대조: bodytox·pharma 탭의 PMID 41265405, 42956561, 43118971 은 PubMed 서지(저자·학술지·DOI·연도)와 일치.
+출처: PubMed, Wiley Scholar Gateway.
+ClinicalTrials.gov: poisoning·overdose·adverse drug reaction × Korea(2026년 이후 시작) 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (15차)
+체내 독성 탭의 벤젠 TLV·BEI 문장에 출처 후보(PMID 42844207)를 덧붙였다(5ab8d2f). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**, 웹 가져오기의 저장본(2026-12-08 00:18 UTC)으로 제목·게시일·매체 확인): Korea JoongAng Daily, 2026-08-26, 질병관리청 자료의 청년층 의도적 중독 증가 보도 — https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208 . 영문 보도이고 자해 관련 주제라 게시 여부와 표현은 사람이 정한다.
+
+### E 개선 (15차)
+물질 검색에서 공백만 입력하면 결과가 줄던 문제의 수정: 초안 PR #26.
+
+### F 연구 DB (15차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 16차 실행 (KST 17시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 규제 현황(regulation), 산업·직업 데이터(industry)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| regulation | 법률방송뉴스 60463 | https://www.lawtv.kr/news/articleView.html?idxno=60463 | 2026-07-21 보도: 개정 AI 기본법·시행령 시행(웹 가져오기 저장본) | 반영(기존 후보 줄에 한 문장) |
+| regulation | PMID 42237173 | https://doi.org/10.3346/jkms.2026.41.e155 | 디지털의료제품법 제정·시행의 비교 연구(Chung 외, J Korean Med Sci 2026) | 미반영(후보) |
+| regulation | PMID 42531375 | https://doi.org/10.2196/94846 | 한국·미국·EU의 AI 의료기기 소프트웨어 사이버보안 규제 비교(Jung·Son, JMIR Med Inform 2026) | 미반영(후보) |
+| regulation | DOI 10.1002/hcs2.70113 | https://doi.org/10.1002/hcs2.70113 | 국가별 보건 AI 거버넌스 비교(Leal 외, Health Care Science 2026). 디지털의료제품법과 AI 기본법의 우선 관계 서술은 법령 원문 대조 필요 | 미반영(후보) |
+| industry | PMID 42487434 | https://doi.org/10.35371/aoem.2026.38.e20 | 용접공 파킨슨증의 인과·산재 인정 서술적 고찰(Lee CG, Ann Occup Environ Med 2026) | 미반영(후보) |
+| industry | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 질병부담(Lancet Public Health 2026). 의약품·불법물질 중독은 정의에서 제외 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기.
+ClinicalTrials.gov: occupational poisoning·solvent toxicity × Korea 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (16차)
+규제 현황 탭의 기존 후보 줄에 개정 AI 기본법 시행 보도 한 문장을 덧붙였다(fb0bb7d). 표의 기존 문장은 바꾸지 않았다. 법령 원문(국가법령정보센터)의 시행일 대조는 하지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(급성중독 검색 상위는 신규화학물질 유해성 공표 등 주제 밖).
+
+### E 개선안 (16차, 제안만)
+규제 현황 표는 기준일이 2026-11-04 하나인데 후속 확인은 그 뒤에 쌓인다. 행마다 '확인일' 열을 두어 어느 항목이 낡았는지 보이게 하는 안을 제안한다. 열린 PR(#26, #24)이 있어 이번에는 PR 을 만들지 않았다.
+
+### F 연구 DB (16차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx 는 실행 세션에서 파일로 전달.
+
+---
+
+## 17차 실행 (KST 18시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 독성 데이터 자원(res), Tox-Info 비교(toxinfo), 생활용품·생리용품(daily)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 42966197 | https://doi.org/10.1016/j.envint.2026.110579 | 생활용품 착색제의 단계적 인체 위해성 평가(Lee 외, Environ Int 2026, 고려대) | 미반영(후보) |
+| res | PMID 42762869 | https://doi.org/10.1016/j.tox.2026.154592 | EU 유통 윤활유 성분 DB와 QSAR 독성 선별(Sørli 외, Toxicology 2026) | 미반영(후보) |
+| res | DOI 10.1002/wcms.70065 | https://doi.org/10.1002/wcms.70065 | 예측 독성학 총설, 공개 독성 DB 목록 포함(Gianquinto 외 2026) | 미반영(후보) |
+| res | DOI 10.1002/advs.202413405 | https://doi.org/10.1002/advs.202413405 | 약물 독성 예측용 DB·도구 총설(Bai 외, Adv Sci 2025) | 미반영(후보) |
+| toxinfo | 이데일리 | https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02233686622393144 | 2019-02-22 톡스인포 개편 보도(과거 자료, 수록 건수는 현재와 다를 수 있음) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기. ClinicalTrials.gov: 상위 5건에서 대상 탭에 쓸 연구 없음. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (17차)
+Tox-Info 비교 탭의 '시안 8종만 가능' 등 두 칸을 현재 화면(식별 정보 물질까지 이름·CAS·초성 검색, 요약은 8종)에 맞게 고치고 표 아래에 확인 메모를 붙였다(0d35ad1). 근거는 로컬 빌드의 브라우저 검색 결과.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**, 웹 가져오기 저장본으로 제목·게시일·매체 확인): 더팩트, 2026-01-27, 기후에너지환경부 2026년 환경보건 업무계획 보도 — https://news.tf.co.kr/read/economy/2286364.htm . 10개월이 지난 자료라 게시 여부는 사람이 정한다.
+
+### E 개선안 (17차, 제안만)
+물질 검색에 '요약 있음(시안)' 필터를 두면 5천여 개 식별 정보 중에서 요약이 있는 항목을 바로 찾을 수 있다. 요약은 검증 전 표시를 유지해야 한다. 검색 코드를 고치는 #26 이 열려 있어 PR 은 만들지 않았다.
+
+### F 연구 DB (17차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 이번 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 18차 실행 (KST 19시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: AI 근거(aievid), Tier·검증 단계(tiers)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| aievid | PMID 43112574 | https://doi.org/10.2196/102691 | 공개 LLM 5종의 손상 예방 질문 답변 비교(Nget 외, JMIR Public Health Surveill 2026) | 반영(후보 줄) |
+| aievid | PMID 43133450 | https://doi.org/10.1186/s13321-026-01344-w | 다중 출처 화학물질 독성 근거 통합·보고서 생성 시스템(Yang 외, J Cheminform 2026) | 반영(후보 줄) |
+| aievid | PMID 42863558 | https://doi.org/10.1016/j.yrtph.2026.106275 | 노출 한계값 산출에 쓰는 AI 도구의 위험 기반 관리(Barle, Regul Toxicol Pharmacol) | 미반영(후보) |
+| aievid | PMID 42356094 | https://doi.org/10.3390/medicina62061081 | 일산화탄소 중독 심근병증의 AI 심전도 후향 연구(Yang 외, Medicina 2026). 소속 국가는 확인하지 않음 | 미반영(후보) |
+| tiers | PMID 42392410 | https://doi.org/10.1016/j.neuro.2026.103504 | 제브라피시 행동시험을 발달신경독성 1단계 NAM으로 본 다기관 평가(Truong 외, Neurotoxicology 2026). 화학물질 시험의 tier 이며 사이트의 상담 AI Tier 와 다른 뜻 | 미반영(후보) |
+| tiers | DOI 10.1002/jat.70394 | https://doi.org/10.1002/jat.70394 | 식품 오염물질 in vitro NAM 검증 로드맵 제안(Hardjo·Sophian, J Appl Toxicol 2026) | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: poisoning/overdose/toxicity × AI 상위 8건 중 참고할 만한 것은 NCT07658885(뱀 종 식별 AI, 관찰연구, 한국 아님)뿐이며 미반영. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (18차)
+AI 근거 탭에 '후속 문헌 후보' 단락 한 줄을 추가했다(96c4906). 79건 집계는 바꾸지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 결과는 기존 수록 자료이거나 마약·알코올 등 의존 중독 보도).
+
+### E 개선안 (18차, 제안만)
+지표·수용 기준 탭의 평가 기간 계산기는 월 상담 건수가 아주 크면 "약 0.0개월"로 표시된다. 반올림 결과가 0.0이면 "0.1개월 미만"으로 보이게 하는 안을 제안한다(실제 사용 범위에서는 드묾).
+
+### F 연구 DB (18차)
+Drive 검색(title 'NPCC') 결과 없음.
+
+---
+
+## 19차 실행 (KST 20시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 예측·조기경보(pred), 거버넌스·재원 유형(governance), 장기·내분비·내피 발현(gene)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pred | PMID 41668237 | https://doi.org/10.1097/ADM.0000000000001665 | 미국 다기관 응급실 표본 독성감시(Stolbach 외, J Addict Med 2026) | 반영(후보 줄) |
+| pred | PMID 42225527 | https://doi.org/10.1016/j.drugpo.2026.105367 | 호주 응급실 표본 등록자료의 신종 벤조디아제핀 분석(Greene 외, Int J Drug Policy 2026) | 미반영(후보) |
+| pred | DOI 10.1002/ppp3.70258 | https://doi.org/10.1002/ppp3.70258 | 프랑스 중독센터 10년 식물 노출 자료(Le Roux 외 2026) | 미반영(후보) |
+| governance | DOI 10.1111/1742-6723.70366 | https://doi.org/10.1111/1742-6723.70366 | 뉴질랜드 중독센터 해독제 자문 기록 분석(Kumpula·Boroughf, Emerg Med Australas 2026) | 미반영(후보) |
+| governance | DOI 10.1002/hkj2.70141 | https://doi.org/10.1002/hkj2.70141 | 홍콩 중독정보센터 2022 연보(Chow 외 2026) | 미반영(후보) |
+| governance | PMID 42306904 | https://doi.org/10.1080/15563650.2026.2675033 | 태국 중독센터 크라톰 상담의 합법화 전후 비교(Tansuwannarat 외, Clin Toxicol 2026) | 미반영(후보) |
+
+gene: 쓸 만한 후보 없음. 한국 사례: 대상 탭에 쓸 새 한국 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: poisoning·surveillance × Korea 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (19차)
+예측·조기경보 탭에 후속 문헌 후보 한 줄을 추가했다(1474fef). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+새 뉴스 후보 없음(검색 결과는 기존 수록 자료이거나 의존 중독·주제 밖 법안).
+
+### E 개선 (19차)
+평가 기간 계산기의 "약 0.0개월" 표시 수정: 초안 PR #27.
+
+### F 연구 DB (19차)
+Drive에 NPCC 파일 없음, 업로드는 "storage quota has been exceeded" 로 실패. xlsx(물질 5,315행, 후보 문헌·변경 로그)는 실행 세션에서 파일로 전달.
+
+---
+
+## 20차 실행 (KST 21시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 제품·성분 DB(products), 레드팀·거버넌스(redteam), 방법론 지형도(methods)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| redteam | PMID 42113381 | https://doi.org/10.1007/s10916-026-02405-1 | 의료 LLM 강건성 시험의 임상 현실성 범위 문헌고찰(Chang 외, J Med Syst 2026) | 반영(후보 줄) |
+| redteam | PMID 42420260 | https://doi.org/10.1038/s41405-026-00462-9 | 의료·치의학 LLM 적대적 시험 방법 총설(Umer 외, BDJ Open 2026) | 미반영(후보) |
+| redteam | PMID 42632419 | https://doi.org/10.1016/j.cmi.2026.08.025 | 항생제 관리 시나리오의 LLM 함정 평가(Abejez-Arrizabalaga 외, Clin Microbiol Infect 2026) | 미반영(후보) |
+| redteam | DOI 10.1111/phn.70217 | https://doi.org/10.1111/phn.70217 | 뇌우 천식 질의의 LLM 답변 종단 비교(Zhu 외, Public Health Nursing 2026). 중독 연구 아님 | 미반영(후보) |
+| methods | PMID 42694268 | https://doi.org/10.1007/s43188-026-00376-6 | 폐독성 예측 NAM 총설(Lee 외, Toxicol Res 2026, 강원대) | 미반영(후보) |
+| methods | PMID 42484809 | https://doi.org/10.1186/s40580-026-00566-w | 나노물질 차세대 위해성평가 NAM 총설(Lee 외, Nano Convergence 2026, 한양대 등) | 미반영(후보) |
+| products | PMID 42645717 | https://doi.org/10.1007/s11306-026-02481-x | 외인성 독성물질 MS/MS 스펙트럼 라이브러리 ExpoLib(Hernandes 외, Metabolomics 2026). 제품-성분 DB 자체는 아님 | 미반영(후보) |
+
+products: 한국 제품-성분 DB에 쓸 새 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway, 웹 검색·가져오기. ClinicalTrials.gov: poisoning × LLM/chatbot 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (20차)
+레드팀·거버넌스 탭의 거버넌스 목록 끝에 후속 문헌 후보 한 줄을 추가했다(e5ef619). 기존 문장은 바꾸지 않았다.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**): 열린국회 감시 페이지에서 '생활화학제품 및 살생물제의 안전관리에 관한 법률 일부개정법률안(대안)'(발의 2025-12-10, 본회의 원안가결 2025-12-30) 확인 — https://watch.peoplepower21.org/BillDetail/2215135 . 개정 내용은 페이지에 없고 약 1년 지난 자료라 의안정보시스템 원문 대조 후 사람이 판단한다.
+
+### E 개선안 (20차, 제안만)
+식별자 검사기에서 CAS 체크섬이 유효하면 '이 번호로 물질 검색' 버튼을 보여 검사에서 검색으로 바로 이어지게 하는 안. 목록에 없을 때는 '없음'만 알리고 안전 판단을 하지 않는다. 열린 초안 PR(#27, #26)이 병합 대기라 이번에는 PR 을 만들지 않았다.
+
+---
+
+## 21차 실행 (KST 22시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 국가 비교·서울중독센터(compare), 수돗물(water), 화장품(cosm)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| compare | PMID 42495931 | https://doi.org/10.1080/15563650.2026.2703877 | 한국 응급실손상환자심층조사, 18세 이하 일반·처방의약품 중독 비교(Heo·Jung, Clin Toxicol 2026) | 반영(후보 줄) |
+| compare | PMID 43083711 | https://doi.org/10.3390/toxins18110470 | 한국 건강보험 자료, 뱀 교상 후 콩팥 장기 결과(Moon 외, Toxins 2026) | 미반영(후보) |
+| compare | PMID 42347519 | https://doi.org/10.3390/toxins18060265 | 한국 건강보험 자료, 뱀 교상 후 뇌졸중 위험(Moon 외, Toxins 2026) | 미반영(후보) |
+| water | PMID 42709279 | https://doi.org/10.1007/s10653-026-03475-3 | 불소 오염 환경의 위해성평가 지침 비교(Kwon 외 2026, 한국). 토양·지하수·작물 시나리오 | 미반영(후보) |
+| water | PMID 42339673 | https://doi.org/10.1080/19393210.2026.2670556 | 국내 유통 탄산수·음료 중금속(Lee 외 2026). 수돗물 아님 | 미반영(후보) |
+| cosm | DOI 10.1155/joch/5590021 | https://doi.org/10.1155/joch/5590021 | 화장품 속 금속류 노출 총설(Ahmed 외, J Chem 2026). 한국 아님 | 미반영(후보) |
+
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: poisoning × Korea(2026 이후 시작) 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (21차)
+국가 비교 탭 '한국 참고 틀과 격차' 목록 끝에 후속 문헌 후보 한 줄 추가(b310fbc). 기존 문장은 바꾸지 않음.
+
+### D 웹 수집
+뉴스 반영 없음. 후보 2건(동아경제신문 https://www.daenews.co.kr/25490 , https://www.daenews.co.kr/26636 )은 원문 접속 실패(robots.txt 를 읽지 못함)로 **미확인** — 검색 결과 제목만 보았고 data/news.json 미반영. 우회하지 않음.
+
+### E 개선안 (21차, 제안만)
+사이트 본문에 '후속 문헌 후보' 표기가 19곳 이상 쌓였다. (1) 후보는 reports/ 에만 두고 사람이 검증한 것만 본문에 올리거나, (2) 검증 전 후보를 탭 하단 한 구역으로 모으는(표시 문구는 그대로) 방식을 제안한다. 소유자 결정 전에는 바꾸지 않는다.
+
+### F 연구 DB (21차)
+Drive 검색 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 를 실행 세션에서 파일로 전달.
+
+---
+
+## 22차 실행 (KST 23시대, 조회일 2026-12-08)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록·발췌만 보았고 수치는 사이트에 인용하지 않음.
+대상 탭: 생활용품·생리용품(daily), 산업·직업 데이터(industry), 병원 검체·검사 결과(specimen)
+
+| 탭 | 식별자 | 링크 | 요지(초록·발췌 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| daily | DOI 10.1111/add.70416 | https://doi.org/10.1111/add.70416 | 미국 중독센터 자료로 주별 크라톰 규제 형태 비교(Comstock 외, Addiction 2026). 생활용품 연구 아님 | 반영(후보 줄) |
+| daily | PMID 42966197 | https://doi.org/10.1016/j.envint.2026.110579 | 생활용품 착색제 단계적 위해평가(Lee 외, Environ Int 2026, 고려대) | 미반영(후보) |
+| daily | PMID 42184530 | https://doi.org/10.1016/j.jhazmat.2026.142441 | 가정용 살충제 VOC 방출·위해평가(Pack 외, J Hazard Mater 2026, 고려대) | 미반영(후보) |
+| industry | PMID 42959001 | https://doi.org/10.1002/jat.70487 | 공기 중 VOC 피부 흡수 실험법(Hwang 외, J Appl Toxicol 2026, 이화여대·고려대). 직업 감시 연구 아님 | 미반영(후보) |
+| specimen | PMID 42878613 | https://doi.org/10.1097/CCM.0000000000007376 | 급성중독 중환자 예후모형, 유럽 등 다기관(Zwaag 외, Crit Care Med 2026). 한국 자료 아님 | 미반영(후보) |
+
+industry: 새 한국 직업중독 감시 문헌 없음(이미 반영된 PMID 42803533·42700811 이 다시 검색됨). specimen: 한국 검사실 자료 새 문헌 없음.
+출처: PubMed, Wiley Scholar Gateway, 웹 검색. ClinicalTrials.gov: occupational exposure/chemical poisoning × Korea(2025-06 이후 시작) 0건. bioRxiv: 키워드 검색 미지원이라 미조회. ChEMBL: 화합물 질문이 아니라 미조회.
+
+### C 반영 (22차)
+생활용품·생리용품 탭 '독성센터 → 표준 → 효과 평가 순환' 목록 끝에 후보 한 줄 추가(95fe02c). 기존 문장은 바꾸지 않음.
+
+### D 웹 수집
+뉴스 후보(**data/news.json 미반영**, 원문 열람): 전기신문, 2026-01-15, 정부의 2026~2030 생활화학제품·살생물제 관리 종합계획 확정 보도 — https://www.electimes.com/news/articleView.html?idxno=364100 . 중독관리 직접 기사가 아니고 약 11개월 전 자료라 사람이 판단.
+
+### E 개선안 (22차, 제안만)
+1. **확인 요청**: 생활용품·생리용품 탭 요약의 "세탁 캡슐 표준 도입 후 총 노출이 28.6% 감소했습니다"에는 국가가 없다. 본문은 "미국"이라고 적고 있어 요약만 읽으면 국내 수치로 오해할 수 있다. '확인' 등급 문장이라 바꾸지 않았다. 제안: "미국에서는 세탁 캡슐 …".
+2. 연구 지식 탭마다 공유용 직접 링크를 두는 안(화면 변경이라 PR 필요, 대기 PR 처리 후).
+
+### F 연구 DB (22차)
+Drive 검색 결과 없음, 업로드는 저장 용량 초과로 실패. xlsx 를 실행 세션에서 파일로 전달.
 
 ---
 
