@@ -401,3 +401,11 @@ ClinicalTrials.gov(drug overdose/poisoning·한국·2026-01-01 이후 시작) 0�
 
 ## F 연구 DB (14차)
 Drive 검색(title 'NPCC') 결과 없음. xlsx 는 실행 세션에 파일로 전달.
+
+## 15차 추가 (조회일 2026-12-09, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요, 초록만 열람·수치 미인용)
+| 탭 | 식별자 | 링크 | 요지 | 반영 |
+|---|---|---|---|---|
+| pred | PMID 41150592 | https://doi.org/10.3390/toxics13100893 | 국내 단일 병원 급성 농약 중독 병원 내 사망 예측 기계학습(Jeon 외, Toxics 2025) | 1줄 반영 |
+| kcase 후보 | PMID 41380047 | https://doi.org/10.5811/westjem.47064 | 한국 전국 중독성 심정지 생존 예측 점수(Cha 외, West J Emerg Med 2025). 임상 판단용 점수라 미반영 | 미반영 |
+| 배경 | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 부담(Lancet Public Health 2026) | 미반영 |
+출처: PubMed. 막힘: firefox·webkit 없음, Drive·Wiley 상태는 앞 기록과 동일(이번 실행 미시도).
