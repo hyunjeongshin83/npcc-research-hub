@@ -295,3 +295,31 @@ ClinicalTrials.gov: poisoning·한국·2026-01-01 이후 시작 0건. bioRxiv(�
 
 ## F 연구 DB (10차)
 Drive 검색(title 'NPCC') 결과 없음. 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
+
+---
+# 11차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치는 인용하지 않음.
+대상 탭: 체내 독성(bodytox), Tier·검증 단계(tiers)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | PMID 42822080 | https://doi.org/10.1016/j.ijheh.2026.114914 | KoNEHS 4기 자료의 직업군별 환경유해물질 노출 분석(Lee 외, Int J Hyg Environ Health) | 미반영(후보) |
+| bodytox | PMID 42956561 | https://doi.org/10.1016/j.ijheh.2026.114933 | KoNEHS 파라벤 노출 추세(Jo 외). 사이트에 이미 있음 | 해당 없음 |
+| tiers | PMID 42863433 | https://doi.org/10.1016/j.ijmedinf.2026.106760 | 진단용 LLM 근거와 단계별 배치 준비 틀 종설(Singh 외, Int J Med Inform) | 미반영(후보) |
+| tiers | PMID 42380678 | https://doi.org/10.1038/s41591-026-04494-4 | 혈액암 의사결정 보조 AI의 외부검증·결과 비공개 병행 평가(Zoller 외, Nat Med). 중독 연구 아님 | 미반영(후보) |
+
+PubMed 'poison center large language model triage evaluation'(2026~) 결과에서 새 후보 없음. ClinicalTrials.gov(poisoning + AI/biomonitoring) 5건 중 새 한국 중독 연구 없음.
+bioRxiv·ChEMBL·Wiley 미조회(9·10차와 같은 사유). 출처: PubMed, ClinicalTrials.gov.
+
+## C 내용 개선 (11차)
+반영 없음. 미확인 후보 줄을 공개 화면에 계속 늘릴지에 대한 답을 확인하지 못함(Gmail 의 최근 보고 스레드 30건에 답장 없음).
+
+## D 웹 수집 (11차)
+웹 검색 2회. 원문을 열어 확인한 새 항목 없음, data/news.json 변경 없음.
+
+## E 기능 개선안 (11차, 제안만, 코드 변경 없음)
+**확장 물질 목록의 수록 기준일을 검색 목록에도 표시** — 확장 물질의 상세 화면에는 '수록 기준일'(2026-11-30)이 이미 있습니다. 검색 목록 위에도 같은 값을 한 줄로 보여 주면 상세를 열기 전에 자료 시점을 알 수 있습니다.
+- 화면 변경이라 PR 대상. 열린 AI 초안 PR 을 먼저 처리한 뒤 만드는 것을 제안.
+
+## F 연구 DB (11차)
+Drive 검색(title 'NPCC') 결과 없음. 업로드는 저장 용량 초과로 실패. xlsx 는 실행 세션에 파일로 전달.
