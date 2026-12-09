@@ -1456,7 +1456,7 @@ const lines=!sel.v?['GTEx v8·v10과 HPA 표에서 값을 얻지 못해 분석�
 return{genePanels:Object.entries(P).map(([k,l])=>({label:l,pick:()=>this.setState({genePanel:k,geneSel:HUBD.GEN.find(x=>x.p===k).g}),bg:s.genePanel===k?'var(--ac)':'transparent',fg:s.genePanel===k?'var(--ai)':'var(--ink)'})),
 geneHead:COLK,geneRows:list.map(x=>({g:x.g,gr:x.gr,pick:()=>this.setState({geneSel:x.g}),outline:x.g===sel.g?'2px solid var(--ink)':'none',cells:x.v?x.v.map(v=>({bg:heat(v)})):COLK.map(()=>({bg:'#E9ECEF'}))})),
 geneSelTitle:sel.g+' · '+sel.gr,geneSelName:sel.nm,geneSelLines:lines};}
-ssVals(){const s=this.state;const p=parseFloat(String(s.ssP).replace(',','.'))/100,a=parseFloat(String(s.ssA))/100||0.05,k=Number(s.ssK)||0,vol=parseFloat(String(s.ssVol).replace(/,(?=\d{3}(?!\d))/g,'').replace(',','.')),sh=parseFloat(String(s.ssShare).replace(',','.'))/100;
+ssVals(){const s=this.state;const num=v=>{const t=String(v).replace(/\s/g,'').replace(/%$/,'');return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)?Number(t):NaN};const p=num(String(s.ssP).replace(',','.'))/100,a=parseFloat(String(s.ssA))/100||0.05,k=Number(s.ssK)||0,vol=num(String(s.ssVol).replace(/\s/g,'').replace(/,(?=\d{3}(?!\d))/g,'').replace(',','.')),sh=num(String(s.ssShare).replace(',','.'))/100;
 const n=minN(k,p,a);const months=(n&&vol>0&&sh>0&&sh<=1)?n/(vol*sh):null;
 return{ssP:s.ssP,onSsP:e=>this.setState({ssP:e.target.value}),ssVol:s.ssVol,onSsVol:e=>this.setState({ssVol:e.target.value}),ssShare:s.ssShare,onSsShare:e=>this.setState({ssShare:e.target.value}),
 ssKChips:[0,1,2,3].map(x=>({label:String(x),pick:()=>this.setState({ssK:x}),bg:k===x?'var(--ac)':'transparent',fg:k===x?'var(--ai)':'var(--ink)'})),
