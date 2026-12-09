@@ -422,3 +422,15 @@ Drive 검색(title 'NPCC') 결과 없음. xlsx 는 실행 세션에 파일로 �
 | governance | — | — | 'poison control centre funding governance' 직접 관련 후보 없음(상위 결과는 무관한 질환 비용 연구) | 해당 없음 |
 
 출처: PubMed. bioRxiv·ChEMBL·ClinicalTrials.gov·Wiley 는 이번에 조회하지 않음. D 웹 수집·F 임시 DB 는 이번 실행에서 미수행(소량 변경, 이전 실행과 중복).
+
+---
+# 17차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치는 인용하지 않음.
+대상 탭: 생활용품·생리용품(daily)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 38112310 | https://doi.org/10.1080/15563650.2023.2287977 | 미국 NPDS 액상 세탁세제 팩 노출 추이 2014-2022(Zhang 외, Clin Toxicol 2023). 영유아 외 청소년·성인 노출 증가 보고 | 미반영(미국 자료, 한국 후보 아님) |
+| daily | — | — | 'household product poisoning children Korea poison center' 2건(2016·2018년 논문)뿐, 최근 한국 후보 없음 | 해당 없음 |
+
+검색 도구가 날짜 필터를 적용하지 않아 오래된 결과가 섞임. 사이트 변경 없음.
