@@ -434,3 +434,17 @@ Drive 검색(title 'NPCC') 결과 없음. xlsx 는 실행 세션에 파일로 �
 | daily | — | — | 'household product poisoning children Korea poison center' 2건(2016·2018년 논문)뿐, 최근 한국 후보 없음 | 해당 없음 |
 
 검색 도구가 날짜 필터를 적용하지 않아 오래된 결과가 섞임. 사이트 변경 없음.
+
+---
+# 18차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치 인용 없음.
+대상 탭: 거버넌스·재원 유형(governance), 제품·성분 DB(products)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| governance | PMID 42763845 | https://doi.org/10.1007/s40264-026-01717-y | WHO-ISoP 약물감시 교육과정 2026 개정(Beckmann 외, Drug Saf 2026). 중독센터 재원·거버넌스 직접 연구 아님 | 미반영(후보) |
+| governance | — | — | 'poison control centre funding governance' 49건 중 상위 8건은 대부분 무관(유방암 부담 등) | 해당 없음 |
+| products | — | — | 'Korea pesticide poisoning household product exposure poison center' 1건(PMID 27365999, 2016, 범위 밖) | 해당 없음 |
+
+반영 없음: 직접 관련 후보가 없어 사이트 변경하지 않음. D 웹 수집·E 기능안·F 연구 DB 는 이번 차수 생략(같은 날 17회 수행분과 중복, 새 항목 없음).
+출처: PubMed.
