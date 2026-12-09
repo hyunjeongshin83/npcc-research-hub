@@ -409,3 +409,16 @@ Drive 검색(title 'NPCC') 결과 없음. xlsx 는 실행 세션에 파일로 �
 | kcase 후보 | PMID 41380047 | https://doi.org/10.5811/westjem.47064 | 한국 전국 중독성 심정지 생존 예측 점수(Cha 외, West J Emerg Med 2025). 임상 판단용 점수라 미반영 | 미반영 |
 | 배경 | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 부담(Lancet Public Health 2026) | 미반영 |
 출처: PubMed. 막힘: firefox·webkit 없음, Drive·Wiley 상태는 앞 기록과 동일(이번 실행 미시도).
+
+---
+# 16차 실행 (조회일 2026-12-09)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 확인, 수치는 인용하지 않음.
+대상 탭: 시간 척도·AI 지위(time), 거버넌스·재원 유형(governance)
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| time | PMID 41406461 | https://doi.org/10.2196/69143 | 캐나다 e-CHIRPP 상해·중독 감시에 기계학습 자동 부호화 적용(Mukhi 외, 2025). 병원 감시 자료, 독성센터 상담 아님 | 1줄 반영 |
+| time | PMID 42763845 | https://doi.org/10.1007/s40264-026-01717-y | WHO-ISoP 약물감시 교육과정 2026 개정(Beckmann 외, Drug Saf 2026) | 미반영(후보) |
+| governance | — | — | 'poison control centre funding governance' 직접 관련 후보 없음(상위 결과는 무관한 질환 비용 연구) | 해당 없음 |
+
+출처: PubMed. bioRxiv·ChEMBL·ClinicalTrials.gov·Wiley 는 이번에 조회하지 않음. D 웹 수집·F 임시 DB 는 이번 실행에서 미수행(소량 변경, 이전 실행과 중복).
