@@ -35,3 +35,19 @@
 - 웹 수집(뉴스 후보, data/news.json 미반영): Maryland Poison Center 2026-01-21, 미국 중독센터의 경제적 효과를 다룬 RAND 연구 소개 https://www.mdpoison.com/news/News-2026/New-RAND-Study-Shows-US-Poison-Centers-Save-the-Nation-Billions-Each-Year (RAND 보고서 원문 미열람).
 - 개선안(E): 하이픈 없는 CAS 검색 → 초안 PR #33.
 - 임시 연구 DB: Drive 에 기존 파일 없음, 업로드는 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
+
+## 3차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 초록만 열람, 수치 미인용. 대상 탭: 지표·수용 기준(aieval), Tox-Info 비교(toxinfo), 국가 비교(compare). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| aieval | PMID 42620926 | https://doi.org/10.3389/fpubh.2026.1904062 | 약인성 간손상 과제에서 제공 근거 범위를 제한했을 때와 아닐 때의 LLM 답변 행동 비교 | 반영(한 줄) |
+| aieval | PMID 43112574 | https://doi.org/10.2196/102691 | 손상 예방 안내에서 LLM 5종 비교 | 이전에 기록됨 |
+| compare(해당 없음, 의약품) | PMID 43064885 | https://doi.org/10.1007/s40199-026-00673-3 | 세마글루티드 과량 노출의 인지·관리 서술 리뷰 | 미반영(치료 내용 포함) |
+| toxinfo | — | — | 중독정보 웹·DB 질의: 새 해당 문헌 없음 | 해당 없음 |
+
+- "poison center" AND Korea(2025-10 이후 출판): 0건. ClinicalTrials.gov(poisoning·overdose × AI): 8건 중 대상 탭에 새로 쓸 것 없음(뱀 종 식별 NCT07658885, 과량 위험 EHR 알림 NCT06806163 은 후보로만 둠). medRxiv 최근 2일 상위 15건: 해당 없음. ChEMBL: 화합물 질문이 아니라 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집: 검색 1회. Korea JoongAng Daily 2026-08-26 질병관리청 자료 보도는 12-08 에 기록한 후보와 같음. 새 뉴스 후보 없음(data/news.json 미반영).
+- 개선안(E): 입력칸 2곳 aria-label → 초안 PR #34.
+- 임시 연구 DB: Drive 업로드 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
+- 운영 의견: 검토 대기 후보가 55건이고 초안 PR #31~#34 가 열려 있습니다. 검토가 따라올 때까지 실행 주기를 하루 1회로 줄이는 것을 권합니다(2026-12-10 9차에 처음 요청).
