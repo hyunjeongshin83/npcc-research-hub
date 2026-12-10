@@ -97,3 +97,18 @@
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-05 이후 갱신): 0건. medRxiv 최근 2일 상위 10건: 해당 없음. ChEMBL: 화합물 질문이 아니라 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 웹 수집(data/news.json 미반영): 더팩트 2026-01-27, 기후에너지환경부 환경보건 업무계획 보도 https://news.tf.co.kr/read/economy/2286364.htm (12-08 에 이미 기록). KDI 전재 2026-09-23 해외직구 생활화학제품 안전성 조사 https://eiec.kdi.re.kr/policy/materialView.do?num=287357 (부처 원문 미확인).
 - 개선안(E, 제안만): 새 PR 은 만들지 않음. 열린 초안 PR #31~#35 검토가 먼저입니다. 다음 화면 개선 후보는 1차에 적은 '미확인 문헌 후보 접기 영역'입니다(검토 대기 58건).
+
+## 7차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 국가 비교(compare), 장기·내분비선·내피 발현(gene), 독성 데이터 자원(res). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| compare | PMID 42530736 | https://doi.org/10.1007/s40199-026-00633-x | 유럽 중독센터의 임신·수유 의약품 정보 제공과 TIS 연계 설문(12-09 에 기록) | 반영(한 줄) |
+| gene | PMID 42594474 | https://doi.org/10.1016/j.jhazmat.2026.143284 | 나노플라스틱·부틸벤질프탈레이트 병합 노출 마우스 뇌 단일핵 전사체 | 미반영 |
+| gene | PMID 42047701 | https://doi.org/10.1007/s00204-026-04394-z | 에틸말톨의 심혈관 독성 계산·실험 연구 | 미반영 |
+| gene | PMID 42860217 | https://doi.org/10.1016/j.fct.2026.116440 | PFAS 대체물질 OBS 의 생식독성 다중오믹스 | 미반영 |
+
+- res: 독성 DB 갱신 질의 2건 0건. ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-08 이후 갱신) 0건. bioRxiv·ChEMBL: 이번에 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집(data/news.json 미반영): 식약처 2026-11-27 '의약품 부작용 예측을 위한 통합 데이터 플랫폼 시범운영 착수' https://www.mfds.go.kr/brd/m_99/view.do?seq=50538 (식약처 페이지는 제목·게시일·부서만 확인), KDI 전재 https://eiec.kdi.re.kr/policy/materialView.do?num=290290 (같은 제목·날짜). 독성 데이터 자원 탭 후보.
+- 개선안(E): 긴 이름 가로 넘침 수정 → 초안 PR #36.
+- 임시 연구 DB: Drive 업로드 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
