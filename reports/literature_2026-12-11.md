@@ -112,3 +112,19 @@
 - 웹 수집(data/news.json 미반영): 식약처 2026-11-27 '의약품 부작용 예측을 위한 통합 데이터 플랫폼 시범운영 착수' https://www.mfds.go.kr/brd/m_99/view.do?seq=50538 (식약처 페이지는 제목·게시일·부서만 확인), KDI 전재 https://eiec.kdi.re.kr/policy/materialView.do?num=290290 (같은 제목·날짜). 독성 데이터 자원 탭 후보.
 - 개선안(E): 긴 이름 가로 넘침 수정 → 초안 PR #36.
 - 임시 연구 DB: Drive 업로드 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
+
+## 8차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 체내 독성(bodytox), 독성 데이터 자원(res), Tier·검증 단계(tiers). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | MFDS 보도참고 2026-07-13 | https://www.mfds.go.kr/brd/m_99/view.do?seq=50192 | 제2기 유해물질 인체노출 안전조사 착수(원문 페이지는 제목·등록일만, 본문은 첨부. KDI 전재 https://eiec.kdi.re.kr/policy/materialView.do?num=284164) | 반영(한 줄) |
+| bodytox | PMID 42982197 | https://doi.org/10.1016/j.taap.2026.118110 | 국내 출생코호트 자료로 보정한 임신·수유기 납 PBPK 모형 | 미반영 |
+| bodytox | PMID 43118969 | https://doi.org/10.3346/jkms.2026.41.e290 | 국민건강영양조사 VOC 대사체와 수면무호흡 위험의 단면 연관 | 미반영 |
+| bodytox | PMID 42627965 | https://doi.org/10.1093/jrr/rrag068 | 월성 원전 주변 주민 요중 삼중수소 | 미반영 |
+| res | PMID 40464974 | https://doi.org/10.1007/s00204-025-04089-x | 공개 전사체 자료(Open TG-GATEs)로 약인성 간손상 분류 | 미반영 |
+| tiers | PMID 43163131 | https://doi.org/10.3389/fpubh.2026.2002806 | 디지털 공중보건 LLM 의 검증 격차 서술 리뷰(독성 분야 아님) | 미반영 |
+
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. medRxiv 최근 2일 상위 10건 해당 없음. ChEMBL: 화합물 질문이 아니라 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집(data/news.json 미반영): 위 식약처 2026-07-13 자료, 뉴시스 https://mobile.newsis.com/view/NISX20260716_0003711914
+- 개선안(E): CSV 재불러오기 안내 → 초안 PR #37.
