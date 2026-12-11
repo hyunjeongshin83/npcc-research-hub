@@ -117,7 +117,7 @@ input,textarea,select,button{font:inherit;color:inherit}
                 </sc-for>
               </div>
               <form onSubmit="{{ submitAsk }}" style="display:flex;gap:8px;flex-wrap:wrap">
-                <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ t.askPh }}" style="flex:1 1 280px;min-width:0;min-height:52px;border:1.5px solid var(--ink);background:var(--bg);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none">
+                <input value="{{ query }}" onChange="{{ onQuery }}" aria-label="{{ t.askPh }}" placeholder="{{ t.askPh }}" style="flex:1 1 280px;min-width:0;min-height:52px;border:1.5px solid var(--ink);background:var(--bg);border-radius:var(--r);padding:0 16px;font-size:16px;outline:none">
                 <button type="submit" style="min-height:52px;border:0;background:var(--ac);color:var(--ai);border-radius:var(--r);padding:0 24px;font-weight:700;font-size:15px;cursor:pointer">{{ t.askBtn }}</button>
               </form>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -781,7 +781,7 @@ input,textarea,select,button{font:inherit;color:inherit}
                 </sc-for>
               </div>
               <form onSubmit="{{ addProduct }}" style="display:flex;gap:6px">
-                <input value="{{ newProduct }}" onChange="{{ onNewProduct }}" placeholder="제품 추가 (예: 욕실 곰팡이 제거제)" style="flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);background:var(--bg);border-radius:var(--r);padding:0 12px;font-size:14px">
+                <input value="{{ newProduct }}" onChange="{{ onNewProduct }}" aria-label="추가할 제품 이름" placeholder="제품 추가 (예: 욕실 곰팡이 제거제)" style="flex:1;min-width:0;min-height:44px;border:1px solid var(--ln);background:var(--bg);border-radius:var(--r);padding:0 12px;font-size:14px">
                 <button type="submit" style="border:0;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:0 14px;cursor:pointer;font-weight:600">추가</button>
               </form>
               <span style="font-size:13px;color:var(--mu)">생활 습관</span>
