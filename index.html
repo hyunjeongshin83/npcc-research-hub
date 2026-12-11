@@ -3662,7 +3662,7 @@ const g=gtinOk(v),c=casOk(v);
 if(!v)r={bg:'var(--bg)',fg:'var(--mu)',title:'입력을 기다리는 중',msg:'GTIN(8·12·13·14자리 숫자) 또는 CAS 번호를 입력하세요.'};
 else if(g!==null)r=g?{bg:'var(--so)',fg:'var(--ink)',title:'GTIN 체크섬 유효',msg:'GS1 mod-10 검사를 통과했습니다. 14자리 정규화: '+v.padStart(14,'0')+'. 제품이 맞다는 뜻은 아닙니다.'}:{bg:'var(--wr)',fg:'var(--wi)',title:'GTIN 체크섬 불일치',msg:'마지막 자리(검사 숫자)가 맞지 않습니다. 입력 오류를 확인하세요.'};
 else if(c!==null)r=c?{bg:'var(--so)',fg:'var(--ink)',title:'CAS 체크섬 유효',msg:'CAS 체크섬을 통과했습니다. 단, 폴리머·혼합물은 CAS가 하나의 구조를 가리키지 않을 수 있습니다(PHMG 57028-96-3은 체크섬이 유효하지만 PubChem에서 다른 구조로 해석됨).'}:{bg:'var(--wr)',fg:'var(--wi)',title:'CAS 체크섬 불일치',msg:'CAS 형식이지만 검사 숫자가 맞지 않습니다.'};
-else r={bg:'var(--bg)',fg:'var(--ink)',title:'인식할 수 없는 형식',msg:'숫자 8·12·13·14자리(GTIN) 또는 XXXXX-XX-X(CAS) 형식이 아닙니다.'};
+else r={bg:'var(--bg)',fg:'var(--ink)',title:'인식할 수 없는 형식',msg:'숫자 8·12·13·14자리(GTIN) 또는 XXXXX-XX-X(CAS) 형식이 아닙니다.'+(/^\d+$/.test(v)?' CAS 번호라면 하이픈으로 구분해 입력하세요(예: 64-17-5).':'')};
 return{idIn:s.idIn,onIdIn:e=>this.setState({idIn:e.target.value}),idRes:r,idSamples:[['4006381333931','GTIN 유효 예'],['4006381333932','GTIN 오류 예'],['64-17-5','CAS 에탄올'],['57028-96-3','CAS PHMG']].map(([x,l])=>({label:l+' '+x,pick:()=>this.setState({idIn:x})}))};}
 resVals(){const s=this.state;return{covHead:RESK,covRows:EXPK.map((l,i)=>({label:l,cells:HUBD.COV[i].map(v=>({v:v||'',bg:v?heat(Math.sqrt(v)*1.25):'var(--bg)',fg:v&&Math.sqrt(v)*1.25>=6?'#FFFFFF':'var(--ink)'}))}))};}
 geneVals(){const s=this.state;const P={A:'A 이물질 대사·수송체',B:'B 내분비·장기손상',C:'C 폐 상피·내피·염증'};
