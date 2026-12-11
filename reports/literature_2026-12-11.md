@@ -193,3 +193,16 @@
 - res·roadmap: 'toxicology database FAIR', 'poison center … cost-effectiveness' 질의는 0건. 'poison control center establishment national model' 결과는 대부분 무관.
 - ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley: 이번 실행에서 미조회.
 - 임시 연구 DB: 이번 결과는 아래 F 기록(QA 13차) 참조.
+
+## 14차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 규제 현황(regulation), 제품·성분 DB(products), 시간 척도(time). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| regulation | PMID 42237173 | https://doi.org/10.3346/jkms.2026.41.e155 | 디지털의료제품법 국제 비교와 전문가 면담 | 반영(한 줄) |
+| regulation | PMID 42531375 | https://doi.org/10.2196/94846 | 한국·미국·EU의 AI 의료기기 소프트웨어 사이버보안 규제 문서 비교 | 미반영 |
+| time | PMID 41406461 | https://doi.org/10.2196/69143 | 캐나다 손상·중독 감시 자료의 기계학습 자동 코딩 | 미반영 |
+| products | PMID 42645717 | https://doi.org/10.1007/s11306-026-02481-x | 독성물질 MS/MS 스펙트럼 라이브러리(제품-성분 DB 연구 아님) | 미반영 |
+
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집(data/news.json 미반영): 메디게이트뉴스 2026-11-18, 식약처의 2027년 디지털의료제품 정책 간담회에서 산업계가 AI 의료기기 규제 적용 부담 완화를 요청했다는 보도 https://www.medigatenews.com/news/2132672376 (규제 현황 탭 후보).
