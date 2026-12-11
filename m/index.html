@@ -3465,7 +3465,7 @@ const SUBX=[["acetone","아세톤","Acetone","67-64-1","산업용 용제","매�
 SUBS.push(...SUBX.map(([id,ko,en,cas,cat,products,syn])=>({id,ko,en,cas,cat,products,syn,ext:true,lv:0,route:'—',sym:'수록된 요약이 없습니다. 아래 연구 자료와 외부 자료 링크를 참고하세요.',first:'노출이 의심되고 증상이 있으면 즉시 119에 연락하세요. 이 화면에는 이 물질의 응급 대처 요약이 없습니다.',pro:{tox:'—',test:'—',tx:'—',obs:'—'}})));
 const CORE_S=SUBS.filter(x=>!x.ext).length,CORE_X=SUBS.filter(x=>x.ext).length;
 const KO_VAR=[['폼','포름'],['하이드','히드'],['아마이드','아미드'],['트라이','트리'],['다이','디'],['아이소','이소'],['뷰','부'],['싸이','사이'],['에터','에테르'],['알콜','알코올'],['크로뮴','크롬'],['망가니즈','망간'],['소듐','나트륨'],['포타슘','칼륨'],['술폰','설폰'],['플루오린','불']];
-const casNorm=t=>String(t||'').replace(/[\u2010-\u2015\u2212\uFF0D]/g,'-').replace(/[\uFF10-\uFF19]/g,d=>String.fromCharCode(d.charCodeAt(0)-0xFEE0));
+const casNorm=t=>String(t||'').replace(/[\u2010-\u2015\u2212\uFF0D]/g,'-').replace(/[\uFF10-\uFF19]/g,d=>String.fromCharCode(d.charCodeAt(0)-0xFEE0)).replace(/^\s*[(\[]?\s*(?:CAS(?:\s*(?:RN|No\.?|번호))?\s*[:#]?\s*)?(\d{2,7}-\d{2}-\d)\s*[)\]]?[.,;]?\s*$/i,'$1');
 const nk=t=>{let x=String(t||'').toLowerCase().replace(/[\s\-_·,()\[\]\/]/g,'');for(const [a,b] of KO_VAR)x=x.split(a).join(b);return x};
 const EXTDB={state:'none',n:0,built:'',src:null,fl:''};
 const EXT_CAT={K:'KOSHA MSDS 수록 물질',H:'HSDB 수록 물질',P:'PubChem 수록 물질'};
