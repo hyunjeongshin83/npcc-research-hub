@@ -179,3 +179,17 @@
 - daily·governance: PubMed 질의 결과가 대상 탭과 맞지 않아(질병부담 연구 등) 새로 쓸 항목 없음.
 - ClinicalTrials.gov(생리용품·음용수, Korea): 상위 8건 모두 무관. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 임시 연구 DB: Drive 에 기존 파일 없음, 업로드는 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
+
+## 13차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 독성 데이터 자원(res), 한국 사례(kcase), 설계 제안(roadmap). 논문 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| res | 국립환경과학원 발표 2026-10-07 (KDI 정책자료 요약) | https://eiec.kdi.re.kr/policy/materialView.do?num=287858 | 위해성평가용 유해성 자료를 AI로 수집·추출해 데이터베이스화하는 기술 발표. 첨부 PDF 는 열지 않음. 데일리안 같은 날 보도 https://www.dailian.co.kr/news/view/1698424 | 반영(한 줄) |
+| kcase | PMID 43083711 | https://doi.org/10.3390/toxins18110470 | 국내 건강보험 자료의 뱀 교상 후 신장 예후 코호트 | 미반영 |
+| kcase | PMID 42841420 | https://doi.org/10.1080/15563650.2026.2740742 | 질병관리청 응급실 손상 심층조사 자료를 쓴 고령 중독 환자 예후 점수 개발(외부 검증 전). 임상 예측 도구라 사이트 반영은 사람 판단 필요 | 미반영 |
+| roadmap | PMID 42945982 | https://doi.org/10.1016/S2468-2667(26)00173-8 | GBD 2023 비의도적 중독 부담 추정(의약품·불법 약물은 정의에서 제외) | 미반영 |
+
+- res·roadmap: 'toxicology database FAIR', 'poison center … cost-effectiveness' 질의는 0건. 'poison control center establishment national model' 결과는 대부분 무관.
+- ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley: 이번 실행에서 미조회.
+- 임시 연구 DB: 이번 결과는 아래 F 기록(QA 13차) 참조.
