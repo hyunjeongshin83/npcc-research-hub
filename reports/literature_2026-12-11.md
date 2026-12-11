@@ -221,3 +221,16 @@
 - toxinfo: 'poison information database … usability' 질의 3건은 탭과 직접 관련 없음.
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL·Wiley: 이번에 미조회.
 - 웹 수집: 식약처 중독정보 서비스 개편 검색에서 새 보도 없음(질병관리청 건강위해 정보 페이지 링크만 나옴). data/news.json 미반영.
+
+## 16차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 거버넌스·재원 유형(governance), 생활용품·생리용품(daily), AI 근거(aievid). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| governance | PMID 43006651 | https://doi.org/10.1080/15563650.2026.2753039 | 중독센터와 농약업계 협력의 이해상충을 다룬 논평 | 반영(한 줄) |
+| daily·kcase 참고 | PMID 42554029 | https://doi.org/10.1080/15563650.2026.2711080 | 헝가리 중독센터의 식물 노출 감시(생활용품 연구 아님) | 미반영 |
+| aievid 참고 | PMID 43002843 | https://doi.org/10.1016/j.envpol.2026.129513 | NAM과 AI를 결합한 화학물질 위해성평가 리뷰(방법론 지형도 후보) | 미반영 |
+
+- daily: 'household product exposure Korea poisoning' 0건, 세정제·살균제 질의 상위 결과는 탭과 무관.
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL·Wiley: 이번에 미조회.
+- 웹 수집(data/news.json 미반영): 기후에너지환경부 2026-11-15 「생활화학제품 정보, 큰 글씨로 보고 휴대폰 카메라로 확인하세요」(KDI 정책자료 요약 페이지에서 제목·게시일·발표 부서 확인) https://eiec.kdi.re.kr/policy/materialView.do?num=289560 (생활용품 탭 후보).
