@@ -166,3 +166,16 @@
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건.
 - 웹 수집(data/news.json 미반영): 질병관리청 2026-10-29 「손상 발생 현황 INJURY FACTBOOK 2026」 발간 보도자료 https://www.kdca.go.kr/bbs/kdca/42/313103/artclView.do (자해·자살 환자의 중독물질 사용 분포 분석 포함이라고 소개, 수치 미인용). 설계 제안·한국 사례 탭 후보.
 - 이번 실행의 내용 반영(C)은 없음: 응답 일부가 자동 안전 검사에 의해 중단돼 해당 작업을 다시 시도하지 않음. 함께 보낸 의약품 탭 추가 검색 1건과 medRxiv 조회 1건도 미수행.
+
+## 12차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 수돗물(water), 생활용품·생리용품(daily), 거버넌스·재원 유형(governance).
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| water | 기후에너지환경부 설명자료 2026-10-19 | https://m.korea.kr/briefing/actuallyView.do?newsId=148973819 | 낙동강 본류 PFAS 모니터링과 2027년 하반기까지 전국 확대 계획(하천수·방류수) | 반영(한 줄) |
+| water | PMID 40086352 | https://doi.org/10.1016/j.scitotenv.2025.179070 | 낙동강 유역 정수장의 시험관 생물검정 평가(PubMed) | 미반영 |
+| water | 서울시 보도자료 2026-06-11 | https://www.seoul.go.kr/news/news_report.do?nttNo=459486 | PFAS 심포지엄 안내. 수돗물 수질기준 단계 도입 계획을 언급하나 부처 원자료는 미확인 | 미반영 |
+
+- daily·governance: PubMed 질의 결과가 대상 탭과 맞지 않아(질병부담 연구 등) 새로 쓸 항목 없음.
+- ClinicalTrials.gov(생리용품·음용수, Korea): 상위 8건 모두 무관. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 임시 연구 DB: Drive 에 기존 파일 없음, 업로드는 저장 용량 초과로 실패, xlsx 를 실행 세션에 전달.
