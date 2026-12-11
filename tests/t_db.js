@@ -29,6 +29,12 @@ module.exports = async (api) => {
   await search("부동액"); ok("q_product_syn", MT().includes("에틸렌글리콜"));
   await search("ㅇㅅㅌ"); ok("q_choseong", MT().includes("아세톤") && MT().includes("아세트산"), MT().slice(0, 200));
   await search("메탄올"); ok("q_original_still", count() === 1 && MT().includes("메탄올"));
+  // QA 제안(2026-12-11): CAS 입력 변형 — 하이픈 없음·접두어·괄호는 같은 물질, 검사숫자 불일치는 결과 없음
+  await search("67561"); ok("q_cas_nohyphen", count() === 1 && MT().includes("메탄올"), [count(), MT().slice(0, 160)]);
+  await search("67562"); ok("q_cas_badcheck_none", count() === 0 && !MT().includes("메탄올"), [count(), MT().slice(0, 160)]);
+  await search("CAS No. 67-56-1"); ok("q_cas_prefix", count() === 1 && MT().includes("메탄올"), [count(), MT().slice(0, 160)]);
+  await search("(67-56-1)"); ok("q_cas_paren", count() === 1 && MT().includes("메탄올"), [count(), MT().slice(0, 160)]);
+  await search("  메탄올  "); ok("q_trim_spaces", count() === 1 && MT().includes("메탄올"), [count(), MT().slice(0, 160)]);
   await search("아세톤");
   Array.from(main().querySelectorAll("button")).find(b => /CAS 67-64-1/.test(b.textContent)).click(); await sleep(400);
   ok("detail_ext_banner", MT().includes("식별 정보와 연구 자료 링크만 수록") && MT().includes("PubChem 대조는 아직"), MT().slice(0, 300));
