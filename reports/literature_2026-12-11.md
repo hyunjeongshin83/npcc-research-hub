@@ -206,3 +206,18 @@
 
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 웹 수집(data/news.json 미반영): 메디게이트뉴스 2026-11-18, 식약처의 2027년 디지털의료제품 정책 간담회에서 산업계가 AI 의료기기 규제 적용 부담 완화를 요청했다는 보도 https://www.medigatenews.com/news/2132672376 (규제 현황 탭 후보).
+
+## 15차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: Tier·검증 단계(tiers), 한국 사례(kcase), Tox-Info 비교(toxinfo). 출처: PubMed.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| tiers | PMID 42863433 | https://doi.org/10.1016/j.ijmedinf.2026.106760 | 진단용 LLM 평가의 근거 단계와 배포 준비 관문(비체계적 리뷰) | 반영(한 줄) |
+| tiers | PMID 43013403 | https://doi.org/10.1080/14740338.2026.2763268 | 노쇠 환자 약물감시 학습 체계 제안(중독 상담 아님) | 미반영 |
+| kcase | PMID 43166749 | https://doi.org/10.1016/j.jad.2026.122864 | 국내 자살 사망 상황 유형 분석(중독 수단 포함). 민감 주제라 반영은 사람 판단 필요 | 미반영 |
+| kcase | PMID 43127611 | https://doi.org/10.1186/s13033-026-00737-6 | 국내 정신응급센터 응급실 체류시간 분석 | 미반영 |
+| kcase | PMID 42727511 | https://doi.org/10.1016/j.jiph.2026.103357 | 국내 세균성 장염 시공간 예측(예측·조기경보 탭 후보) | 미반영 |
+
+- toxinfo: 'poison information database … usability' 질의 3건은 탭과 직접 관련 없음.
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL·Wiley: 이번에 미조회.
+- 웹 수집: 식약처 중독정보 서비스 개편 검색에서 새 보도 없음(질병관리청 건강위해 정보 페이지 링크만 나옴). data/news.json 미반영.
