@@ -234,3 +234,19 @@
 - daily: 'household product exposure Korea poisoning' 0건, 세정제·살균제 질의 상위 결과는 탭과 무관.
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL·Wiley: 이번에 미조회.
 - 웹 수집(data/news.json 미반영): 기후에너지환경부 2026-11-15 「생활화학제품 정보, 큰 글씨로 보고 휴대폰 카메라로 확인하세요」(KDI 정책자료 요약 페이지에서 제목·게시일·발표 부서 확인) https://eiec.kdi.re.kr/policy/materialView.do?num=289560 (생활용품 탭 후보).
+
+## 17차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 화장품(cosm), 제품·성분 DB(products), 방법론 지형도(methods). 출처: PubMed, 웹 검색.
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| cosm | KDI 정책자료 290533 | https://eiec.kdi.re.kr/policy/materialView.do?num=290533 | 식약처 2026-12-01 발표: 화장품법 시행령·시행규칙 개정(화장품안전정보센터 지정 기준 등). 화장품정책과. 식약처 원문 미확인 | 반영(한 줄) |
+| daily 참고 | PMID 40586887 | https://doi.org/10.1080/15563650.2025.2512816 | 캘리포니아 중독센터의 워터비즈 노출 10년 후향 분석 | 미반영 |
+| methods 참고 | PMID 42981929 | https://doi.org/10.1016/j.jhazmat.2026.144102 | LLM 보조 선별을 쓴 미세·나노플라스틱 신경독성 벤치마크 용량 도출 틀 | 미반영 |
+| governance 참고 | PMID 41671665 | https://doi.org/10.1016/j.ajem.2026.01.052 | 미국 3개 주 중독센터의 발신자 설문 기반 응급진료 비용 절감 추정 | 미반영 |
+
+- cosm: 'cosmetics adverse events Korea surveillance' 3건은 모두 탭과 무관.
+- products: 제품·성분 식별 질의에서 새로 쓸 만한 한국 자료 없음.
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건.
+- Wiley Scholar Gateway: 무료 조회 한도 소진(2027-01-01 초기화)으로 미수행. bioRxiv·ChEMBL: 이번에 미조회.
+- 웹 수집: data/news.json 추가 없음.
