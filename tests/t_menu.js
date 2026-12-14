@@ -79,6 +79,17 @@ module.exports = async (api) => {
   await item("통계", "정책 브리프"); const briefBtns = Array.from(main().querySelectorAll("button")).filter(b => b.textContent.includes("연구 지식에서 보기"));
   ok("stats_brief", briefBtns.length === 4 && !MT().includes("2022년 상담 연령대(%)"), briefBtns.length);
   briefBtns[0].click(); await sleep(250); ok("stats_brief_to_hub", d.querySelector("main h1") && d.querySelector("main h1").textContent.includes("연구 지식"), d.querySelector("main h1") && d.querySelector("main h1").textContent);
+  // ---- hub: unverified literature candidates are folded under "후보 N건(미확인)" in each section
+  { const strips = () => { const ps = []; Array.from(main().querySelectorAll("button")).forEach(b => { const p = b.parentElement; if (p && !ps.includes(p)) ps.push(p); }); return ps.map(p => Array.from(p.querySelectorAll(":scope > button"))); };
+    const groupBtns = (strips().find(a => a.length >= 2 && a.length <= 6) || []).map(b => b.textContent.trim());
+    let nCand = 0, nTabs = 0, badSum = [], leaked = [];
+    for (const g of groupBtns) { const gb = (strips().find(a => a.length >= 2 && a.length <= 6) || []).find(b => b.textContent.trim() === g); if (!gb) continue; gb.click(); await sleep(120);
+      const labels = (strips().find(a => a.length >= 6) || []).map(b => b.textContent.trim());
+      for (const l of labels) { const tb = (strips().find(a => a.length >= 6) || []).find(b => b.textContent.trim() === l); if (!tb) continue; tb.click(); await sleep(100); nTabs++;
+        Array.from(main().querySelectorAll("details")).forEach(x => { const t = x.querySelector("summary").textContent.trim(); const m = t.match(/^후보 (\d+)건\(미확인\)/); if (!m) badSum.push(t); else nCand += +m[1]; });
+        const clone = main().cloneNode(true); clone.querySelectorAll("details").forEach(x => x.remove());
+        if (/(후속 문헌|후속 자료|후속 보도|정책 자료) 후보\s*\(근거 등급: 미확인 —/.test(clone.textContent)) leaked.push(l); } }
+    ok("hub_cand_folded", nTabs >= 10 && nCand > 0 && badSum.length === 0 && leaked.length === 0, { groups: groupBtns.length, nTabs, nCand, badSum: badSum.slice(0, 3), leaked }); }
 
   // ---- my
   await item("내 생활 기록", "생활 패턴"); ok("my_pattern", MT().includes("생활 습관") && !MT().includes("위젯·알림 구독") && !MT().includes("나와 맞지 않았던 성분") && active()[0] === "생활 패턴", active());

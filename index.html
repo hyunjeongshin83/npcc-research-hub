@@ -3085,6 +3085,14 @@ input,textarea,select,button{font:inherit;color:inherit}
                   <sc-for list="{{ hs.ul }}" as="hl"><div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:15px"><span style="color:var(--gr);font-weight:800">•</span><span style="text-wrap:pretty;min-width:0;overflow-wrap:anywhere"><sc-for list="{{ hl.parts }}" as="hq"><sc-if value="{{ hq.isUrl }}"><a href="{{ hq.href }}" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:underline">{{ hq.t }}</a></sc-if><sc-if value="{{ hq.isText }}">{{ hq.t }}</sc-if></sc-for></span></div></sc-for>
                 </div>
               </sc-if>
+              <sc-if value="{{ hs.hasCand }}">
+                <details style="border-top:1px dashed var(--ln);padding-top:10px">
+                  <summary style="cursor:pointer;font-size:14px;font-weight:700;color:var(--mu);min-height:44px;display:flex;align-items:center">{{ hs.candLabel }}</summary>
+                  <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+                    <sc-for list="{{ hs.cand }}" as="hl"><div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font-size:14px;color:var(--mu)"><span style="font-weight:800">•</span><span style="text-wrap:pretty;min-width:0;overflow-wrap:anywhere"><sc-for list="{{ hl.parts }}" as="hq"><sc-if value="{{ hq.isUrl }}"><a href="{{ hq.href }}" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:underline">{{ hq.t }}</a></sc-if><sc-if value="{{ hq.isText }}">{{ hq.t }}</sc-if></sc-for></span></div></sc-for>
+                  </div>
+                </details>
+              </sc-if>
               <sc-if value="{{ hs.hasTbl }}">
                 <div style="display:flex;flex-direction:column;border-top:2px solid var(--ac);overflow-x:auto">
                   <div style="display:grid;grid-template-columns:{{ hs.cols }};gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:12px;font-weight:700;color:var(--mu)">
@@ -3698,7 +3706,7 @@ const base={hubGroups:HUBG.map(x=>({icon:GICON[x.id],label:x.label[L],pick:()=>t
 htNarrow:s.frame==='mobile'||(s.frame==='auto'&&s.w<600),htOpen:s.htOpen?'true':'false',htToggleLabel:L==='ko'?(s.htOpen?'탭 목록 접기 ▲':'다른 탭 보기 ('+(g.tabs.length-1)+'개) ▼'):(s.htOpen?'Collapse tabs ▲':'Other tabs ('+(g.tabs.length-1)+') ▼'),htToggle:()=>this.setState(st=>({htOpen:!st.htOpen})),
 hubTabs:g.tabs.filter(x=>s.htOpen||x.id===tb.id||!(s.frame==='mobile'||(s.frame==='auto'&&s.w<600))).map(x=>({label:x.label,cur:x.id===tb.id?'true':'false',pick:()=>this.setState({htOpen:false,hubTab:x.id,xQ:'',xF:['all','all','all'],xMore:30,xSel:-1}),bg:x.id===tb.id?'var(--gr)':'transparent',fg:x.id===tb.id?'#FFFFFF':'var(--ink)'})),
 hubTitle:tb.label,hubLead:tb.lead,hubPts:tb.pts,
-hubSections:tb.sections.map(x=>({h:x.h,hasH:!!x.h,ps:x.ps.map(t=>({parts:hubLinkParts(t)})),ul:x.ul.map(t=>({parts:hubLinkParts(t)})),hasUl:x.ul.length>0,hasTbl:!!x.tbl,head:x.tbl?x.tbl.h:[],cols:x.tbl?x.tbl.cols:'1fr',rows:x.tbl?x.tbl.r.map(c=>({cells:c})):[],noteParts:x.note?hubLinkParts(x.note):[],hasNote:!!x.note})),
+hubSections:tb.sections.map(x=>{const isC=t=>/^[^"(]{0,20}후보\s*\(근거 등급: 미확인/.test(t),cand=[...x.ps.filter(isC),...x.ul.filter(isC)],ul0=x.ul.filter(t=>!isC(t));return{h:x.h,hasH:!!x.h,ps:x.ps.filter(t=>!isC(t)).map(t=>({parts:hubLinkParts(t)})),ul:ul0.map(t=>({parts:hubLinkParts(t)})),hasUl:ul0.length>0,hasCand:cand.length>0,candLabel:`후보 ${cand.length}건(미확인) — 눌러서 펼치기`,cand:cand.map(t=>({parts:hubLinkParts(t)})),hasTbl:!!x.tbl,head:x.tbl?x.tbl.h:[],cols:x.tbl?x.tbl.cols:'1fr',rows:x.tbl?x.tbl.r.map(c=>({cells:c})):[],noteParts:x.note?hubLinkParts(x.note):[],hasNote:!!x.note};}),
 wIdcheck:tb.widget==='idcheck',wRes:tb.widget==='res',wGene:tb.widget==='gene',wSs:tb.widget==='ss',wX:['cases','lit','countries','aiev','res'].includes(tb.widget)};
 const dflt={idIn:'',onIdIn:()=>{},idRes:{bg:'',fg:'',title:'',msg:''},idSamples:[],resQ:'',onResQ:()=>{},resEvChips:[],resAccChips:[],resKrToggle:()=>{},resKrBg:'',resKrFg:'',resCount:'',resRows:[],resHasMore:false,resMoreGo:()=>{},covHead:[],covRows:[],genePanels:[],geneHead:[],geneRows:[],geneSelTitle:'',geneSelName:'',geneSelLines:[],ssP:'',onSsP:()=>{},ssVol:'',onSsVol:()=>{},ssShare:'',onSsShare:()=>{},ssKChips:[],ssResult:'',ssMonths:'',ssRef:[],xTitle:'',xPh:'',xQ:'',onXQ:()=>{},xFilters:[],xCount:'',xRows:[],xHasMore:false,xMoreGo:()=>{}};
 return{...dflt,...base,...(base.wIdcheck?this.idVals():{}),...(base.wRes?this.resVals():{}),...(base.wGene?this.geneVals():{}),...(base.wSs?this.ssVals():{}),...(base.wX?this.xdVals(tb.widget,tb.label):{})};}
