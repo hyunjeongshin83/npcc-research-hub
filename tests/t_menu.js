@@ -139,7 +139,7 @@ module.exports = async (api) => {
   const bar = Array.from(d.querySelectorAll("button")).filter(b => /^(A|B|C|D|E)\s/.test(b.textContent.trim()));
   ok("tone_buttons_removed", bar.length === 0, bar.map(b => b.textContent.trim()));
   const ac = () => { let el = d.querySelector("main"); while (el && !el.style.getPropertyValue("--ac")) el = el.parentElement; return el ? el.style.getPropertyValue("--ac") : null; };
-  ok("dark_lab_accent", ac() === "#7FD6A8", ac());
+  ok("dark_lab_accent", ac() === "#5BE3A6", ac());
   const langBtn = Array.from(d.querySelectorAll("header button")).find(b => /^(EN|English|한국어|KO)/.test(b.textContent.trim()));
   if (langBtn) { const before = d.querySelector("header nav").textContent; langBtn.click(); await sleep(200); const after = d.querySelector("header nav").textContent; ok("lang_toggle", before !== after, [before.slice(0, 30), after.slice(0, 30)]); langBtn.click(); await sleep(200); }
   else ok("lang_toggle", false, "no lang button");
