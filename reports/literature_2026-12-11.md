@@ -250,3 +250,17 @@
 - ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건.
 - Wiley Scholar Gateway: 무료 조회 한도 소진(2027-01-01 초기화)으로 미수행. bioRxiv·ChEMBL: 이번에 미조회.
 - 웹 수집: data/news.json 추가 없음.
+
+## 18차 (조회일 2026-12-11)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 논문은 초록만 열람, 수치 미인용. 대상 탭: 한국 사례(kcase), 예측·조기경보(early). 새 후보를 늘리는 대신 기존 후보 대조를 우선했고 사이트에 새 후보는 넣지 않았다.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| early 참고 | PMID 43103240 | https://doi.org/10.1016/j.forsciint.2026.113193 | 체코의 약물 성분 검사 서비스 보고(감시·조기경보 기여를 언급) | 미반영 |
+| early 참고 | PMID 43016125 | https://doi.org/10.1002/wer.70653 | 수영장 수질 자료의 기계학습 분류(중독 감시 아님) | 미반영 |
+
+- kcase: 2026-10-01 이후 등재 질의에서 이미 인용한 PMID 42945982 1건만 나옴.
+- 기존 후보 대조: 12건(27·34·45·50·54·60·64~69번) 일치. 세부는 candidate_review_queue_KO.md.
+- 사이트 인용 PMID 80건의 PubMed 철회 논문 표시 조회: 0건(정정·우려 표명 여부는 조회하지 않음).
+- ClinicalTrials.gov(poisoning·overdose, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 한도 소진 기록에 따라 미조회.
+- 웹 수집: data/news.json 추가 없음.
