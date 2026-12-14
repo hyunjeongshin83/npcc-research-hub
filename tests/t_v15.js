@@ -23,7 +23,7 @@
 
   // ---- dark lab only, no tone bar
   const rootEl = Array.from(d.querySelectorAll("div")).find(e => e.style && e.style.getPropertyValue("--bg"));
-  ok("dark_root_vars", !!rootEl && rootEl.style.getPropertyValue("--bg") === "#0F1412" && rootEl.style.getPropertyValue("--ac") === "#7FD6A8", rootEl && rootEl.style.getPropertyValue("--bg"));
+  ok("dark_root_vars", !!rootEl && rootEl.style.getPropertyValue("--bg") === "#0C1D16" && rootEl.style.getPropertyValue("--ac") === "#5BE3A6", rootEl && rootEl.style.getPropertyValue("--bg"));
   const bt = BT();
   const pre = d.body.textContent.split(d.querySelector("header").textContent.trim().slice(0, 12))[0];
   ok("no_tone_bar_text_above_header", !/시안|D 그린\+블루|A 클리니컬|B 에디토리얼|C 다크 랩|E 블루\+그린|모바일 400px|반응형/.test(pre), pre.slice(0, 120));
