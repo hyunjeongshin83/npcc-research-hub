@@ -3683,7 +3683,7 @@ else if(g!==null)r=g?{bg:'var(--so)',fg:'var(--ink)',title:'GTIN 체크섬 유�
 else if(c!==null)r=c?{bg:'var(--so)',fg:'var(--ink)',title:'CAS 체크섬 유효',msg:'CAS 체크섬을 통과했습니다. 단, 폴리머·혼합물은 CAS가 하나의 구조를 가리키지 않을 수 있습니다(PHMG 57028-96-3은 체크섬이 유효하지만 PubChem에서 다른 구조로 해석됨).'}:{bg:'var(--wr)',fg:'var(--wi)',title:'CAS 체크섬 불일치',msg:'CAS 형식이지만 검사 숫자가 맞지 않습니다.'};
 else r={bg:'var(--bg)',fg:'var(--ink)',title:'인식할 수 없는 형식',msg:'숫자 8·12·13·14자리(GTIN) 또는 XXXXX-XX-X(CAS) 형식이 아닙니다.'+(/^\d+$/.test(v)?' CAS 번호라면 하이픈으로 구분해 입력하세요(예: 64-17-5).':'')};
 return{idIn:s.idIn,onIdIn:e=>this.setState({idIn:e.target.value}),idRes:r,idSamples:[['4006381333931','GTIN 유효 예'],['4006381333932','GTIN 오류 예'],['64-17-5','CAS 에탄올'],['57028-96-3','CAS PHMG']].map(([x,l])=>({label:l+' '+x,pick:()=>this.setState({idIn:x})}))};}
-resVals(){const s=this.state;return{covHead:RESK,covRows:EXPK.map((l,i)=>({label:l,cells:HUBD.COV[i].map(v=>({v:v||'',bg:v?heat(Math.sqrt(v)*1.25):'var(--bg)',fg:v&&Math.sqrt(v)*1.25>=6?'#FFFFFF':'var(--ink)'}))}))};}
+resVals(){const s=this.state;return{covHead:RESK,covRows:EXPK.map((l,i)=>({label:l,cells:HUBD.COV[i].map(v=>({v:v||'',bg:v?heat(Math.sqrt(v)*1.25):'var(--bg)',fg:v&&Math.sqrt(v)*1.25>=6?'#FFFFFF':'#0C1D16'}))}))};}
 geneVals(){const s=this.state;const P={A:'A 이물질 대사·수송체',B:'B 내분비·장기손상',C:'C 폐 상피·내피·염증'};
 const list=HUBD.GEN.filter(x=>x.p===s.genePanel);
 const sel=HUBD.GEN.find(x=>x.g===s.geneSel)||list[0];
@@ -3705,7 +3705,7 @@ ssRef:[[0,0.05],[0,0.02],[0,0.01],[0,0.005],[0,0.001],[1,0.02],[2,0.01]].map(([k
 xdVals(id,title){const s=this.state,ds=XD[id];const q=(s.xQ||'').trim().toLowerCase();
 if(!ds._s)ds._s=ds.rows.map(r=>(r.t+' '+r.m+' '+r.a+' '+r.d.map(x=>x[1]).join(' ')).toLowerCase());
 const idx=[];ds.rows.forEach((r,i)=>{if(ds.F.every((f,j)=>s.xF[j]==='all'||r.k[j]===s.xF[j])&&(!q||ds._s[i].includes(q)))idx.push(i)});
-const lv=b=>/^(확인|높음)/.test(b)?['var(--gr)','#FFFFFF']:/^(부분|중간)/.test(b)?['var(--so)','var(--ink)']:['var(--bg)','var(--ink)'];
+const lv=b=>/^(확인|높음)/.test(b)?['var(--gr)','var(--ai)']:/^(부분|중간)/.test(b)?['var(--so)','var(--ink)']:['var(--bg)','var(--ink)'];
 return{xTitle:title,xPh:ds.ph,xQ:s.xQ,onXQ:e=>this.setState({xQ:e.target.value,xMore:30,xSel:-1}),
 xFilters:ds.F.map((f,j)=>({label:f.l,chips:[['all','전체'],...f.v.map(v=>[v,v])].map(([k,l])=>({label:l,pick:()=>this.setState(st=>({xF:st.xF.map((x,jj)=>jj===j?k:x),xMore:30,xSel:-1})),bg:s.xF[j]===k?'var(--ac)':'transparent',fg:s.xF[j]===k?'var(--ai)':'var(--ink)'}))})),
 xCount:idx.length.toLocaleString('en-US')+'건 / 전체 '+ds.rows.length.toLocaleString('en-US')+'건',
@@ -3714,7 +3714,7 @@ xHasMore:idx.length>s.xMore,xMoreGo:()=>this.setState({xMore:s.xMore+30})};}
 hubVals(){const s=this.state,L=s.lang;const g=HUBG.find(x=>x.id===s.hubGroup)||HUBG[0];const tb=g.tabs.find(x=>x.id===s.hubTab)||g.tabs[0];
 const base={hubGroups:HUBG.map(x=>({icon:GICON[x.id],label:x.label[L],pick:()=>this.openHub(x.id),bg:x.id===g.id?'var(--ac)':'transparent',fg:x.id===g.id?'var(--ai)':'var(--ink)'})),
 htNarrow:s.frame==='mobile'||(s.frame==='auto'&&s.w<600),htOpen:s.htOpen?'true':'false',htToggleLabel:L==='ko'?(s.htOpen?'탭 목록 접기 ▲':'다른 탭 보기 ('+(g.tabs.length-1)+'개) ▼'):(s.htOpen?'Collapse tabs ▲':'Other tabs ('+(g.tabs.length-1)+') ▼'),htToggle:()=>this.setState(st=>({htOpen:!st.htOpen})),
-hubTabs:g.tabs.filter(x=>s.htOpen||x.id===tb.id||!(s.frame==='mobile'||(s.frame==='auto'&&s.w<600))).map(x=>({label:x.label,cur:x.id===tb.id?'true':'false',pick:()=>this.setState({htOpen:false,hubTab:x.id,xQ:'',xF:['all','all','all'],xMore:30,xSel:-1}),bg:x.id===tb.id?'var(--gr)':'transparent',fg:x.id===tb.id?'#FFFFFF':'var(--ink)'})),
+hubTabs:g.tabs.filter(x=>s.htOpen||x.id===tb.id||!(s.frame==='mobile'||(s.frame==='auto'&&s.w<600))).map(x=>({label:x.label,cur:x.id===tb.id?'true':'false',pick:()=>this.setState({htOpen:false,hubTab:x.id,xQ:'',xF:['all','all','all'],xMore:30,xSel:-1}),bg:x.id===tb.id?'var(--gr)':'transparent',fg:x.id===tb.id?'var(--ai)':'var(--ink)'})),
 hubTitle:tb.label,hubLead:tb.lead,hubPts:tb.pts,
 hubSections:tb.sections.map(x=>{const isC=t=>/^[^"(]{0,20}후보\s*\(근거 등급: 미확인/.test(t),cand=[...x.ps.filter(isC),...x.ul.filter(isC)],ul0=x.ul.filter(t=>!isC(t));return{h:x.h,hasH:!!x.h,ps:x.ps.filter(t=>!isC(t)).map(t=>({parts:hubLinkParts(t)})),ul:ul0.map(t=>({parts:hubLinkParts(t)})),hasUl:ul0.length>0,hasCand:cand.length>0,candLabel:`후보 ${cand.length}건(미확인) — 눌러서 펼치기`,cand:cand.map(t=>({parts:hubLinkParts(t)})),hasTbl:!!x.tbl,head:x.tbl?x.tbl.h:[],cols:x.tbl?x.tbl.cols:'1fr',rows:x.tbl?x.tbl.r.map(c=>({cells:c})):[],noteParts:x.note?hubLinkParts(x.note):[],hasNote:!!x.note};}),
 wIdcheck:tb.widget==='idcheck',wRes:tb.widget==='res',wGene:tb.widget==='gene',wSs:tb.widget==='ss',wX:['cases','lit','countries','aiev','res'].includes(tb.widget)};
