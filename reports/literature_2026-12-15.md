@@ -77,3 +77,17 @@
 - governance: 중독센터 재원·운영 질의에서 탭에 새로 쓸 항목 없음. res: 국내 독성 자료원 질의에 해당 항목 없음.
 - ClinicalTrials.gov(poisoning·overdose + LLM/chatbot) 0건. bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않거나 한도 문제로 미조회.
 - 웹 수집: 검색 1회, 원문을 열어 추가할 새 보도 없음.
+
+## 08시 실행 (대상 탭: 병원 검체·검사 specimen, 방법론 지형도 methods, 국가별 표 countries)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람, 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| specimen | PMID 43142729 | https://doi.org/10.1093/labmed/lmag104 | 오스트리아 한 병원 검사실의 외부정도관리 부적합 원인 분석(후향) | 반영(한 줄) |
+| methods | PMID 41709542 | https://doi.org/10.1111/dar.70117 | 호주 응급실 자유기재 기록에 자연어 처리를 적용해 오피오이드 중독을 식별하는 연구 계획서 | 미반영(다음 후보) |
+| methods | PMID 34726978 | https://doi.org/10.1177/00333549211026802 | 미국 구급 기록의 규칙+기계학습 오피오이드 과다복용 정의 | 미반영 |
+| countries | PMID 38023299 | https://doi.org/10.1016/j.mex.2023.102432 | 중동·북아프리카용 납 노출 조사 도구 | 미반영(센터 운영 형태와 거리) |
+
+- ClinicalTrials.gov(poisoning, Korea): 국내 일산화탄소 중독 연구 등 확인, 대상 탭에 새로 쓸 항목 없음. bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회.
+- 웹 수집(뉴스 후보, 사이트 미반영): Korea JoongAng Daily, 2026-08-26, "Intentional drug poisonings rise among young people over last decade, KDCA data shows" — 원문 열어 제목·게시일·매체 확인. https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208
+  - 질병관리청 응급실 기반 중독 자료를 다룬 보도. 자살·자해 관련 내용이라 공지·소식에 올릴지와 문구는 사람이 판단.
