@@ -91,3 +91,15 @@
 - ClinicalTrials.gov(poisoning, Korea): 국내 일산화탄소 중독 연구 등 확인, 대상 탭에 새로 쓸 항목 없음. bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회.
 - 웹 수집(뉴스 후보, 사이트 미반영): Korea JoongAng Daily, 2026-08-26, "Intentional drug poisonings rise among young people over last decade, KDCA data shows" — 원문 열어 제목·게시일·매체 확인. https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208
   - 질병관리청 응급실 기반 중독 자료를 다룬 보도. 자살·자해 관련 내용이라 공지·소식에 올릴지와 문구는 사람이 판단.
+
+## 09시 실행 (대상 탭: 생활용품 daily, 규제 현황 regulation, Tox-Info 비교 toxinfo)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람(초록 없는 항목은 표시), 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 40802074 | https://doi.org/10.1007/s00431-025-06402-3 | 튀르키예 3차병원의 소아 부식성 물질 섭취 후향 분석, 가정용 세정제가 주된 섭취 제품 | 반영(한 줄) |
+| daily | PMID 39733753 | https://doi.org/10.1016/j.jhazmat.2024.136965 | 국내 연구진의 시트로넬롤 신경독성 동물·오가노이드 실험(중독 사례 아님) | 미반영 |
+
+- regulation: 국내 LLM 의료기기 규제 질의는 이미 실린 PMID 40288893 외 새 항목 없음. toxinfo: 질의 0건.
+- ClinicalTrials.gov(poisoning + artificial intelligence): 5건 중 관련은 NCT07658885(AI 뱀 종 식별, 중국) 1건, 대상 탭과 달라 미반영. https://clinicaltrials.gov/study/NCT07658885
+- bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회. 웹 수집: 검색 1회, 원문을 열어 추가할 새 국내 보도 없음.
