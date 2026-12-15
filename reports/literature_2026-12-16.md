@@ -90,3 +90,16 @@
 | 소식(후보) | The Korea Herald 2026-09-14 | https://www.koreaherald.com/article/10856936 | 같은 질병관리청 자료를 인용한 영문 보도 | 후보만(news.json 미반영) |
 
 - bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley 미조회.
+
+## 08시 실행 (대상 탭: 설계 제안 roadmap, 생활용품·생리용품 daily, 규제 현황 regulation) 조회 2026-12-16, PubMed·ClinicalTrials.gov·medRxiv·웹, 초록·요약만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 42426165 | https://doi.org/10.1038/s41598-026-61233-y | 가습기살균제 성분 PHMG-p 랫드 흡입 노출 후 장기 추적, 폐 병변·종양 관찰(국내 연구, 동물 모형) | 반영(한 줄) |
+| daily | PMID 43113832 | https://doi.org/10.1007/s00204-026-04657-9 | PHMG-p 생쥐 다중오믹스 연구의 방법론 한계를 지적한 논평 | 미반영(논평) |
+| kcase | NCT04490317 | https://clinicaltrials.gov/study/NCT04490317 | 국내 일산화탄소 중독 전향 코호트 등록(모집 중, 결과 아님) | 미반영(다음 후보) |
+| regulation | Enviliance 2026-02-04 | https://enviliance.com/regions/east-asia/kr/report_14992 | 2025-12-16 생활화학제품 지정·표시기준 개정안 공개 보도(본문 일부 유료, 확정 여부 미확인) | 미반영(개정안 단계, 정부 원문 필요) |
+| 소식(후보) | 이데일리 2023-03-24 | https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01216886635546600 | 서울시 독성물질 중독관리센터의 WHO 등재 보도 | 후보만(news.json 미반영) |
+| 소식(후보) | 오마이뉴스 2024-03-17 | https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003011328 | 질병관리청 2023년 중독 환자 조사 결과 보도 | 후보만(news.json 미반영) |
+
+- roadmap: 'poison control center establishment Korea' 9건, 새 반영 대상 없음(PMID 38832480 은 이미 로그에 있음). Wiley Scholar Gateway 는 무료 조회 한도 소진(2027-01-01 초기화). ChEMBL 은 주제 무관으로 미조회. medRxiv 최근 30일 조회에서 관련 결과 없음.
