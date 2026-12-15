@@ -32,3 +32,14 @@
 | regulation | - | - | K-REACH·화학제품안전법 검색 결과 적합 후보 없음(2000년대 이전·무관 문헌) | 미반영 |
 
 - ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집(D): 미수행(웹 도구 미사용).
+
+## 03시 실행 (대상 탭: 장기·내분비선·내피 발현 gene, 국가별 표 countries 탐색) 조회 2026-12-16, PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| gene | PMID 42214257 | https://doi.org/10.1016/j.dmd.2026.100320 | CYP3A5 인간화 마우스에서 간·장·신장·폐의 CYP3A5 발현과 타크롤리무스 대사체 생성을 보고(일본, 동물 모형) | 반영(한 줄) |
+| gene | PMID 42792193 | https://doi.org/10.3390/antiox15091154 | CYP2D6 심혈관 산화 스트레스 가설 리뷰(저자가 가설 단계라 명시) | 미반영(가설 수준) |
+| gene | PMID 42285009 | https://doi.org/10.1016/j.dmd.2026.100329 | ABCG2 억제제 K31의 CYP2J2·CYP4F3B 대사 | 미반영(약물 개발 연구) |
+| countries | - | - | 'poison control center Korea' 2026 검색 결과 2건 모두 무관(베트남 혈중 금속, GBD 유방암) | 미반영 |
+
+- ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집(D): 미수행(웹 도구 미사용). PubMed 1회 속도 제한 후 재시도.
