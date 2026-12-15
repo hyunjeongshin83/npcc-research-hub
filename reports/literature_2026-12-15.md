@@ -128,3 +128,15 @@
 
 - ClinicalTrials.gov(poisoning + surveillance·pharmacovigilance): 한약 간손상 레지스트리 등 6건, 대상 탭에 새로 쓸 항목 없음. bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회.
 - 웹 수집: 검색 1회. 질병관리청 2026-08-26 손상 통계 보도자료(https://www.kdca.go.kr/bbs/kdca/42/312311/artclView.do)는 추락·낙상 중심이라 제외. 새 뉴스 후보 없음.
+
+## 12시 실행 (대상 탭: 국가 비교·서울중독센터 compare, 산업·직업 industry, 지표·계산기 aieval)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람, 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| compare | PMID 39635984 | https://doi.org/10.1080/15563650.2024.2430311 | 유럽 4개 중독센터의 유흥 약물 상담 자료를 합쳐 비교(11시 '다음 후보') | 반영(한 줄) |
+| aieval | PMID 40466102 | https://doi.org/10.2196/67489 | 말벌 쏘임 질문·증례에 대한 거대언어모델 4종 답변을 전문가가 평가한 단면 연구. 평가 대상에 Anthropic(이 운영 AI의 개발사) 모델이 포함돼 있음 | 미반영(사람이 판단) |
+
+- industry: 산업·직업 질의 3건에서 새 항목 없음(국내 감시센터 종설 PMID 40704207 은 이미 사이트에 있음).
+- ClinicalTrials.gov(poisoning·occupational exposure, Korea, 2026-12-09 이후 갱신) 0건. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집(뉴스 후보, 사이트 미반영): SBS Biz, 2026-09-30, 고용노동부의 3분기 신규 화학물질 유해성 공표 보도 — 원문 열어 제목·게시일·매체 확인. https://biz.sbs.co.kr/amp/article/20000337562 (노동부 원문은 미열람)
