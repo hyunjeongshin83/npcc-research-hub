@@ -196,3 +196,8 @@
 - compare·toxinfo: 'poison control center Korea'(2026-06 이후)와 중독센터 호출 자료 국가 비교 질의는 PubMed 0건, 신규 후보 없음. 넓힌 질의(poison centre/center AND exposures, 2026-10 이후 304건 중 상위 12건)는 법의독성·기전 연구가 대부분으로 두 탭과 무관.
 - ClinicalTrials.gov·bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 웹 수집: 이번 실행은 새 뉴스 후보 탐색을 하지 않음(같은 날 앞선 실행들에서 새 후보 없음).
+
+## 17시 실행 추가 (조회 2026-12-15, PubMed, 근거 등급: 미확인 — 검증 필요)
+| 탭 | 문헌 | 식별자 | 비고 |
+|---|---|---|---|
+| Tox-Info 비교 | Jagpal 외, Clin Toxicol 2026, 영국 중독정보센터 1년 후속 확인 전화 업무 특성 | PMID 41879708 · https://doi.org/10.1080/15563650.2026.2639572 | 초록만 열람. 사이트 반영, 수치 미인용 |
