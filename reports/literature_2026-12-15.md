@@ -183,3 +183,16 @@
 - countries: 저소득·중소득국 중독센터 설립 질의는 PubMed에서 적합한 신규 결과가 없었음(1건은 유방암 부담 논문으로 무관). 새 항목 없음.
 - ClinicalTrials.gov(poisoning, Korea, 2026-11-01 이후 갱신) 3건: 일산화탄소 중독 한국 코호트(NCT04490317)·저체온+고압산소 RCT(NCT04975867) 등 이미 알려진 CO 중독 연구, 사이트 반영 대상 없음. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 웹 수집: 검색 1회+원문 열람 2회. Korea Herald 2026-09-14 'Intoxication-related ER visits surge among teens, young adults'(KDCA 보고 기반, https://www.koreaherald.com/article/10856936)는 원문 확인했으나 같은 주제의 SBS Biz 보도가 이미 12-10 로그에 있어 중복으로 보고 추가하지 않음. kormedi 2025-06-18 아세트아미노펜 기사는 오래된 건강 상식 기사라 제외. 새 뉴스 후보 없음.
+
+## 16시 실행 (대상 탭: 산업·직업 데이터 industry, 국가 비교·서울중독센터 compare, Tox-Info 비교 toxinfo)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람, 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| industry | PMID 43119062 | https://doi.org/10.1016/j.envpol.2026.129654 | 중국 리튬이온 배터리 재활용 사업장 노동자 104명의 요중 금속 다종 동시 노출과 혈액 전사체·건강 지표를 함께 본 횡단 연구 | 반영(한 줄) |
+| pharma | PMID 43170636 | https://doi.org/10.7417/CT.2027.1550 | 약사의 의약품 중독 예방 역할 구조화 서술 리뷰(직접 근거는 아편계 안전교육·날록손 서비스 중심, 결과는 대부분 중간 지표, 위험도 평가 없음) | 미반영(다음 후보) |
+| industry | PMID 42700811 | https://doi.org/10.1016/j.yrtph.2026.106239 | 안전보건공단 연구자 용제 간손상 리뷰(이미 사이트에 있음) | 이미 반영 |
+
+- compare·toxinfo: 'poison control center Korea'(2026-06 이후)와 중독센터 호출 자료 국가 비교 질의는 PubMed 0건, 신규 후보 없음. 넓힌 질의(poison centre/center AND exposures, 2026-10 이후 304건 중 상위 12건)는 법의독성·기전 연구가 대부분으로 두 탭과 무관.
+- ClinicalTrials.gov·bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집: 이번 실행은 새 뉴스 후보 탐색을 하지 않음(같은 날 앞선 실행들에서 새 후보 없음).
