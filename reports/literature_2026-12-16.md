@@ -43,3 +43,15 @@
 | countries | - | - | 'poison control center Korea' 2026 검색 결과 2건 모두 무관(베트남 혈중 금속, GBD 유방암) | 미반영 |
 
 - ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집(D): 미수행(웹 도구 미사용). PubMed 1회 속도 제한 후 재시도.
+
+## 04시 실행 (대상 탭: 예측·조기경보 pred, 사례 탐색기 cases, 수돗물 water 탐색) 조회 2026-12-16, PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pred | PMID 42788767 | https://doi.org/10.1128/spectrum.02143-26 | 봉크레킥산 생산 Burkholderia gladioli 현장 시각 판독 RPA-CRISPR/Cas13a 검출법(중국, 식품 시료, 개발 단계) | 반영(한 줄) |
+| pred | PMID 42620876 | https://doi.org/10.3389/fmicb.2026.1887402 | 항생제 내성 유전자 ddPCR 검출법(중국) | 미반영(독성 범위 밖) |
+| cases | PMID 42731881 | https://doi.org/10.1136/bmjment-2026-302819 | ADHD 약물과 자해 다국가 자기통제 사례연산(한국 포함) | 미반영(자해 주제·범위 밖) |
+| cases | PMID 42281356 | https://doi.org/10.1027/0227-5910/a001060 | 스리랑카 경찰 자살 기록 완전성 | 미반영(범위 밖) |
+| water | - | - | 한국 수돗물 2026-06 이후 검색 결과 없음 | 미반영 |
+
+- ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집(D): 미수행(웹 도구 미사용).
