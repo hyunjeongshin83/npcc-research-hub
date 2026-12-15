@@ -167,3 +167,19 @@
 - bodytox: KoNEHS 질의의 새 결과는 이미 사이트나 이전 로그에 있음.
 - ClinicalTrials.gov(poisoning·medication error, Korea, 2026-11-15 이후 갱신) 0건. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
 - 웹 수집: 검색 1회. 데일리팜 2026-10-06 10대 의약품 중독 보도를 원문 열람(저장본)으로 확인했으나 이전 로그에 있는 항목이라 새 후보 없음. 새 뉴스 후보 없음.
+
+## 15시 실행 (대상 탭: 근거 등급·한계 evid, 국가별 표 countries, 독성 데이터 자원 res)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람, 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| evid | PMID 43126290 | https://doi.org/10.1016/j.ctim.2026.103510 | 국내 한의사 온라인 설문(자발 응답)에서 LLM 사용자가 내용·참고문헌 오류를 경험했고, 신뢰가 높을수록 확인 빈도가 낮았음 | 반영(한 줄) |
+| evid | PMID 42232526 | https://doi.org/10.1227/neuprac.0000000000000244 | 척추외과 질문에 대한 LLM 5종의 인용 정확도 비교(환자용 질문에서 정확도 하락). 평가 대상에 Anthropic(이 운영 AI의 개발사) 모델 포함 | 미반영(사람이 판단) |
+| evid | PMID 42205634 | https://doi.org/10.7759/cureus.107729 | 근거 인용은 있으나 내용이 틀린 LLM 답변('citation veneer')을 점검하는 감사표 제안(합성 벤치마크 위주) | 미반영 |
+| res | PMID 42314191 | https://doi.org/10.1080/15459624.2026.2650640 | 미국 등 직업노출한계(OEL) 비교에서 GESTIS의 GHS H코드와 OEL 문서 사이 호흡기 영향 표기 불일치를 지적 | 미반영(다음 후보) |
+| res | PMID 41206757 | https://doi.org/10.1093/etojnl/vgaf277 | 인도 비소·카드뮴을 노출경로·독성경로 네트워크로 분석(One Health) | 미반영 |
+| countries | PMID 38832480 | https://doi.org/10.3346/jkms.2024.39.e178 | 가습기살균제 사태 교훈과 한국형 중독 감시체계 5요소 제안 리뷰(12-10 로그에 이미 있음) | 이미 로그에 있음 |
+
+- countries: 저소득·중소득국 중독센터 설립 질의는 PubMed에서 적합한 신규 결과가 없었음(1건은 유방암 부담 논문으로 무관). 새 항목 없음.
+- ClinicalTrials.gov(poisoning, Korea, 2026-11-01 이후 갱신) 3건: 일산화탄소 중독 한국 코호트(NCT04490317)·저체온+고압산소 RCT(NCT04975867) 등 이미 알려진 CO 중독 연구, 사이트 반영 대상 없음. bioRxiv·ChEMBL: 대상 탭과 맞지 않아 미조회. Wiley: 무료 한도 소진 기록에 따라 미조회.
+- 웹 수집: 검색 1회+원문 열람 2회. Korea Herald 2026-09-14 'Intoxication-related ER visits surge among teens, young adults'(KDCA 보고 기반, https://www.koreaherald.com/article/10856936)는 원문 확인했으나 같은 주제의 SBS Biz 보도가 이미 12-10 로그에 있어 중복으로 보고 추가하지 않음. kormedi 2025-06-18 아세트아미노펜 기사는 오래된 건강 상식 기사라 제외. 새 뉴스 후보 없음.
