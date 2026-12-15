@@ -243,3 +243,10 @@
 | - | PMID 42007940 | https://doi.org/10.1080/15563650.2026.2643396 | 스위스 Tox Info 자료 약물 과량 후 경련 분석 | 미반영(치료·용량 문장 위험) |
 
 - bodytox: 한국 바이오모니터링·중독 질의 PubMed 신규 후보 없음(결과 2건은 1999·2020년 이전 자료). ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집 미수행.
+
+## 22시 실행 (대상 탭: 거버넌스 governance, 규제 현황 regulation) 조회 2026-12-15, PubMed, 근거 등급: 미확인 — 검증 필요
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| governance | PMID 42913153 | https://doi.org/10.1016/j.ijmedinf.2026.106777 | 임상독성 학습 보건체계용 데이터 환경 조건 호주·뉴질랜드 전문가 설문(응답 21명 분석, 비확률 표본) | 반영(한 줄, 수치 미인용) |
+
+- regulation: 한국 AI 기본법·의료 AI 규제 PubMed 질의 새 후보 없음. 재원 지속성·독성 트리아지 규제 질의도 0건. ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집 미수행.
