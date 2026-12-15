@@ -103,3 +103,15 @@
 - regulation: 국내 LLM 의료기기 규제 질의는 이미 실린 PMID 40288893 외 새 항목 없음. toxinfo: 질의 0건.
 - ClinicalTrials.gov(poisoning + artificial intelligence): 5건 중 관련은 NCT07658885(AI 뱀 종 식별, 중국) 1건, 대상 탭과 달라 미반영. https://clinicaltrials.gov/study/NCT07658885
 - bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회. 웹 수집: 검색 1회, 원문을 열어 추가할 새 국내 보도 없음.
+
+## 10시 실행 (대상 탭: 방법론 지형도 methods, 수돗물 water, 체내 독성 bodytox)
+모두 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요. 조회일 2026-12-15, 출처 PubMed, 초록만 열람, 수치 미인용.
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| methods | PMID 41709542 | https://doi.org/10.1111/dar.70117 | 호주 응급실 기록에 자연어 처리를 적용해 오피오이드 중독을 식별하는 연구 계획서(08시 '다음 후보') | 반영(한 줄) |
+| bodytox | PMID 42105546 | https://doi.org/10.1016/j.jhazmat.2026.142314 | DiDP 생체지표 기반 노출 역산·위해성 평가(국내 조사 자료 포함) | 이미 사이트에 있음 |
+| water | PMID 42302508, 42202528, 41984328 | https://doi.org/10.1016/j.scitotenv.2026.181921 | 방글라데시·멕시코 지하수 오염 연구 | 미반영(국내 수돗물 아님) |
+
+- ClinicalTrials.gov(poisoning·overdose + NLP/머신러닝) 7건: 오피오이드 예측·개입 연구 위주, 대상 탭에 새로 쓸 국내 항목 없음.
+- bioRxiv·ChEMBL·Wiley: 대상 탭과 맞지 않아 미조회. 웹 수집: 이번 실행 미수행.
