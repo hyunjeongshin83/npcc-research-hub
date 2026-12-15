@@ -77,3 +77,16 @@
 | compare | - | - | Korea poison center 2026-10 이후 검색 결과 31건 중 상위 4건 확인, 모두 식품 미생물 등 무관 | 미반영 |
 
 - ClinicalTrials·bioRxiv·ChEMBL·Wiley 미조회. 웹 수집(D): 미수행(웹 도구 미사용).
+
+## 07시 실행 (대상 탭: Tier·검증 단계 tiers, 규제 현황 regulation, 지표·계산기 aieval) 조회 2026-12-16, PubMed·ClinicalTrials.gov·웹, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| tiers | PMID 42638360 | https://doi.org/10.4258/hir.2026.32.3.224 | 국내 응급실 협진의뢰서 초안 생성 LLM의 타당성 연구(작은 표본, 저자가 검증 아님이라 명시, 중독 연구 아님) | 반영(한 줄) |
+| aieval | PMID 41756452 | https://doi.org/10.21203/rs.3.rs-8872967/v1 | 도구 호출형 임상 LLM이 변조된 지침 발췌를 고르는 취약성 평가(프리프린트, 동료심사 전, 중독 연구 아님) | 미반영(프리프린트) |
+| aieval | NCT07658885 | https://clinicaltrials.gov/study/NCT07658885 | AI 뱀 종 식별 보조의 다기관 전향 관찰 등록(중국, 결과 없음) | 미반영(중독 상담 AI 아님) |
+| regulation | - | - | PubMed 'AI·의료기기 규제 한국' 검색에서 새 후보 없음(기반영 PMID 42531375만) | 미반영 |
+| 소식(후보) | SBS Biz 2026-08-26 | https://biz.sbs.co.kr/amp/article/20000330770 | 질병관리청 2025년 손상 통계를 인용해 10·20대 중독 응급실 내원 비중 증가를 보도 | 후보만(news.json 미반영) |
+| 소식(후보) | The Korea Herald 2026-09-14 | https://www.koreaherald.com/article/10856936 | 같은 질병관리청 자료를 인용한 영문 보도 | 후보만(news.json 미반영) |
+
+- bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley 미조회.
