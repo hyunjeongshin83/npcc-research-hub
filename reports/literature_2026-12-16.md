@@ -178,3 +178,14 @@
 
 - ClinicalTrials.gov(occupational poisoning, Korea) 결과 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
 - 웹 수집(D): 웹 검색 1건 — 새 소식 후보 없음.
+
+## 15시 실행 (대상 탭: 수돗물 water, 국가 비교 compare, 제품·성분 DB products) 조회 2026-12-16, PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| water | PMID 23237185 | https://doi.org/10.2105/AJPH.2012.300910 | 버몬트주 방부 처리 전신주발 사설 급수 펜타클로로페놀 오염 대응 사례(Am J Public Health 2013). 주민 냄새 신고가 계기 | 반영(한 줄) |
+| compare | - | - | 중독센터 국제 비교 검색에서 새 문헌 없음(검색된 PMID 42007956 은 이미 사이트에 있음) | 미반영 |
+| products | - | - | 제품-성분 DB·중독센터 노출 식별 검색 결과 없음 | 미반영 |
+
+- ClinicalTrials.gov(poisoning, Korea, 2025년 이후 시작) 1건(NCT06963424)은 주제와 무관. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
+- 웹 수집(D): 웹 검색 1건 — 새 소식 후보 없음.
