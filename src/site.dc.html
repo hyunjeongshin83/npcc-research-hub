@@ -349,6 +349,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
               <h1 style="margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(32px,5vw,48px);line-height:1.1">{{ sub.name }}</h1>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-if value="{{ hasCas }}" hint-placeholder-val="{{ true }}"><button onClick="{{ copyCas }}" aria-live="polite" style="border:1.5px solid var(--ln);background:transparent;border-radius:var(--r);padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px">{{ casCopyLabel }}</button></sc-if>
               <button onClick="{{ addAvoid }}" style="border:1.5px solid var(--ink);background:transparent;border-radius:var(--r);padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px">{{ t.addAvoid }}</button>
               <button onClick="{{ openSend }}" style="border:0;background:var(--ac);color:var(--ai);border-radius:var(--r);padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px">{{ t.sendAi }}</button>
             </div>
@@ -1609,6 +1610,7 @@ sub:{...S,name:L==='ko'?S.ko:S.en,products:S.big?'수록된 정보가 없습니�
 viewTabs:[['citizen','시민용 정보'],['pro','전문가용 정보']].map(([k,l])=>({label:l,pick:()=>this.setState({view:k}),color:s.view===k?'var(--ink)':'var(--mu)',line:s.view===k?'var(--ac)':'transparent'})),
 viewCitizen:s.view==='citizen',viewPro:s.view==='pro',
 proRows:[{k:'독성 기전',v:S.pro.tox},{k:'권장 검사',v:S.pro.test},{k:'치료·해독',v:S.pro.tx},{k:'관찰 포인트',v:S.pro.obs},{k:'노출 경로',v:S.route}],
+hasCas:/^\d{2,7}-\d{2}-\d$/.test(S.cas||''),casCopyLabel:s.casCopied===S.cas?(L==='ko'?'복사했습니다':'Copied'):s.casCopyFail===S.cas?(L==='ko'?'복사할 수 없습니다':'Copy unavailable'):(L==='ko'?'CAS 번호 복사':'Copy CAS number'),copyCas:()=>{const no=()=>this.setState({casCopyFail:S.cas});try{navigator.clipboard.writeText(S.cas).then(()=>this.setState({casCopied:S.cas,casCopyFail:null}),no)}catch(e){no()}},
 addAvoid:()=>{if(!s.avoids.find(a=>a.name===S.ko))this.setState({avoids:[{name:S.ko,reaction:'직접 기록',date:'2026.11'},...s.avoids]});this.go('my')},
 openSend:()=>this.setState({sendOpen:true,copied:false}),closeSend:()=>this.setState({sendOpen:false}),stop:e=>e.stopPropagation(),
 shareJson:JSON.stringify(shareObj,null,2),copyLabel:s.copied?'복사됨':'JSON 복사',
