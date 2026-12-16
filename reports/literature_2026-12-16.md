@@ -103,3 +103,17 @@
 | 소식(후보) | 오마이뉴스 2024-03-17 | https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003011328 | 질병관리청 2023년 중독 환자 조사 결과 보도 | 후보만(news.json 미반영) |
 
 - roadmap: 'poison control center establishment Korea' 9건, 새 반영 대상 없음(PMID 38832480 은 이미 로그에 있음). Wiley Scholar Gateway 는 무료 조회 한도 소진(2027-01-01 초기화). ChEMBL 은 주제 무관으로 미조회. medRxiv 최근 30일 조회에서 관련 결과 없음.
+
+## 09시 실행 (대상 탭: 시간 척도 time, 방법론 지형도 methods, 레드팀 redteam) 조회 2026-12-16, PubMed·ClinicalTrials.gov, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| time | PMID 40099983 | https://doi.org/10.1111/add.70027 | 대한민국 포함 22개국 하수의 니타젠 분석(Bade 외, Addiction 2025). 초록의 검출 지점은 미국·호주 | 반영(한 줄) |
+| methods | PMID 42265490 | https://doi.org/10.1007/s11030-026-11615-1 | QSAR 머신러닝 간독성 예측 모형 비교(Mol Divers 2026, 인도 등). 중독 임상 연구 아님 | 미반영(후보) |
+| methods | PMID 42185747 | https://doi.org/10.1080/0886022X.2026.2663659 | 벌 쏘임 급성 신손상 조기 예측 머신러닝, 단일기관 후향(Ren Fail 2026, 중국) | 미반영(후보, 외부검증 확인 필요) |
+| methods | PMID 43181719 | https://doi.org/10.1186/s12883-026-05415-1 | 일산화탄소 중독 지연성 신경후유증 예측 모형(BMC Neurol 2026, 중국, 후향 소표본) | 미반영(후보, 성능 과대평가 가능성 확인 필요) |
+| methods | PMID 43054263 | https://doi.org/10.3389/fnins.2026.1975750 | 일산화탄소 중독 재활 인지 회복 예측 정보의 증분 가치 탐색(Front Neurosci 2026, 중국) | 미반영(치료 중재 맥락) |
+| redteam | PMID 43186310 | https://doi.org/10.1016/j.artmed.2026.103591 | 자살 사고 텍스트 탐지·설명 LLM 도구(Artif Intell Med 2026, 브라질 포르투갈어) | 미반영(후보, 민감 주제) |
+| redteam | PMID 42837528 | https://doi.org/10.2196/93672 | 정신건강 선별 챗봇 체계적 문헌고찰(JMIR Ment Health 2026) | 미반영(중독 전용 아님) |
+
+- ClinicalTrials.gov 한국 중독 2024년 이후 검색 1건은 무관(척추 마취). Wiley Scholar Gateway는 무료 조회 한도 소진(2027-01-01 초기화)으로 미조회. bioRxiv·ChEMBL 미조회(키워드 검색 불가·주제 무관). 웹 수집(D): 미수행.
