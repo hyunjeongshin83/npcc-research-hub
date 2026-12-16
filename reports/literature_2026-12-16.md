@@ -165,3 +165,16 @@
 
 - ClinicalTrials.gov(poisoning, Korea) 첫 8건에서 새로 반영할 후보 없음. Wiley Scholar Gateway 는 무료 조회 한도 소진(2027-01-01 초기화)으로 미조회. bioRxiv·ChEMBL 미조회.
 - 웹 수집(D): 웹 검색 1건(센터 설립·토론회) — 새 소식 후보 없음.
+
+## 14시 실행 (대상 탭: 수돗물 water, 산업·직업 데이터 industry, 의약품 pharma) 조회 2026-12-16, PubMed·ClinicalTrials.gov, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pharma | PMID 42448619 | https://doi.org/10.1002/dta.70122 | 미국 시판 크라톰 유래 제품의 표시-조성 불일치, 중독센터 상담 자료를 포함한 시판 후 감시 강화 제안(Drug Test Anal 2026) | 반영(한 줄) |
+| water | PMID 26509789 | https://doi.org/10.3109/10408444.2015.1076376 | 2014년 Elk River 유출 물질(MCHM) 독성 자료 리뷰(Crit Rev Toxicol 2015). 저자 소속에 관련 업체 포함, 이해관계 확인 필요 | 미반영(후보) |
+| water | PMID 28917212 | https://doi.org/10.1016/j.chemosphere.2017.09.026 | 같은 유출 혼합물의 제브라피시 독성 비교(Chemosphere 2017). 동물 배아 실험 | 미반영(후보) |
+| industry | PMID 42630105 | https://doi.org/10.1111/bcpt.70291 | 덴마크 중독정보센터에 접수된 에틸렌글리콜·메탄올 중독(2026). 직업 노출 전용 연구 아님 | 미반영(후보) |
+| industry | PMID 42803533, 42700811 | https://doi.org/10.1093/joccuh/uiag043 | 용제 간손상 리뷰 2편 | 이미 사이트에 있음 |
+
+- ClinicalTrials.gov(occupational poisoning, Korea) 결과 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
+- 웹 수집(D): 웹 검색 1건 — 새 소식 후보 없음.
