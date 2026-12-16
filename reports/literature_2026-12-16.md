@@ -202,3 +202,15 @@
 
 - ClinicalTrials.gov(poisoning, artificial intelligence) 5건 중 새로 반영할 후보 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
 - 웹 수집(D): 웹 검색 1건(센터 설립·법안) — 게시일·원문을 확인한 새 소식 후보 없음.
+
+## 17시 실행 (대상 탭: 국가별 표 countries, Tox-Info 비교 toxinfo, 문헌 탐색기 lit) 조회 2026-12-16, PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| countries | PMID 42663262 | https://doi.org/10.1080/15563650.2026.2712465 | 태국 라마티보디 중독센터 자료의 가정 내 투약오류 후향 코호트(Clin Toxicol 2026) | 반영(한 줄) |
+| countries | PMID 42081715 | https://doi.org/10.1080/15563650.2026.2659252 | 태국 중독센터 감시자료의 살모사류(Daboia siamensis) 교상 10년 분석(Clin Toxicol 2026). 치료 관련 결론은 옮기지 않음 | 미반영(후보) |
+| countries | PMID 41895418 | https://doi.org/10.1016/j.etap.2026.104997 | 네팔 혈중 납 연구 검토, 중독센터 등 독성학 서비스 확충 필요를 언급(Environ Toxicol Pharmacol 2026) | 미반영(후보) |
+
+- toxinfo: TOXBASE·중독정보 DB 검색의 PMID 42137929 는 이미 사이트에 있음. lit: 국내 전국 자료 검색의 PMID 43166749·43083711 은 이전 실행에 기록됨.
+- ClinicalTrials.gov(poisoning, database·information) 8건에 새로 반영할 후보 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
+- 웹 수집(D): 웹 검색 1건(센터 설립·법안) — 게시일·원문을 확인한 새 소식 후보 없음.
