@@ -303,7 +303,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
               <button onClick="{{ cc.pick }}" style="border:1px solid var(--ln);background:{{ cc.bg }};color:{{ cc.fg }};border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer">{{ cc.label }}</button>
             </sc-for>
           </div>
-          <span style="font-size:14px;color:var(--mu)">{{ resultCount }}</span>
+          <span role="status" style="font-size:14px;color:var(--mu)">{{ resultCount }}</span>
           <span style="font-size:13px;color:var(--mu)">{{ dbNote }}</span>
           <sc-if value="{{ noResult }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px;font-size:14px;overflow-wrap:anywhere">{{ noResultMsg }}<sc-if value="{{ noResultCat }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px"><button onClick="{{ allCats }}" style="border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer">{{ allCatsLabel }}</button></div></sc-if></div></sc-if>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
