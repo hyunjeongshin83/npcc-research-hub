@@ -117,3 +117,4 @@
 | redteam | PMID 42837528 | https://doi.org/10.2196/93672 | 정신건강 선별 챗봇 체계적 문헌고찰(JMIR Ment Health 2026) | 미반영(중독 전용 아님) |
 
 - ClinicalTrials.gov 한국 중독 2024년 이후 검색 1건은 무관(척추 마취). Wiley Scholar Gateway는 무료 조회 한도 소진(2027-01-01 초기화)으로 미조회. bioRxiv·ChEMBL 미조회(키워드 검색 불가·주제 무관). 웹 수집(D): 미수행.
+- 웹 수집(D, 위 '미수행' 이후 추가 수행): 소식 후보 1건 — The Herald Business 2026-09-30 '22 of 63 new chemicals found hazardous in Q3, labor ministry says' (고용노동부의 2026년 3분기 신규화학물질 유해성 확인 결과 보도), https://biz.heraldcorp.com/article/10888329. 근거 등급: 미확인, news.json 미반영. 웹 도구의 저장본(2026-12-09)으로 확인.
