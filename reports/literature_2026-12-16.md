@@ -128,3 +128,16 @@
 | compare | PMID 32979902 | https://doi.org/10.5620/eaht.2020017 | 질병관리청 산하 중독관리센터 설치 권고(국내 논평·제안, 2020) | 미반영(이미 사이트에 인용) |
 
 - ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회.
+
+## 11시 실행 (대상 탭: 레드팀·거버넌스 redteam, 지표·수용 기준 aieval, 제품·성분 DB products) 조회 2026-12-16, PubMed·ClinicalTrials.gov, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| redteam | PMID 42190643 | https://doi.org/10.2196/87465 | 건강 질의 LLM의 우회 취약성을 영어·스페인어·힌디어로 비교(JMIR Form Res 2026, 한국어 미포함) | 반영(한 줄) |
+| redteam | PMID 42420260 | https://doi.org/10.1038/s41405-026-00462-9 | 의료·치의학 LLM 적대적 시험 방법 리뷰(BDJ Open 2026, 정정 공지 PMID 42557241 있음) | 미반영(후보) |
+| aieval | PMID 42807051 | https://doi.org/10.5847/wjem.j.1920-8642.2026.075 | 급성중독 관리의 AI 적용 서술적 고찰(World J Emerg Med 2026). 대부분 개발·후향 검증 단계라고 서술 | 미반영(다음 후보) |
+| aieval | PMID 42632419 | https://doi.org/10.1016/j.cmi.2026.08.025 | 항균제 관리 시나리오로 LLM 적대적 평가(Clin Microbiol Infect 2026). 중독 연구 아님 | 미반영(후보) |
+| products | PMID 40586887 | https://doi.org/10.1080/15563650.2025.2512816 | 캘리포니아 중독관리 시스템의 워터비즈 노출 10년 후향(Clin Toxicol 2025). 제품 코드와 자유 검색어로 식별 | 미반영(후보) |
+
+- ClinicalTrials.gov(중독 + AI) 5건: 중독 관련은 뱀 종 식별 NCT07658885(기기록)뿐. PubMed 국내 제품-성분 DB 검색은 결과 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
+- 웹 수집(D): 소식 후보 1건 — Korea JoongAng Daily 2026-08-26, 질병관리청 손상 통계를 인용한 10·20대 중독 응급실 내원 증가 보도, https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208 (웹 도구 저장본 2026-12-14로 확인, news.json 미반영). 08시 SBS Biz·Korea Herald 후보와 같은 자료를 다룬 보도입니다.
