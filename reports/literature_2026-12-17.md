@@ -54,3 +54,14 @@
 
 - PubMed 'LLM + 중독·독성 조언 안전 평가' 검색 0건. ClinicalTrials.gov(poisoning/overdose + AI) 10건에 새로 반영할 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
 - 웹 수집(D): 새 소식 후보 1건(원문 확인, data/news.json 미반영, 게시는 사람 판단): 데일리메디 2026-06-24, 생성형 AI 의료기기 규제가 허가에서 전주기 지원으로 옮겨가는 흐름을 다룬 기사, https://dailymedi.com/news/news_view.php?wr_id=937654
+
+## 5시 실행 (대상 탭: 화장품 cosm, 거버넌스·재원 governance, 지표·수용 기준 aieval) 조회 2026-12-17, PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| aieval | PMID 40466102 | https://doi.org/10.2196/67489 | 말벌 쏘임 질문·증례에 대한 여러 언어모형 답변을 전문가가 평가하고 평가자 간 일치도 보고(Pan 외, J Med Internet Res 2025). 12/15 로그의 미반영 후보 | 반영(한 줄) |
+| cosm | - | - | 화장품 중독(한국)·중독센터 화장품 노출 검색에서 새로 반영할 문헌 없음 | 미반영 |
+| governance | - | - | 중독센터 재원 검색 상위 결과는 주제와 맞지 않음 | 미반영 |
+
+- ClinicalTrials.gov(poisoning/overdose + LLM·AI) 상위 5건에 새로 반영할 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
+- 웹 수집(D): 웹 검색 1건(화장품 위해 회수 보도자료). 원문을 확인해 올릴 새 소식 후보 없음.
