@@ -87,3 +87,15 @@
 
 - ClinicalTrials.gov(poisoning + AI·LLM) 5건 중 새로 반영할 시험 없음. Wiley 는 무료 검색 한도 소진(2027-01-01 초기화)으로 미수행. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관) 미조회.
 - 웹 수집(D): 웹 검색 1건(중독관리센터 설립·상담 보도). 원문을 확인해 올릴 새 소식 후보 없음.
+
+## 8시 실행 (대상 탭: 의약품 pharma, Tox-Info 비교 toxinfo, 방법론 지형도 methods) 조회 2026-12-17, PubMed·ClinicalTrials.gov·웹 검색, 초록/요약만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록·기사 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pharma | - | https://m.dailypharm.com/user/news/342034 | 일반의약품 과다복용 대응으로 복지부가 약국 관리체계 개선방안을 마련하겠다고 답변했다는 보도(데일리팜 2026-09-02). 저장 사본 열람(2026-12-02 수집본) | 반영(한 줄) |
+| methods | PMID 43118724 | https://doi.org/10.1016/j.neunet.2026.109951 | 검색 증강 생성의 검색기에 백도어를 심는 공격 연구(Neural Netw 2026). 중독 상담 대상 아님. 상담용 AI 자료 저장소의 무결성 점검 참고 후보 | 미반영(후보) |
+| methods | PMID 41826786 | https://doi.org/10.1002/phar.70131 | 중환자 약물 간손상 평가용 다중 에이전트 언어모형 틀(Pharmacotherapy 2026) | 미반영(후보) |
+| toxinfo | PMID 33720783 | https://doi.org/10.1080/15563650.2021.1891245 | 영국 NPIS 가 온라인 독성 DB(TOXBASE) 이용자를 통해 살무사 교상 항독소 사용을 전향 감사(Clin Toxicol 2021). 온라인 DB가 사례 수집 통로가 된 예 | 미반영(후보) |
+
+- ClinicalTrials.gov(overdose/poisoning, Korea) 6건 중 새로 반영할 AI 관련 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
+- 웹 수집(D): 웹 검색 1건, 원문 1건 확인(위 pharma). data/news.json 미반영(게시는 사람 판단).
