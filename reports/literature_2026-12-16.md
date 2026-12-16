@@ -141,3 +141,15 @@
 
 - ClinicalTrials.gov(중독 + AI) 5건: 중독 관련은 뱀 종 식별 NCT07658885(기기록)뿐. PubMed 국내 제품-성분 DB 검색은 결과 없음. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
 - 웹 수집(D): 소식 후보 1건 — Korea JoongAng Daily 2026-08-26, 질병관리청 손상 통계를 인용한 10·20대 중독 응급실 내원 증가 보도, https://www.koreajoongangdaily.com/korea/intentional-drug-poisonings-rise-among-young-people-over-last-decade-kdca-data-shows/12845208 (웹 도구 저장본 2026-12-14로 확인, news.json 미반영). 08시 SBS Biz·Korea Herald 후보와 같은 자료를 다룬 보도입니다.
+
+## 12시 실행 (대상 탭: 방법론 지형도 methods, 설계 제안 roadmap, 국가 비교 compare) 조회 2026-12-16, PubMed·ClinicalTrials.gov·웹, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| methods | PMID 42798580 | https://doi.org/10.3389/fpubh.2026.1958154 | 동아시아 항결핵제 간손상 위험예측 모형 체계적 문헌고찰(Front Public Health 2026). 대부분 편향 위험이 높고 외부검증이 적다고 서술. 중독 연구 아님 | 반영(한 줄) |
+| methods | PMID 40348692 | https://doi.org/10.1016/j.jemermed.2025.01.006 | 일산화탄소 중독에서 초기 의식 점수와 지연성 신경후유증의 연관 체계적 문헌고찰(J Emerg Med 2025) | 미반영(임상 판단 맥락) |
+| roadmap | PMID 39824462 | https://doi.org/10.1016/j.toxicon.2025.108251 | 홍콩 중독관리센터 신고 자료로 본 Sophora 알칼로이드 급성중독 후향 연구(Toxicon 2025) | 미반영(후보) |
+| compare | PMID 40268249 | https://doi.org/10.1016/j.toxicon.2025.108360 | 프랑스 4개 중독센터의 살무사 교상 1년 추적(Toxicon 2025) | 미반영(후보) |
+
+- PubMed 중독센터 국제 비교·개발도상국 설립 검색에서 설계에 바로 쓸 새 문헌은 없었습니다. ClinicalTrials.gov 한국 중독 검색 결과는 일산화탄소 중독 연구 위주(NCT04490317 등)로 기기록 범위입니다. bioRxiv·ChEMBL·Wiley 미조회(키워드 검색 불가·주제 무관·무료 한도 소진).
+- 웹 수집(D): 질병관리청 2026-08-26 손상 보도자료(기존에 사이트 반영분) 확인, 새 소식 후보 없음.
