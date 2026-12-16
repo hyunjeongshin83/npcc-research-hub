@@ -43,3 +43,14 @@
 
 - ClinicalTrials.gov(poisoning + AI) 5건 중 관련 항목은 뱀 종 식별 AI 관찰연구(NCT07658885) 정도이며 반영하지 않음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
 - 웹 수집(D): 웹 검색 2건(중독관리센터, 식약처 독성정보제공시스템), 기사 1건 원문 확인(Korea JoongAng Daily 2026-08-26, 앞선 로그에 이미 있음). 새 소식 후보 없음.
+
+## 4시 실행 (대상 탭: 레드팀·거버넌스 redteam, 규제 현황 regulation, 방법론 지형도 methods) 조회 2026-12-17, PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| redteam | PMID 40722398 | https://doi.org/10.3390/bioengineering12070706 | 임상 의사결정용 LLM 레드팀 절차 틀(PIEE) 제안, 개념 단계이며 검증 진행 중(Bioengineering 2025). 중독 상담 대상 아님 | 반영(한 줄) |
+| regulation | - | https://www.mfds.go.kr/brd/m_99/view.do?seq=49815 | 식약처 보도자료 페이지의 제목·게시일(2026-04-01, 국내 첫 생성형 AI 디지털의료기기 허가) 확인. 본문은 첨부파일이며 열지 않음. 규제 탭에 이미 있는 서울경제 보도 후보의 공식 출처 후보 | 미반영(후보) |
+| methods | - | - | 중독·기계학습·한국 응급실 검색 결과(PMID 40506230, 41150592 등)는 사이트에 이미 있음. 새로 반영할 문헌 없음 | 미반영 |
+
+- PubMed 'LLM + 중독·독성 조언 안전 평가' 검색 0건. ClinicalTrials.gov(poisoning/overdose + AI) 10건에 새로 반영할 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
+- 웹 수집(D): 새 소식 후보 1건(원문 확인, data/news.json 미반영, 게시는 사람 판단): 데일리메디 2026-06-24, 생성형 AI 의료기기 규제가 허가에서 전주기 지원으로 옮겨가는 흐름을 다룬 기사, https://dailymedi.com/news/news_view.php?wr_id=937654
