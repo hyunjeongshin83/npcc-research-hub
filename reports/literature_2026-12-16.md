@@ -118,3 +118,13 @@
 
 - ClinicalTrials.gov 한국 중독 2024년 이후 검색 1건은 무관(척추 마취). Wiley Scholar Gateway는 무료 조회 한도 소진(2027-01-01 초기화)으로 미조회. bioRxiv·ChEMBL 미조회(키워드 검색 불가·주제 무관). 웹 수집(D): 미수행.
 - 웹 수집(D, 위 '미수행' 이후 추가 수행): 소식 후보 1건 — The Herald Business 2026-09-30 '22 of 63 new chemicals found hazardous in Q3, labor ministry says' (고용노동부의 2026년 3분기 신규화학물질 유해성 확인 결과 보도), https://biz.heraldcorp.com/article/10888329. 근거 등급: 미확인, news.json 미반영. 웹 도구의 저장본(2026-12-09)으로 확인.
+
+## 10시 실행 (대상 탭: 규제 현황 regulation, 레드팀 redteam, 국가 비교 compare) 조회 2026-12-16, PubMed·웹, 초록·요약만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지 | 사이트 반영 |
+|---|---|---|---|---|
+| regulation | 서울경제 2026-04-01 | https://www.sedaily.com/article/20027123 | 흉부 X선 예비소견 생성형 AI 디지털의료기기 국내 첫 허가 보도(식약처 원문 미열람) | 반영(한 줄) |
+| redteam | PMID 42190643 | https://doi.org/10.2196/87465 | 건강 질의에서 언어별(영어·스페인어·힌디어) LLM 탈옥 취약성 비교(JMIR Form Res 2026, 한국어 미포함) | 미반영(다음 후보) |
+| compare | PMID 32979902 | https://doi.org/10.5620/eaht.2020017 | 질병관리청 산하 중독관리센터 설치 권고(국내 논평·제안, 2020) | 미반영(이미 사이트에 인용) |
+
+- ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회.
