@@ -99,3 +99,14 @@
 
 - ClinicalTrials.gov(overdose/poisoning, Korea) 6건 중 새로 반영할 AI 관련 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
 - 웹 수집(D): 웹 검색 1건, 원문 1건 확인(위 pharma). data/news.json 미반영(게시는 사람 판단).
+
+## 9시 실행 (대상 탭: 거버넌스·재원 governance, 화장품 cosm, 설계 제안 roadmap) 조회 2026-12-17, PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| governance | PMID 34134577 | https://doi.org/10.1080/15563650.2021.1937641 | 뉴질랜드 국립중독센터 안내가 없었다면 택했을 대안 행동을 설문해 의료 이용 절감액을 추정(Nicholls 외, Clin Toxicol). 짧은 기간 설문의 연간 확대 추정 | 반영(한 줄) |
+| cosm | - | - | 화장품 중독(한국·중독센터) 검색에서 새로 반영할 문헌 없음 | 미반영 |
+| roadmap | - | - | 중독센터 설립·도입 경험 검색에서 주제에 맞는 새 문헌 없음 | 미반영 |
+
+- ClinicalTrials.gov(poisoning, Korea) 상위 5건에 새로 반영할 AI 관련 시험 없음. bioRxiv(키워드 검색 불가)·ChEMBL(주제 무관)·Wiley(무료 한도 소진 기록) 미조회.
+- 웹 수집(D): 웹 검색 1건, 원문 2건 확인(마약류관리법 개정안 현황, 2023년 기사). 새 소식 후보 없음.
