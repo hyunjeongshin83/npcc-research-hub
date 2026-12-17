@@ -37,3 +37,15 @@
 - Tox-Info 비교(toxinfo): PubMed 질의 2건에서 새로 쓸 항목 없음.
 - ClinicalTrials.gov·bioRxiv·ChEMBL 은 이번 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
 - 웹 수집(D): 웹 검색 1건(12월 생활화학제품 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
+
+## 3시 실행 (대상 탭: AI 근거 aievid, 국가별 표 countries, Tier·검증 단계 tiers) 조회 2026-12-18(KST), PubMed·ClinicalTrials.gov·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| aievid | PMID 42037961 | https://doi.org/10.7759/cureus.105878 | 범용 LLM 한 종의 일본어 가상 증상 사례 자가 트리아지 안전성 감사(Harada, Cureus 2026). 위험 신호 사례의 권고 행동이 덜 긴급. 중독 평가 아님 | 반영(한 줄) |
+| tiers | PMID 41108346 | https://doi.org/10.1007/s10916-025-02284-y | 짧은 임상 사례로 여러 LLM의 진단·트리아지 비교(Xu 외, J Med Syst 2025). 이미 사이트에 있음 | 기존 |
+| countries | PMID 43161535 | https://doi.org/10.1007/s13181-026-01171-3 | 아이오와 중독센터의 아지화납 폭파 처리 대비 대응 조직 경험(McCabe 외, J Med Toxicol 2026). 기존 로그에 있음 | 기존 |
+
+- countries: PubMed 질의 2건에서 표에 새로 쓸 나라 단위 항목 없음. ClinicalTrials.gov(poisoning·overdose + AI/ML) 8건, 새로 반영할 항목 없음.
+- bioRxiv(키워드 검색 미지원)·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
+- 웹 수집(D): 웹 검색 1건(12월 국내 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
