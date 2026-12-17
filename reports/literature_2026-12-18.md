@@ -75,3 +75,14 @@
 - 예측·조기경보(pred): 국내 질병관리청 손상감시 자료 기반 노인 급성 중독 사망 예측 점수(PMID 42841420)는 이미 사이트에 있음. 새로 반영할 항목 없음.
 - ClinicalTrials.gov(poisoning, Korea) 10건 조회, 대상 탭에 반영할 항목 없음. bioRxiv(키워드 검색 미지원)·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
 - 웹 수집(D): 웹 검색 1건(12월 국내 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
+
+## 6시 실행 (대상 탭: 체내 독성·바이오모니터링 bodytox, 레드팀·거버넌스 redteam, 독성 데이터 자원 res) 조회 2026-12-18(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| bodytox | PMID 42450866 | https://doi.org/10.3390/healthcare14131856 | 국내 소규모 인쇄 사업장 노동자의 벤젠·톨루엔 요중 대사체 탐색적 단면 연구(Hwang 외, Healthcare 2026). 표본 작음, 가설 생성 수준 | 반영(한 줄) |
+| bodytox | PMID 42462094 | https://doi.org/10.1093/inteam/vjag112 | 인도네시아·태국·사우디 아동의 유기 자외선 차단제 요중 바이오마커(Bury 외, Integr Environ Assess Manag 2026). 서울대 공저, 국내 자료 아님 | 미반영(후보) |
+| bodytox | PMID 42105546 | https://doi.org/10.1016/j.jhazmat.2026.142314 | DiDP 프탈레이트 PopPK 역선량 추정, KoNEHS·NHANES 활용(Jang 외, J Hazard Mater 2026). 이미 사이트 반영됨 | 기반영 |
+
+- redteam·res: PubMed 질의 3건 결과 없음(질의어 과다). 신규 후보 없음. ClinicalTrials.gov·bioRxiv·ChEMBL 은 탭과 맞지 않아 미조회, Wiley 는 한도 소진 기록으로 미조회.
+- 웹 수집(D): 이번 실행에서 웹 검색을 시도하지 않음(시간 제한). 새 소식 후보 없음.
