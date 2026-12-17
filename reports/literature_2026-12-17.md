@@ -191,8 +191,7 @@
 |---|---|---|---|---|
 | regulation | 식약처 2026-06-30 발표(KDI 283487) | https://eiec.kdi.re.kr/policy/materialView.do?num=283487 | 거대언어모델 기반 디지털의료기기 허가·심사 가이드라인 마련 발표. 뉴시스 보도로 함께 확인(https://www.newsis.com/view/NISX20260630_0003689024). 본문 미열람 | 반영(한 줄) |
 | regulation | PMID 41810241 | https://doi.org/10.3389/fmed.2026.1758708 | 적응형 의료 AI 의 미국·EU 수명주기 규제 비교(Lee 외, Front Med 2026). 국내 소속 저자, 1차 법령 자료 아님 | 미반영(후보) |
-| aievid | PMID 41756452 | https://doi.org/10.21203/rs.3.rs-8872967/v1 | 변조된 지침 발췌를 LLM 이 골라내는지 본 시험(Omar 외, Research Square 2026). 심사 전 원고, 중독 상담 평가 아님 | 미반영(후보) |
 
-- 설계 제안 탭: 중독센터·한국 검색에서 새로 올릴 후보를 찾지 못함.
+- 설계 제안·AI 근거 탭: 새로 올릴 후보를 찾지 못함(검색된 주요 문헌은 사이트·기존 로그에 이미 있음).
 - ClinicalTrials.gov·bioRxiv·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
 - 웹 수집(D): 웹 검색 1건(식약처 생성형 AI 의료기기 지침), 원문 2건 확인.
