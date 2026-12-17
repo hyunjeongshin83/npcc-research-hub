@@ -49,3 +49,17 @@
 - countries: PubMed 질의 2건에서 표에 새로 쓸 나라 단위 항목 없음. ClinicalTrials.gov(poisoning·overdose + AI/ML) 8건, 새로 반영할 항목 없음.
 - bioRxiv(키워드 검색 미지원)·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
 - 웹 수집(D): 웹 검색 1건(12월 국내 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
+
+## 4시 실행 (대상 탭: 의약품 pharma, 산업·직업 데이터 industry, 병원 검체 specimen) 조회 2026-12-18(KST), PubMed·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| pharma | PMID 42687080 | https://doi.org/10.1007/s13181-026-01158-0 | 미국 NPDS의 의료기관 밖 약 사용 착오 중 입원 연관 사례 분석(Nuguri 외, J Med Toxicol 2026). 고령층을 예방 대상으로 제시 | 반영(한 줄) |
+| pharma | PMID 41634285 | https://doi.org/10.1007/s13181-026-01121-z | 미국 NPDS의 GLP-1 수용체 작용제 노출 추세(Miller 외, J Med Toxicol 2026). 대부분 비의도적 착오로 보고 | 미반영(후보) |
+| industry | PMID 38813683 | https://doi.org/10.1080/15563650.2024.2350601 | 미국 4개 지역 중독센터의 하이드라진 급성 노출 후향 분석(Nguyen 외, Clin Toxicol 2024). 항공우주 작업 노출, 치료 판단 근거로 쓰지 않음 | 미반영(후보) |
+| specimen | PMID 42229707 | https://doi.org/10.1016/j.cca.2026.121136 | 소아 소변 면역분석 선별검사의 위음성을 LC-MS/MS와 비교(Lin 외, Clin Chim Acta 2026) | 미반영(후보) |
+| specimen | PMID 42441761 | https://doi.org/10.1016/j.clinbiochem.2025.111032 | 펜타닐 유사체·합성 오피오이드에 대한 면역분석 4종의 검출 범위 비교(Wolf 외, Clin Biochem 2025). 키트마다 검출 범위가 다름 | 미반영(후보) |
+
+- 한국 사례: 의약품·산업 탭의 국내 관련 PubMed 질의에서 새로 쓸 항목 없음(산업 탭 국내 KOSHA 리뷰 2건은 이미 사이트에 있음).
+- ClinicalTrials.gov·bioRxiv·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
+- 웹 수집(D): 웹 검색 1건(12월 국내 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
