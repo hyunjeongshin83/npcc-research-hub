@@ -86,3 +86,15 @@
 
 - redteam·res: PubMed 질의 3건 결과 없음(질의어 과다). 신규 후보 없음. ClinicalTrials.gov·bioRxiv·ChEMBL 은 탭과 맞지 않아 미조회, Wiley 는 한도 소진 기록으로 미조회.
 - 웹 수집(D): 이번 실행에서 웹 검색을 시도하지 않음(시간 제한). 새 소식 후보 없음.
+
+## 8시 실행 (대상 탭: 국가별 표 countries, 국가 비교 compare, 규제 현황 regulation) 조회 2026-12-18(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| countries | PMID 41067770 | https://doi.org/10.1136/bmjopen-2025-103770 | 아프리카 농약 자살 감시 방법 범위 문헌고찰(Jonker 외, BMJ Open 2025). 병원 기록·중독센터·부검 자료 등 다양한 체계, 중독센터 자료는 덜 활용 | 반영(한 줄) |
+| bodytox | PMID 40772672 | https://doi.org/10.1080/09603123.2025.2542379 | 베트남 성인 혈중 금속 참고값(Nguyen 외, Int J Environ Health Res 2026). 국내 자료 아님 | 미반영(후보) |
+
+- regulation(EU 제품 통보 질의)·compare 질의는 PubMed 결과 없음. 국내(Korea) 중독센터 질의 2025년 이후 결과는 위 베트남 논문 1건(국내 자료 아님)뿐. water·toxinfo 는 기존 후보가 충분해 추가 없음.
+- ClinicalTrials.gov·bioRxiv·ChEMBL 은 탭과 맞지 않아 미조회. Wiley 는 한도 소진 기록으로 미조회.
+- 웹 수집(D)·기능 개선안(E)·연구 DB(F): 이번 실행 미수행(시간 제한). 새 소식 후보 없음.
+
