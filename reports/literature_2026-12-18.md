@@ -23,3 +23,17 @@
 - 수돗물(water): PubMed 질의 3건에서 새로 쓸 항목 없음. 규제 현황(regulation): PubMed 질의에서 관련 새 항목 없음.
 - ClinicalTrials.gov·bioRxiv·ChEMBL 은 이번 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
 - 웹 수집(D): 웹 검색 1건(12월 식약처·환경부 발표). 원문을 열어 확인한 새 소식 후보 없음.
+
+## 2시 실행 (대상 탭: 생활용품·생리용품 daily, Tox-Info 비교 toxinfo, 장기·내분비·내피 gene) 조회 2026-12-18(KST), PubMed·웹 검색, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+| 탭 | 식별자 | 링크 | 요지(초록 기준) | 사이트 반영 |
+|---|---|---|---|---|
+| daily | PMID 43202503 | https://doi.org/10.1080/15563650.2026.2744462 | 미국 NPDS 2025년 연간 보고서(Beuhler 외, Clin Toxicol 2026, 12월 17일 온라인). 가정용 세정제가 어린이 노출의 주요 물질군. 미국 신고 자료 | 반영(한 줄) |
+| daily | PMID 42111643 | https://doi.org/10.1210/jendso/bvag094 | 탐폰 추출물의 에스트로겐 활성 세포 시험(Sutherland 외, J Endocr Soc 2026). 시험관 결과, 사람 영향 아님 | 미반영(후보) |
+| daily | PMID 42611470 | https://doi.org/10.1021/acs.est.6c05245 | 탐폰에서 나오는 나노입자와 응고 경로의 실험 연구(White 외, Environ Sci Technol 2026). 실험 조건 결과 | 미반영(후보) |
+| gene | PMID 42036240 | https://doi.org/10.1002/tox.70113 | 공개 전사체 자료 재분석으로 본 니켈 노출과 NINJ1 발현(Avcioglu 외, Environ Toxicol 2027). 계산 분석만, 실험 확인 없음 | 미반영(후보) |
+| gene | PMID 43091435 | https://doi.org/10.3390/medsci14070797 | PFOS에 노출한 사람 미세혈관 내피세포의 염증 반응 시험(Vajeethaveesin 외, Med Sci 2026). 세포 실험 | 미반영(후보) |
+
+- Tox-Info 비교(toxinfo): PubMed 질의 2건에서 새로 쓸 항목 없음.
+- ClinicalTrials.gov·bioRxiv·ChEMBL 은 이번 대상 탭과 맞지 않아 미조회. Wiley 는 무료 한도 소진 기록으로 미조회.
+- 웹 수집(D): 웹 검색 1건(12월 생활화학제품 중독 발표). 원문을 열어 확인한 새 소식 후보 없음.
