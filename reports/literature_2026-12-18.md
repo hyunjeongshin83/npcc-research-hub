@@ -143,3 +143,9 @@
 
 - toxinfo·roadmap 에 맞는 새 후보 없음: 'poison control center Korea' 3건은 관련 없는 논문(유방암 부담, 벼 해충, 말라리아 백신)이라 제외. 사이트 변경 없음.
 - ClinicalTrials.gov·bioRxiv·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 한도 소진 기록으로 미조회. 웹 수집(D)·기능 개선안(E)·연구 DB(F)는 이번 실행 미수행(시간 제한).
+
+## 13시 실행 (대상 탭: 생활용품 daily, 근거 등급·한계 evid) 조회 2026-12-18(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+- 질의 3건 중 'household product poisoning Korea'는 PubMed 가 조건을 느슨하게 해석해 PMID 41499135, 41490109, 42033120, 42008614, 42176046, 41731653, 41944722, 42333396 이 나왔으나 전부 주제 불일치(산전 약물·ADHD·뇌성마비 유전검사·독감 모형·NF1·소아 BMD·그레이브스병) → 후보 제외.
+- 'evidence grading … poison center' 및 'poison center data validity' 질의는 결과 0건. 새 후보 없음 → 사이트 변경 없음.
+- ClinicalTrials.gov·bioRxiv·ChEMBL 은 대상 탭과 맞지 않아 미조회. Wiley 는 한도 소진 기록으로 미조회. 웹 수집(D)·E·F 미수행.
