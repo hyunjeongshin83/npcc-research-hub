@@ -45,3 +45,10 @@
 - 참고(치료 관련이라 사이트 미반영, 기록만): PMID 41378447(태국 독성센터 자료, 경구 실리마린 후향 연구). 치료 문장은 새로 쓰지 않음.
 - 제외: 41274434(마우스 팔로이딘 전임상). 기존 기록 PMID 42402047(중국 톈진 독성센터 급성중독 역학), 42434697, 41493095, 43023753 재출현. 한국 사례 직접 일치 없음.
 - ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회. D(웹 수집)·F(Drive) 미수행.
+
+## 10시 실행 (대상 탭: 메탄올 meoh, 납 lead) 조회 2026-12-22(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+- 새 후보 4건(사이트 미반영, 검토 대기 목록 110~113번): 메탄올 — [PMID 43198757](https://pubmed.ncbi.nlm.nih.gov/43198757/)([doi:10.1016/j.pdpdt.2026.105759](https://doi.org/10.1016/j.pdpdt.2026.105759)), [PMID 43181540](https://pubmed.ncbi.nlm.nih.gov/43181540/)([doi:10.1007/s00414-026-04123-2](https://doi.org/10.1007/s00414-026-04123-2)), [PMID 43170283](https://pubmed.ncbi.nlm.nih.gov/43170283/)([doi:10.5603/imh.110627](https://doi.org/10.5603/imh.110627)). 납 — [PMID 42863150](https://pubmed.ncbi.nlm.nih.gov/42863150/)([doi:10.1016/j.jhazmat.2026.143871](https://doi.org/10.1016/j.jhazmat.2026.143871), 한국 DMZ 월동 독수리).
+- 제외: PMID 43006219(암모니아 산화 전극촉매, 화학 무관), 41092926·41092928(GBD 2023, 이미 일반 부담 자료), 41729985(파킨슨 ML, 무관). 이미 기록된 42356094·41807263 재출현. 'methanol fomepizole hemodialysis 2026' 복합 질의는 0건이라 단순 질의로 대체.
+- ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회. D(웹 수집)·F(Drive) 미수행.
+
