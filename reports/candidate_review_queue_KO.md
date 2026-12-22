@@ -444,3 +444,5 @@ AI 식별자 대조(2026-12-10): 추가 40번 전까지의 사이트 PMID·DOI �
 | 139 | 글루포시네이트(미반영 후보) | [doi](https://doi.org/10.1016/j.neuro.2026.103575) · [PMID 42800587](https://pubmed.ncbi.nlm.nih.gov/42800587/) | 글루포시네이트 급성 노출 경련의 해마 전사체·PI3K-Akt 경로를 본 동물 연구(Neurotoxicology 2026-12). 근거 등급: 미확인 | 검토 대기 |
 | 140 | 글루포시네이트(미반영 후보) | [doi](https://doi.org/10.1016/j.aquatox.2026.107959) · [PMID 42543042](https://pubmed.ncbi.nlm.nih.gov/42543042/) | 초어 간독성 기전 연구(Aquat Toxicol 2026-10, 수생 생물). 근거 등급: 미확인 | 검토 대기 |
 | 141 | 글루포시네이트(미반영 후보) | [doi](https://doi.org/10.25259/NMJI_330_2024) · [PMID 42325031](https://pubmed.ncbi.nlm.nih.gov/42325031/) | 글루포시네이트 중독 후 지연성 마비 증례 1건(Natl Med J India 2026). 근거 등급: 미확인 | 검토 대기 |
+| 142 | 농약·바이오모니터링(미반영 후보) | [doi](https://doi.org/10.1016/j.envpol.2026.129625) · [PMID 43103683](https://pubmed.ncbi.nlm.nih.gov/43103683/) | 멕시코 포도 이주 농장 노동자의 요중 유기인·피레스로이드 대사체를 한 시즌 동안 추적해 유기농·관행 재배를 비교한 연구(Environ Pollut 2027-01). 근거 등급: 미확인 | 검토 대기 |
+| 143 | 농약(미반영 후보) | [doi](https://doi.org/10.1016/j.tice.2026.103966) · [PMID 42753468](https://pubmed.ncbi.nlm.nih.gov/42753468/) | 클로르페나피르 유발 신장 손상 쥐 실험(Tissue Cell 2027-02, 동물 연구, 보호제 시험). 근거 등급: 미확인 | 검토 대기 |
