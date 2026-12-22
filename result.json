@@ -3,14 +3,27 @@
   "name": "desktop1280",
   "booted": true,
   "nav": {
-   "dcl": 180,
-   "load": 182
+   "dcl": 243,
+   "load": 247
   },
   "ovf": {
    "iw": 1280,
    "sw": 1280,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "생명이 위급하면 즉시 119\n의식 저하 · 호흡곤란 · 경련 시 지체 없이 신고하세요\n11",
   "code_text_leak": false,
@@ -44,20 +57,33 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.8
+  "secs": 6.1
  },
  {
   "name": "tablet768",
   "booted": true,
   "nav": {
-   "dcl": 171,
-   "load": 173
+   "dcl": 164,
+   "load": 167
   },
   "ovf": {
    "iw": 768,
    "sw": 768,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "생명이 위급하면 즉시 119\n의식 저하 · 호흡곤란 · 경련 시 지체 없이 신고하세요\n11",
   "code_text_leak": false,
@@ -91,20 +117,33 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.8
+  "secs": 5.7
  },
  {
   "name": "mobile400",
   "booted": true,
   "nav": {
-   "dcl": 178,
+   "dcl": 179,
    "load": 181
   },
   "ovf": {
    "iw": 400,
    "sw": 400,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "숙명여자대학교\n독극성물질연구센터\n독성물질 연구의 근거를 한곳에.\n시작하기\n연구센터의 연구 ",
   "code_text_leak": false,
@@ -149,14 +188,27 @@
   "name": "mobile360",
   "booted": true,
   "nav": {
-   "dcl": 183,
-   "load": 189
+   "dcl": 173,
+   "load": 177
   },
   "ovf": {
    "iw": 360,
    "sw": 360,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "숙명여자대학교\n독극성물질연구센터\n독성물질 연구의 근거를 한곳에.\n시작하기\n연구센터의 연구 ",
   "code_text_leak": false,
@@ -201,14 +253,27 @@
   "name": "iPhone13",
   "booted": true,
   "nav": {
-   "dcl": 190,
-   "load": 193
+   "dcl": 182,
+   "load": 186
   },
   "ovf": {
    "iw": 390,
    "sw": 390,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "숙명여자대학교\n독극성물질연구센터\n독성물질 연구의 근거를 한곳에.\n시작하기\n연구센터의 연구 ",
   "code_text_leak": false,
@@ -253,14 +318,27 @@
   "name": "Pixel7",
   "booted": true,
   "nav": {
-   "dcl": 169,
-   "load": 174
+   "dcl": 163,
+   "load": 168
   },
   "ovf": {
    "iw": 412,
    "sw": 412,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9993,
+     "r": -9876
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9975,
+     "r": -9894
+    }
+   ]
   },
   "first": "숙명여자대학교\n독극성물질연구센터\n독성물질 연구의 근거를 한곳에.\n시작하기\n연구센터의 연구 ",
   "code_text_leak": false,
@@ -270,7 +348,6 @@
    "junk_input_no_crash": true
   },
   "errors": [
-   "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED",
@@ -293,26 +370,35 @@
    [
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+K",
     "net::ERR_FAILED"
-   ],
-   [
-    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.c",
-    "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.8
+  "secs": 5.9
  },
  {
   "name": "iPadMini",
   "booted": true,
   "nav": {
-   "dcl": 175,
-   "load": 178
+   "dcl": 161,
+   "load": 163
   },
   "ovf": {
    "iw": 768,
    "sw": 768,
-   "n": 0,
-   "ex": []
+   "n": 2,
+   "ex": [
+    {
+     "tag": "BUTTON",
+     "txt": "본문 바로가기",
+     "l": -9999,
+     "r": -9882
+    },
+    {
+     "tag": "SPAN",
+     "txt": "본문 바로가기",
+     "l": -9981,
+     "r": -9900
+    }
+   ]
   },
   "first": "생명이 위급하면 즉시 119\n의식 저하 · 호흡곤란 · 경련 시 지체 없이 신고하세요\n11",
   "code_text_leak": false,
