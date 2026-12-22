@@ -98,3 +98,9 @@
 - 새 후보 3건(사이트 미반영, 검토 대기 120~122): [PMID 43205446](https://pubmed.ncbi.nlm.nih.gov/43205446/) ([doi](https://doi.org/10.1002/jat.70542)), [PMID 42854863](https://pubmed.ncbi.nlm.nih.gov/42854863/) ([doi](https://doi.org/10.1016/j.fct.2026.116444)), [PMID 42883631](https://pubmed.ncbi.nlm.nih.gov/42883631/) ([doi](https://doi.org/10.3390/foods15193525)). 모두 NAM·정밀독성학 개념 종설로 한국 기관 공저.
 - 제외: 42385762(결핵 GBD)·42684212(심근염 GBD)·42679829(아시아태평양 청소년 GBD)는 주제 불일치. 두 번째 질의(검체·검사)는 PubMed 호출 한도 초과로 미수행.
 - ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회. D(웹 수집)·F(Drive) 미수행.
+
+## 21시 실행 (대상 탭: 일산화탄소·가스 노출, 중금속 계열) 조회 2026-12-22(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+
+- 새 후보 2건(사이트 미반영, 검토 대기 123~124): [PMID 43071222](https://pubmed.ncbi.nlm.nih.gov/43071222/) ([doi](https://doi.org/10.1007/s12011-026-05406-w)) — 한국(KNHANES)·미국(NHANES) 성인의 혈중 납·카드뮴·수은과 심혈관대사질환 연관을 비교한 연구(Biol Trace Elem Res 2026-11). [PMID 42521928](https://pubmed.ncbi.nlm.nih.gov/42521928/) ([doi](https://doi.org/10.1007/s12011-026-05262-8)) — 장항 제련소 인근 거주 성인의 아연/구리 비와 고혈압 연관 단면연구(충북대, Biol Trace Elem Res 2026-11).
+- 제외: '일산화탄소 중독 한국' 질의 1건은 기존 기록 PMID 42945982 재출현.
+- ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회. D(웹 수집)·F(Drive) 미수행.
