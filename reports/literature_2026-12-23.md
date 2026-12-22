@@ -13,3 +13,8 @@
 ## 02시 실행 (대상 탭: 일산화탄소 지연성 신경후유증, 파라콰트) 조회 2026-12-23(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
 - 01시에 한도로 못 본 4건을 재조회해 새 후보로 등록(검토 대기 131~134): [PMID 42966415](https://pubmed.ncbi.nlm.nih.gov/42966415/) ([doi](https://doi.org/10.1016/j.brainresbull.2026.112190)) 동물실험, [PMID 42996779](https://pubmed.ncbi.nlm.nih.gov/42996779/) ([doi](https://doi.org/10.1002/ccr3.73746)) 증례(치료 관련·기록만), [PMID 42580076](https://pubmed.ncbi.nlm.nih.gov/42580076/) ([doi](https://doi.org/10.1016/j.ejrad.2026.113138)) 뇌영상 종설, [PMID 42888538](https://pubmed.ncbi.nlm.nih.gov/42888538/) ([doi](https://doi.org/10.1097/MD.0000000000050975)) NLR 메타분석.
 - 파라콰트 한국 질의는 PubMed 호출 한도 초과로 다시 미수행. 다른 소스(ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley)·D(웹 수집)·F(Drive) 미수행.
+
+## 03시 실행 (대상 탭: 파라콰트(농약), 메탄올·알코올) 조회 2026-12-23(KST), PubMed, 초록만 열람, 수치 미인용, 근거 등급: 미확인 — 사람이 1차 자료로 검증 필요
+- 파라콰트 한국 질의(2026-06 이후)는 0건. 제목에 paraquat 가 있는 2026-09 이후 12건 중 기록에 없는 4건을 새 후보로 등록(검토 대기 135~138): [PMID 41612945](https://pubmed.ncbi.nlm.nih.gov/41612945/) ([doi](https://doi.org/10.1080/07853890.2026.2621498)) 체외 치료 종설(치료 관련·기록만), [PMID 43101838](https://pubmed.ncbi.nlm.nih.gov/43101838/) ([doi](https://doi.org/10.7759/cureus.118682)) APACHE II 예후 연구, [PMID 42695334](https://pubmed.ncbi.nlm.nih.gov/42695334/) ([doi](https://doi.org/10.1039/d6ay00939e)) 센서 종설, [PMID 42562288](https://pubmed.ncbi.nlm.nih.gov/42562288/) ([doi](https://doi.org/10.1016/j.cbi.2026.112296)) 폐포 모델 기전 연구. 나머지 6건(42398866 등)은 미열람·미등록.
+- 메탄올 중독 한국 질의: 1건(PMID 42915047)이 나왔으나 나노촉매 재료 논문(메탄올 내성 언급뿐)이라 제외. 한국 사례는 이번에도 확인된 것 없음.
+- ClinicalTrials.gov·bioRxiv·ChEMBL·Wiley 미조회. D(웹 수집)·F(Drive) 미수행.
