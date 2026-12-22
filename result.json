@@ -3,8 +3,8 @@
   "name": "desktop1280",
   "booted": true,
   "nav": {
-   "dcl": 255,
-   "load": 266
+   "dcl": 260,
+   "load": 264
   },
   "ovf": {
    "iw": 1280,
@@ -57,14 +57,14 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 6.2
+  "secs": 6.3
  },
  {
   "name": "tablet768",
   "booted": true,
   "nav": {
-   "dcl": 214,
-   "load": 217
+   "dcl": 166,
+   "load": 168
   },
   "ovf": {
    "iw": 768,
@@ -123,8 +123,8 @@
   "name": "mobile400",
   "booted": true,
   "nav": {
-   "dcl": 181,
-   "load": 182
+   "dcl": 176,
+   "load": 178
   },
   "ovf": {
    "iw": 400,
@@ -166,10 +166,6 @@
     "net::ERR_FAILED"
    ],
    [
-    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.c",
-    "net::ERR_FAILED"
-   ],
-   [
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+K",
     "net::ERR_FAILED"
    ],
@@ -179,17 +175,21 @@
    ],
    [
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+K",
+    "net::ERR_FAILED"
+   ],
+   [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.c",
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.8
+  "secs": 5.9
  },
  {
   "name": "mobile360",
   "booted": true,
   "nav": {
-   "dcl": 184,
-   "load": 188
+   "dcl": 203,
+   "load": 206
   },
   "ovf": {
    "iw": 360,
@@ -247,14 +247,14 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.9
+  "secs": 5.8
  },
  {
   "name": "iPhone13",
   "booted": true,
   "nav": {
-   "dcl": 169,
-   "load": 173
+   "dcl": 170,
+   "load": 172
   },
   "ovf": {
    "iw": 390,
@@ -312,14 +312,14 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.9
+  "secs": 5.8
  },
  {
   "name": "Pixel7",
   "booted": true,
   "nav": {
-   "dcl": 197,
-   "load": 198
+   "dcl": 187,
+   "load": 190
   },
   "ovf": {
    "iw": 412,
@@ -351,6 +351,7 @@
    "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
    "Failed to load resource: net::ERR_FAILED"
   ],
   "warns": 0,
@@ -370,6 +371,10 @@
    [
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+K",
     "net::ERR_FAILED"
+   ],
+   [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.c",
+    "net::ERR_FAILED"
    ]
   ],
   "secs": 5.9
@@ -378,8 +383,8 @@
   "name": "iPadMini",
   "booted": true,
   "nav": {
-   "dcl": 170,
-   "load": 174
+   "dcl": 162,
+   "load": 166
   },
   "ovf": {
    "iw": 768,
@@ -432,7 +437,7 @@
     "net::ERR_FAILED"
    ]
   ],
-  "secs": 5.9
+  "secs": 6.0
  },
  {
   "name": "firefox",
