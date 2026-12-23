@@ -1,6 +1,8 @@
 import json, threading, http.server, socketserver, functools, time, sys, os
 from playwright.sync_api import sync_playwright
 ROOT='/home/claude/npcc-research-hub'
+# 원시 산출물은 공개되지 않도록 reports/qa/out/ 에 쓴다(.gitignore, 커밋하지 않음)
+OUT=os.path.join(ROOT,'reports','qa','out'); os.makedirs(OUT,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 H=functools.partial(Q,directory=ROOT)
@@ -43,7 +45,7 @@ def run(p,name,ctxargs,browser='chromium'):
             func['junk_input_no_crash']=pg.evaluate('()=>document.body.innerText.length>200')
             inp.fill('')
     except Exception as e: func['err']=str(e)[:100]
-    pg.screenshot(path=f'shot_{name}.png')
+    pg.screenshot(path=os.path.join(OUT,f'shot_{name}.png'))
     r=dict(name=name,booted=booted,nav=nav,ovf=ovf,first=first,code_text_leak=junk,func=func,errors=errs[:5],warns=len(warns),failed=fails[:5],secs=round(time.time()-t0,1))
     res.append(r); print(json.dumps(r,ensure_ascii=False)); c.close(); b.close()
 with sync_playwright() as p:
@@ -59,4 +61,4 @@ with sync_playwright() as p:
     for br in ('firefox','webkit'):
         try: run(p,'desktop_'+br,dict(viewport={'width':1280,'height':900}),br)
         except Exception as e: print('SKIP',br,str(e).splitlines()[0][:150]); res.append(dict(name=br,skipped=str(e).splitlines()[0][:150]))
-json.dump(res,open('result.json','w'),ensure_ascii=False,indent=1)
+json.dump(res,open(os.path.join(OUT,'result.json'),'w'),ensure_ascii=False,indent=1)

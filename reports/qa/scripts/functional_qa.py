@@ -1,4 +1,6 @@
-import threading,http.server,socketserver,functools,time,json
+import threading,http.server,socketserver,functools,time,json,os
+# 원시 산출물은 공개되지 않도록 reports/qa/out/ 에 쓴다(.gitignore, 커밋하지 않음)
+OUT='/home/claude/npcc-research-hub/reports/qa/out'; os.makedirs(OUT,exist_ok=True)
 from playwright.sync_api import sync_playwright
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -39,4 +41,4 @@ with sync_playwright() as p:
         r['overflow']=pg.evaluate('()=>document.documentElement.scrollWidth-document.documentElement.clientWidth')
         r['pageerrors']=errs[:3]
         print(json.dumps(r,ensure_ascii=False));out.append(r);b.close()
-json.dump(out,open('func_result.json','w'),ensure_ascii=False,indent=1)
+json.dump(out,open(os.path.join(OUT,'func_result.json'),'w'),ensure_ascii=False,indent=1)
