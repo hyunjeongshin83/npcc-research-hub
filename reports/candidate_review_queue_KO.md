@@ -3,7 +3,7 @@
 연구 지식 탭에 실린 문헌 후보 문장 중 DOI·PMID·URL 이 있는 것을 `src/site.dc.html` 의 `HUBG` 에서 자동 추출했습니다. 모두 **근거 등급: 미확인 — 사람이 1차 자료로 검증 필요** 상태입니다.
 자동 추출이라 빠진 문장이 있을 수 있습니다. 검토 결과(유지/수정/삭제)를 마지막 열에 적어 주세요.
 
-> 2026-12-23: 사이트에 실려 있는데 이 목록에 빠져 있던 후보 147건은 [`candidate_review_queue_unlisted_KO.md`](candidate_review_queue_unlisted_KO.md)(S-001~S-147)에 따로 모았습니다. 두 파일의 검토 결과는 `npm run review-status` 로 사이트의 후보별 검토 상태 표시에 반영됩니다.
+> 2026-12-23: 사이트에 실려 있는데 이 목록에 빠져 있던 후보 147건은 [`candidate_review_queue_unlisted_KO.md`](candidate_review_queue_unlisted_KO.md)(S-001~S-147)에 따로 모았습니다. 두 파일의 검토 결과는 `npm run review-status` 로 사이트의 후보별 검토 상태 표시에 반영됩니다. 다른 메뉴(물질 상세·정책 브리프 등)의 데이터로는 검토 결과에 '유지'와 '사람 검토'가 함께 적힌 문헌만 옮깁니다(2026-12-23 소유자 결정, `reports/literature_menu_legal_review_KO.md`).
 
 ## AI 1차 대조 결과 (2026-12-11, 소유자 요청)
 
