@@ -7,3 +7,8 @@ reports/auto.lock
 # 승인 전 초안은 공개 저장소에 올리지 않는다
 inbox/pending/*
 !inbox/pending/.gitkeep
+# QA 원시 산출물(스크린샷·결과 JSON)은 GitHub Pages로 공개되므로 커밋하지 않는다
+reports/qa/out/
+/shot_*.png
+/result.json
+/func_result.json
