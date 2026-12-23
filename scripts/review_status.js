@@ -16,6 +16,8 @@ const isC = (t) => /^[^"(]{0,20}후보\s*\(근거 등급: 미확인/.test(t);
 // 검토 단계: h = 사람 검토 기록 있음, a = AI 대조만, w = 대조 기록 없음(사람 검토 전)
 const stageOf = (r) => /사람 검토\s*[),·]|사람 검토\s*(완료|끝|마침)/.test(r) ? "h" : /AI 대조/.test(r) ? "a" : "w";
 const RANK = { w: 0, a: 1, h: 2 };
+// 다른 메뉴의 데이터로 옮겨도 되는 문헌: 검토 결과가 '유지'이고 사람 검토 기록이 있는 것만(2026-12-23 소유자 결정)
+const menuOk = (r) => /(^|[^가-힣])유지/.test(r) && stageOf(r) === "h";
 
 const ids = (t) => {
   const pm = [...t.matchAll(/PMID[:\s]*(\d{6,9})|pubmed\.ncbi\.nlm\.nih\.gov\/(\d{6,9})/gi)].map((m) => m[1] || m[2]);
@@ -33,7 +35,7 @@ for (const f of QUEUES) {
     const m = l.match(/^\|\s*(S-\d{3}|\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|?(.*)$/);
     if (!m) continue;
     const res = (m[5] || "").replace(/\|\s*$/, "").trim();
-    rows.push({ n: m[1], start: m[4].trim(), stage: stageOf(res), keys: ids(m[3] + " " + m[4]) });
+    rows.push({ n: m[1], start: m[4].trim(), stage: stageOf(res), menu: menuOk(res), keys: ids(m[3] + " " + m[4]) });
   }
 }
 const byKey = {}; rows.forEach((r) => r.keys.forEach((k) => (byKey[k] = byKey[k] || []).push(r)));
@@ -63,6 +65,8 @@ for (const c of cands) {
 
 const count = (s) => Object.values(REVQ).filter((v) => v[1] === s).length;
 console.log(JSON.stringify({ candidates: cands.length, listed: Object.keys(REVQ).length, notListed: miss.length, human: count("h"), aiOnly: count("a"), none: count("w") }));
+const menuRows = rows.filter((r) => r.menu);
+console.log("메뉴 데이터로 옮길 수 있는 문헌(유지 + 사람 검토): " + (menuRows.length ? menuRows.map((r) => r.n).join(", ") : "없음"));
 miss.slice(0, 10).forEach((c) => console.log("목록에 없음: [" + c.tab + "] " + c.t.replace(/^[^:]*:\s*/, "").slice(0, 60)));
 
 // 4) const REVQ 줄 (런타임 도우미 포함)
