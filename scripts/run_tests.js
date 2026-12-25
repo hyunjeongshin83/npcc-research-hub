@@ -7,7 +7,7 @@ const REAL = p("data/substances_ext.json"), FX = p("tests/fx/ext.json");
 const SUITES = [
   ["t_sym", "run.js", "t_sym.js", {}], ["t_v15", "run.js", "t_v15.js", {}], ["t_name", "run.js", "t_name.js", {}],
   ["t_junk (fetch ok)", "run.js", "t_junk.js", {}], ["t_junk (NOFETCH=1)", "run.js", "t_junk.js", { NOFETCH: "1" }],
-  ["t_home2", "run.js", "t_home2.js", {}], ["t_menu", "run.js", "t_menu.js", {}], ["t_db", "run.js", "t_db.js", {}], ["t_roles", "run.js", "t_roles.js", {}],
+  ["t_home2", "run.js", "t_home2.js", {}], ["t_menu", "run.js", "t_menu.js", {}], ["t_db", "run.js", "t_db.js", {}], ["t_roles", "run.js", "t_roles.js", {}], ["t_xdlate (목록 늦게 받기)", "run.js", "t_xdlate.js", { XDDELAY: "1500" }],
   ["t_real (real extended DB)", "run_single_ext.js", "t_real.js", { EXTJSON: REAL }], ["t_ext (fixture DB)", "run_single_ext.js", "t_ext.js", { EXTJSON: FX }],
 ];
 const runOne = ([name, runner, script, env]) => new Promise((resolve) => {
