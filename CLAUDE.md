@@ -7,6 +7,7 @@
 - `src/index.head.html` — 런타임(React/Babel/dc runtime 내장) + `<head>`; `</head>` 로 끝난다. 제목·meta 는 여기.
 - `dist/index.html` — 빌드 산출물 = head + 원본의 `</head>` 이후 전체.
 - `data/news.json` — 뉴스 목록의 단일 원본. `data/substances_ext.json` — 물질 5,315행.
+- `data/xd_rows.json` — 연구 지식 탐색기 목록(사례·국가·AI 근거·문헌·자료의 행). 첫 화면을 가볍게 하려고 페이지에서 떼어 두고 연 뒤에 읽는다. 행을 고칠 때는 이 파일을 고치고, 탭 이름·필터(`ph`·`F`)는 `src/site.dc.html` 의 `const XD` 에 있다. 빌드가 `dist/xd_rows.json` 으로, 게시가 `xd_rows.json` 으로 올린다.
 - `tests/` — jsdom 시험(`npm test`). `scripts/` — build, run_tests, publish, apply_news, check_links, audit_samples.
 - `tools/substance_pipeline/` — PubChem/HSDB·KOSHA 수집 파이썬 도구(별도 README).
 

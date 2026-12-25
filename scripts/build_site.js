@@ -28,3 +28,8 @@ if ((mob.match(/<x-dc(?:\s[^>]*)?>/g) || []).length !== 1) fail("mobile edition 
 fs.mkdirSync(p("dist/m"), { recursive: true });
 fs.writeFileSync(p("dist/m/index.html"), mob, "utf8");
 console.log("mobile edition: dist/m/index.html " + Buffer.byteLength(mob, "utf8") + " bytes");
+// 연구 지식 목록(사례·국가·AI 근거·문헌·자료의 rows)은 첫 화면을 가볍게 하려고 따로 두고 나중에 읽는다
+if (!fs.existsSync(p("data/xd_rows.json"))) fail("data/xd_rows.json missing");
+try { JSON.parse(fs.readFileSync(p("data/xd_rows.json"), "utf8").replace(/^\uFEFF/, "")); } catch (e) { fail("data/xd_rows.json is not valid JSON"); }
+fs.copyFileSync(p("data/xd_rows.json"), p("dist/xd_rows.json"));
+console.log("research lists: dist/xd_rows.json " + fs.statSync(p("dist/xd_rows.json")).size + " bytes");
