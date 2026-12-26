@@ -10,7 +10,7 @@
 
 - GitHub Pages가 켜져 있으면: `https://hyunjeongshin83.github.io/npcc-research-hub/`
 - 주소 끝에 `?clean`을 붙이면 상단의 '시안'(색상·화면 크기 전환) 막대 없이 열립니다.
-- 내려받아 열기: `index.html`을 브라우저로 엽니다. 서버가 필요 없습니다(다만 `substances_ext.json`은 서버(GitHub Pages 등)에서 열 때만 읽히고, 파일을 더블클릭해 열면 75종만 보입니다). 글꼴(Pretendard, IBM Plex, Noto Serif KR)만 CDN에서 받고, 오프라인이면 시스템 글꼴로 표시됩니다.
+- 내려받아 열기: `index.html`을 브라우저로 엽니다. 서버가 필요 없습니다(다만 `substances_ext.json`은 서버(GitHub Pages 등)에서 열 때만 읽히고, 파일을 더블클릭해 열면 75종만 보입니다). 연구 지식 탭 본문과 탐색기 목록은 같은 폴더의 `hub_sections.js`·`xd_rows.js` 에서 읽으니, `index.html` 과 함께 내려받으세요. 글꼴(Pretendard, IBM Plex, Noto Serif KR)만 CDN에서 받고, 오프라인이면 시스템 글꼴로 표시됩니다.
 
 ## 들어 있는 것
 

@@ -15,7 +15,7 @@ const stamp = p("dist/tests_passed.json"), idx = p("dist/index.html");
 if (!fs.existsSync(idx)) die("dist/index.html missing: run npm run build", 2);
 let okGate = false; try { okGate = JSON.parse(fs.readFileSync(stamp, "utf8").replace(/^\uFEFF/, "")).sha256 === sha256(fs.readFileSync(idx)); } catch (e) {}
 if (!okGate) die("dist/index.html has not passed `npm test` (no matching dist/tests_passed.json). Not publishing.", 3);
-const FILES = [["dist/index.html", "index.html"], ["README.md", "README.md"], ["data/substances_ext.json", "substances_ext.json"], ["dist/m/index.html", "m/index.html"], ["data/xd_rows.json", "xd_rows.json"]];
+const FILES = [["dist/index.html", "index.html"], ["README.md", "README.md"], ["data/substances_ext.json", "substances_ext.json"], ["dist/m/index.html", "m/index.html"], ["data/xd_rows.json", "xd_rows.json"], ["data/hub_sections.json", "hub_sections.json"], ["dist/xd_rows.js", "xd_rows.js"], ["dist/hub_sections.js", "hub_sections.js"]];
 const api = async (method, urlPath, body) => {
   const r = await fetch("https://api.github.com/repos/" + REPO + urlPath, { method, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "npcc-site-publisher", "Cache-Control": "no-cache", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
