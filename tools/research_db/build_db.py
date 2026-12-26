@@ -12,7 +12,10 @@ def sheet(ws, header, rows):
 ws = wb.active; ws.title = "문헌 후보 로그"
 rows = []
 for f in sorted(glob.glob(os.path.join(repo, "reports/literature_*.md"))):
-    date = re.search(r"(\d{4}-\d{2}-\d{2})", f).group(1)
+    # 날짜별 문헌 기록(literature_YYYY-MM-DD.md)만 읽는다. 같은 접두어의 다른 문서(예: literature_menu_legal_review_KO.md)는 건너뛴다.
+    m = re.fullmatch(r"literature_(\d{4}-\d{2}-\d{2})\.md", os.path.basename(f))
+    if not m: continue
+    date = m.group(1)
     for line in open(f, encoding="utf-8"):
         if not line.startswith("| ") : continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
