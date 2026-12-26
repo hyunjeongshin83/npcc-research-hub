@@ -4,6 +4,8 @@
 // must not contain a raw "<x-dc" / "</x-dc" (they are written as <x-\x64c in src/index.head.html).
 const { p, fs, gitBlobSha, sha256 } = require("./lib");
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
+// 파일을 내려받아 더블클릭으로 열면(file:) 브라우저가 json 읽기를 막는다 → 같은 내용을 <script> 로 읽는 짝 파일을 만든다
+const twin = (j, name, key) => { const t = fs.readFileSync(p(j), "utf8").replace(/^\uFEFF/, ""); fs.writeFileSync(p("dist/" + name + ".js"), "window." + key + "=" + t.trim() + ";\n", "utf8"); };
 const head = fs.readFileSync(p("src/index.head.html"), "utf8");
 const dc = fs.readFileSync(p("src/site.dc.html"), "utf8");
 if (!head.endsWith("</head>")) fail("src/index.head.html must end exactly with </head>");
@@ -41,5 +43,7 @@ let hubS; try { hubS = JSON.parse(fs.readFileSync(p("data/hub_sections.json"), "
   if (hubG.some((g) => g.tabs.some((t) => t.sections))) fail("HUBG tabs must not carry sections; keep them in data/hub_sections.json");
   if (/<\/script/i.test(fs.readFileSync(p("data/hub_sections.json"), "utf8"))) fail("hub_sections.json must not contain </script"); }
 fs.copyFileSync(p("data/hub_sections.json"), p("dist/hub_sections.json"));
+twin("data/hub_sections.json", "hub_sections", "NPCC_HUB_SECTIONS");
 console.log("hub tab sections: dist/hub_sections.json " + fs.statSync(p("dist/hub_sections.json")).size + " bytes");
+twin("data/xd_rows.json", "xd_rows", "NPCC_XD_ROWS");
 console.log("research lists: dist/xd_rows.json " + fs.statSync(p("dist/xd_rows.json")).size + " bytes");
