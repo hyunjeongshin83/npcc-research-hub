@@ -32,4 +32,14 @@ console.log("mobile edition: dist/m/index.html " + Buffer.byteLength(mob, "utf8"
 if (!fs.existsSync(p("data/xd_rows.json"))) fail("data/xd_rows.json missing");
 try { JSON.parse(fs.readFileSync(p("data/xd_rows.json"), "utf8").replace(/^\uFEFF/, "")); } catch (e) { fail("data/xd_rows.json is not valid JSON"); }
 fs.copyFileSync(p("data/xd_rows.json"), p("dist/xd_rows.json"));
+// 연구 지식 탭 본문(sections)도 따로 두고 연 뒤에 읽는다. 탭마다 하나씩 있어야 한다
+let hubS; try { hubS = JSON.parse(fs.readFileSync(p("data/hub_sections.json"), "utf8").replace(/^\uFEFF/, "")); } catch (e) { fail("data/hub_sections.json missing or not valid JSON"); }
+{ const hl = dc.split(/\r?\n/).find((l) => l.startsWith("const HUBG=")); if (!hl) fail("const HUBG line missing");
+  const hubG = JSON.parse(hl.slice("const HUBG=".length).replace(/;\s*$/, ""));
+  const ids = hubG.flatMap((g) => g.tabs.map((t) => t.id)); const miss = ids.filter((id) => !Array.isArray(hubS[id]));
+  if (miss.length) fail("hub_sections.json has no sections for tab(s): " + miss.join(", "));
+  if (hubG.some((g) => g.tabs.some((t) => t.sections))) fail("HUBG tabs must not carry sections; keep them in data/hub_sections.json");
+  if (/<\/script/i.test(fs.readFileSync(p("data/hub_sections.json"), "utf8"))) fail("hub_sections.json must not contain </script"); }
+fs.copyFileSync(p("data/hub_sections.json"), p("dist/hub_sections.json"));
+console.log("hub tab sections: dist/hub_sections.json " + fs.statSync(p("dist/hub_sections.json")).size + " bytes");
 console.log("research lists: dist/xd_rows.json " + fs.statSync(p("dist/xd_rows.json")).size + " bytes");

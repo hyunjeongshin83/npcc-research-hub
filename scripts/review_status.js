@@ -46,6 +46,9 @@ const lines = src.split("\r\n");
 const hi = lines.findIndex((l) => l.startsWith("const HUBG="));
 if (hi < 0) { console.error("const HUBG 줄을 찾지 못했습니다"); process.exit(1); }
 const HUBG = JSON.parse(lines[hi].slice("const HUBG=".length).replace(/;\s*$/, ""));
+// 연구 지식 탭 본문(sections)은 data/hub_sections.json 에 따로 있다(첫 화면을 가볍게 하려고 나중에 읽음)
+const HUBS = JSON.parse(fs.readFileSync(p("data/hub_sections.json"), "utf8").replace(/^\uFEFF/, ""));
+HUBG.forEach((g) => g.tabs.forEach((tb) => { if (!tb.sections) tb.sections = HUBS[tb.id] || []; }));
 const cands = [];
 HUBG.forEach((g) => g.tabs.forEach((tb) => (tb.sections || []).forEach((x) => [...(x.ps || []), ...(x.ul || [])].filter(isC).forEach((t) => cands.push({ tab: tb.label, t })))));
 

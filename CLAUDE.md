@@ -8,6 +8,7 @@
 - `dist/index.html` — 빌드 산출물 = head + 원본의 `</head>` 이후 전체.
 - `data/news.json` — 뉴스 목록의 단일 원본. `data/substances_ext.json` — 물질 5,315행.
 - `data/xd_rows.json` — 연구 지식 탐색기 목록(사례·국가·AI 근거·문헌·자료의 행). 첫 화면을 가볍게 하려고 페이지에서 떼어 두고 연 뒤에 읽는다. 행을 고칠 때는 이 파일을 고치고, 탭 이름·필터(`ph`·`F`)는 `src/site.dc.html` 의 `const XD` 에 있다. 빌드가 `dist/xd_rows.json` 으로, 게시가 `xd_rows.json` 으로 올린다.
+- `data/hub_sections.json` — 연구 지식 탭마다의 본문(`sections`: 소제목·문단·목록·표·문헌 후보). 첫 화면을 가볍게 하려고 `const HUBG` 에서 떼어 두고 연 뒤에 읽는다(탭 id 가 열쇠). 탭 이름·요약(`lead`·`pts`)은 `src/site.dc.html` 의 `const HUBG` 에 그대로 있다. 문헌 후보 문장을 더하거나 고칠 때는 이 파일을 고친다. 빌드가 탭마다 본문이 있는지 확인하고 `dist/hub_sections.json` 으로, 게시가 `hub_sections.json` 으로 올린다.
 - `tests/` — jsdom 시험(`npm test`). `scripts/` — build, run_tests, publish, apply_news, check_links, audit_samples.
 - `tools/substance_pipeline/` — PubChem/HSDB·KOSHA 수집 파이썬 도구(별도 README).
 
