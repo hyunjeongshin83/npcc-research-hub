@@ -3,6 +3,18 @@
   const ok = (n, c, info) => { R[n] = !!c; if (!c) fails.push(n + (info !== undefined ? " :: " + JSON.stringify(info).slice(0, 300) : "")); };
   const FULL = "숙명여자대학교 독극성물질연구센터", FULL_EN = "Sookmyung Women's University Toxic Substance Research Center";
   await sleep(1800);
+  // 보안 정책(CSP): 쪽 안에서 실행되는 스크립트마다 script-src 에 맞는 sha256 해시가 있어야 화면이 돈다(요즘 브라우저는 해시가 있으면 'unsafe-inline' 을 무시함).
+  // src/index.head.html 의 런타임·React·이동 스크립트를 고치면 해시도 같이 바꿀 것. HTML 파서는 CRLF 를 LF 로 바꾼 뒤 해시한다.
+  { const fs = require("fs"), cr = require("crypto"), path = require("path");
+    for (const f of ["index.html", "m/index.html"]) {
+      const h = fs.readFileSync(path.join(__dirname, "..", "dist", f), "utf8");
+      const csp = (h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || "";
+      const ss = (csp.split(";").map(s => s.trim()).find(s => s.startsWith("script-src")) || "");
+      const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g; let m, miss = 0, n = 0;
+      while ((m = re.exec(h))) { const a = m[1] || ""; if (/\bsrc=/.test(a) || /type="text\/x-dc"/.test(a)) continue; n++;
+        if (!ss.includes("'sha256-" + cr.createHash("sha256").update(m[2].replace(/\r\n?/g, "\n"), "utf8").digest("base64") + "'")) miss++; }
+      ok("csp_hash_" + f.replace(/\W/g, "_"), n > 0 && miss === 0, { file: f, scripts: n, missing: miss });
+    } }
   const leafs = (el) => [...el.querySelectorAll("span")].filter(s => s.children.length === 0 && s.textContent.trim()).map(s => s.textContent.trim());
   ok("tab_title_full_name", d.title.startsWith(FULL), d.title);
   let hb = d.querySelector("header button[aria-label]");
