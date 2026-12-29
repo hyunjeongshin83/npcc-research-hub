@@ -70,6 +70,9 @@ module.exports = async (api) => {
   await item("공지·소식", "공지사항"); ok("news_notice", linkN() === cntN("공지") && (cntN("공지") > 0 || MT().includes("아직 게시된 센터 공지가 없습니다")) && active()[0] === "공지사항", [linkN(), cntN("공지"), active()]);
   await item("공지·소식", "언론 보도"); ok("news_press", linkN() === cntN("보도") && (!firstSrc("보도") || MT().includes(firstSrc("보도"))) && active()[0] === "언론 보도", [linkN(), cntN("보도")]);
   await item("공지·소식", "세미나"); ok("news_seminar", linkN() === cntN("세미나") && (!firstSrc("세미나") || MT().includes(firstSrc("세미나"))), [linkN(), cntN("세미나")]);
+  // 리서치 탭: 연구 지식의 검토 대기 문헌(const RSCH)을 근거 등급 미확인 표시와 함께 보여 준다
+  await item("공지·소식", "리서치"); { const rschN = (() => { try { const h = fsx.readFileSync(pathx.join(DATA_DIR, "..", "src", "site.dc.html"), "utf8"); const m = h.match(/const RSCH=(\[[\s\S]*?\]);const RSUB=/); return m ? JSON.parse(m[1]).length : -1; } catch (e) { return -1; } })();
+    ok("news_research", (rschN < 0 || linkN() === rschN) && linkN() > 0 && MT().includes("근거 등급: 미확인") && active()[0] === "리서치", [linkN(), rschN, active()]); }
   subBtns().find(b => b.textContent.trim() === "전체").click(); await sleep(150);
   ok("news_all", linkN() === cntN() && active()[0] === "전체" && !/샘플 데이터/.test(MT()), [linkN(), cntN()]);
 
