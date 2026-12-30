@@ -81,9 +81,12 @@ const firstUrl = (idcol, text) => {
 const clean = (s) => s.replace(/^[^:]{0,20}후보\s*\([^)]*?\)\s*:\s*/, "").replace(/^[^:]*근거 등급: 미확인[^:]*:\s*/, "").replace(/^,\s*[^:]*\):\s*/, "").replace(/\s+/g, " ").trim();
 const cut = (s, n) => { if (s.length <= n) return s; const i = s.lastIndexOf(" ", n); return s.slice(0, i > n * 0.6 ? i : n).replace(/[,(·\s]+$/, "") + "…"; };
 const RSCH = [];
+// 사이트 문장 하나가 여러 행(서로 다른 논문)을 묶어 소개하면, 그 문장을 제목으로 쓰지 않고 각 행의 검토 목록 문장을 쓴다.
+// 묶음 문장을 그대로 쓰면 다른 물질의 논문이 그 물질 문헌으로 잡히고, 같은 제목끼리 하나로 합쳐져 맞는 논문이 빠진다.
+const siteUse = {}; rows.forEach((r) => { if (r.site) siteUse[r.site] = (siteUse[r.site] || 0) + 1; });
 for (const r of rows) {
   if (NOSHOW.test(r.res) || NOSHOW.test(r.start) || (r.site && NOSHOW.test(r.site))) continue;
-  const text = r.site || r.start;
+  const text = r.site && siteUse[r.site] === 1 ? r.site : r.start || r.site;
   const url = firstUrl(r.idcol, text); if (!/^https:\/\//.test(url)) continue;
   const look = (text.match(/조회 (\d{4}-\d{2}-\d{2})/) || [])[1] || r.day || "2026-12-23";
   const no = /^S-/.test(r.n) ? r.n : r.n + "번";
