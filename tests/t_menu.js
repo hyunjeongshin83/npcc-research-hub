@@ -70,6 +70,13 @@ module.exports = async (api) => {
   await item("공지·소식", "공지사항"); ok("news_notice", linkN() === cntN("공지") && (cntN("공지") > 0 || MT().includes("아직 게시된 센터 공지가 없습니다")) && active()[0] === "공지사항", [linkN(), cntN("공지"), active()]);
   await item("공지·소식", "언론 보도"); ok("news_press", linkN() === cntN("보도") && (!firstSrc("보도") || MT().includes(firstSrc("보도"))) && active()[0] === "언론 보도", [linkN(), cntN("보도")]);
   await item("공지·소식", "세미나"); ok("news_seminar", linkN() === cntN("세미나") && (!firstSrc("세미나") || MT().includes(firstSrc("세미나"))), [linkN(), cntN("세미나")]);
+  // 리서치 탭: 연구 지식의 검토 대기 문헌(const RSCH)을 근거 등급 미확인 표시와 함께 보여 준다
+  await item("공지·소식", "리서치"); { const rschN = (() => { try { const h = fsx.readFileSync(pathx.join(DATA_DIR, "..", "src", "site.dc.html"), "utf8"); const m = h.match(/const RSCH=(\[[\s\S]*?\]);const RSUB=/); return m ? JSON.parse(m[1]).length : -1; } catch (e) { return -1; } })();
+    ok("news_research", (rschN < 0 || linkN() === rschN) && linkN() > 0 && MT().includes("근거 등급: 미확인") && active()[0] === "리서치", [linkN(), rschN, active()]); }
+  // 여러 논문을 묶은 사이트 문장을 제목으로 쓰면 다른 물질의 논문이 그 물질 문헌으로 잡힌다(PR #79 지적). 같은 제목 항목이 없어야 한다.
+  { let rs = null, ru = null; try { const h = fsx.readFileSync(pathx.join(DATA_DIR, "..", "src", "site.dc.html"), "utf8"); const m = h.match(/const RSCH=(\[[\s\S]*?\]);const RSUB=(\{[\s\S]*?\});/); if (m) { rs = JSON.parse(m[1]); ru = JSON.parse(m[2]); } } catch (e) {}
+    const dupT = rs ? rs.length - new Set(rs.map(r => r.title)).size : -1; const tceUrls = rs && ru && ru.tce ? ru.tce.map(i => rs[i].url) : [];
+    ok("research_titles_unique", !rs || (dupT === 0 && !tceUrls.some(u => /uiag043/.test(u))), [dupT, tceUrls]); }
   subBtns().find(b => b.textContent.trim() === "전체").click(); await sleep(150);
   ok("news_all", linkN() === cntN() && active()[0] === "전체" && !/샘플 데이터/.test(MT()), [linkN(), cntN()]);
 

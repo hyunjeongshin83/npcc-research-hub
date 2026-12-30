@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script id="npcc-redirect">try{if(innerWidth<768&&!/[?&]ed=pc\b/.test(location.search)&&!sessionStorage.getItem("npcc_pc"))location.replace("m/index.html"+location.search)}catch(e){}</script>
 <title>숙명여자대학교 독극성물질연구센터 · 연구 지식 허브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="description" content="독극물 통제센터(NPCC) 설계를 위한 연구 지식 허브 — 해외 사례·독성 자료 카탈로그·근거 등급. 의료 조언이 아닙니다. 응급 시 119.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1DzaxogQvE6pbg5A8oNYUg9ZHqf9M2DV+lqNi9Ibe0g=' 'sha256-g4Kw+k3RBhjmZxyrFKVAZsSEiHf0czR+wXu++Ge43ik=' 'sha256-y3RpUuKOt7EBl7vbjLghvX/zZzI5IxLxI1RK5gMlegA=' 'sha256-xg9RXQIBO59rA/8jT59mBnAIUYm8N/TD2/p5bVYYsBU=' 'sha256-Fcgz4BGFUKVEtU/B+8NAyWol/lXs5iJN4fdr23tqqic=' 'strict-dynamic' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1DzaxogQvE6pbg5A8oNYUg9ZHqf9M2DV+lqNi9Ibe0g=' 'sha256-g4Kw+k3RBhjmZxyrFKVAZsSEiHf0czR+wXu++Ge43ik=' 'sha256-y3RpUuKOt7EBl7vbjLghvX/zZzI5IxLxI1RK5gMlegA=' 'sha256-eKO65susuVYATO83Q/x5nqhUjZOuLLV/Z6nagw0Tfe0=' 'sha256-Fcgz4BGFUKVEtU/B+8NAyWol/lXs5iJN4fdr23tqqic=' 'strict-dynamic' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:">
 <style>@media (max-width:640px){a[href="tel:119"],header button:not(.npcc-skip){min-height:44px!important;min-width:44px!important}}:focus-visible{outline:3px solid #5BE3A6!important;outline-offset:-3px!important}</style>
 <script>/* react 18.3.1 (MIT) */
 /**
@@ -337,6 +338,11 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   ));
 
   // src/parse.ts
+  // 화면 틀은 x-\x64c 안의 template 에 둔다: template 안은 브라우저가 실행하지 않는 조각이라 onClick 같은 속성이 스크립트 정책(CSP)에 걸리지 않는다
+  function unwrapDcTemplate(s) {
+    const m = /^\s*<template\b[^>]*>([\s\S]*)<\/template>\s*$/i.exec(s);
+    return m ? m[1] : s;
+  }
   function parseDcDocument(doc) {
     const dc = doc.querySelector("x-dc");
     if (!dc) return null;
@@ -345,7 +351,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       scriptEl?.getAttribute("data-props") ?? null
     );
     return {
-      template: dc.innerHTML,
+      template: unwrapDcTemplate(dc.innerHTML),
       js: scriptEl ? scriptEl.textContent || "" : "",
       props,
       preview
@@ -356,7 +362,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     if (!openMatch) return null;
     const close = src.lastIndexOf("</x-\x64c>");
     if (close === -1 || close < openMatch.index) return null;
-    const template = src.slice(openMatch.index + openMatch[0].length, close);
+    const template = unwrapDcTemplate(src.slice(openMatch.index + openMatch[0].length, close));
     const doc = new DOMParser().parseFromString(src, "text/html");
     const scriptEl = doc.querySelector("script[data-dc-script]");
     const { props, preview } = parseDataProps(
