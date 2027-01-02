@@ -50,7 +50,7 @@ function Invoke-Main {
   Log ("Auto run $stamp  mode=$Mode  dryRun=$($DryRun.IsPresent)  repo=$Repo")
   $node = Find-Tool @('node') @('C:\Program Files\nodejs\node.exe')
   $npm  = Find-Tool @('npm.cmd','npm') @('C:\Program Files\nodejs\npm.cmd')
-  if (-not $node) { Log 'node 를 찾지 못했습니다. Node.js 18 이상을 설치하세요.'; return 2 }
+  if (-not $node) { Log 'node 를 찾지 못했습니다. Node.js 22.22 이상을 설치하세요.'; return 2 }
 
   if ($Mode -eq 'pr') {
     $tok = Resolve-Token

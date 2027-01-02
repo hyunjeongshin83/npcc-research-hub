@@ -18,7 +18,7 @@ AI 없이 도는 자동 실행 스크립트입니다. 승인된 문안을 반영
 | `scripts/token_store.ps1` | 토큰 보관·로그 가림 도우미 |
 
 ## 설치 (한 번)
-1. Node.js 18 이상이 필요합니다(`node -v`로 확인). 패키지 압축을 풀어 폴더에 둡니다.
+1. Node.js 22.22 이상이 필요합니다(`node -v`로 확인). 패키지 압축을 풀어 폴더에 둡니다.
 2. 새 **fine-grained** 토큰을 만듭니다: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.
    - Repository access: **Only select repositories → `npcc-research-hub` 하나만**
    - Permissions: **Contents = Read and write**, **Pull requests = Read and write**, Issues = Read and write(실패 이슈용, 선택)
