@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0C1D16;--sf:#12271E;--ink:#EEF6F1;--mu:#A8C4B6;--ln:#2B4C3D;--ac:#5BE3A6;--ai:#0C1D16;--so:#183326;--wr:#9E2B25;--wi:#FFFFFF;--wt:#FFAA9A;--r:12px;--hf:'IBM Plex Sans KR',sans-serif;--bf:'IBM Plex Sans KR',sans-serif;--hw:700;--gr:#2DBE8C}
+:root{color-scheme:dark;--bg:#0C1D16;--sf:#12271E;--ink:#EEF6F1;--mu:#A8C4B6;--ln:#2B4C3D;--ac:#5BE3A6;--ai:#0C1D16;--so:#183326;--wr:#9E2B25;--wi:#FFFFFF;--wt:#FFD9A8;--r:12px;--hf:'IBM Plex Sans KR',sans-serif;--bf:'IBM Plex Sans KR',sans-serif;--hw:700;--gr:#2DBE8C}
 *{box-sizing:border-box}
 body{margin:0;background:#0C1D16;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 button{flex-shrink:0}
@@ -1300,7 +1300,7 @@ const TONES={
 D:{label:'D 그린+블루',v:{bg:'#E8F4F1',sf:'#FFFFFF',ink:'#08304A',mu:'#3B5C6B',ln:'#BFD8D6',ac:'#0A56B0',ai:'#FFFFFF',so:'#D3EEDF',gr:'#0C6F4E',wr:'#C0392B',wi:'#FFFFFF',r:'8px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'800'}},
 A:{label:'A 클리니컬',v:{bg:'#F6F7F9',sf:'#FFFFFF',ink:'#0E1A2B',mu:'#4F5B6B',ln:'#DCE1E8',ac:'#1D3A82',ai:'#FFFFFF',so:'#E9EEF8',wr:'#B42318',wi:'#FFFFFF',r:'6px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'700'}},
 B:{label:'B 에디토리얼',v:{bg:'#F3EEE4',sf:'#FBF8F2',ink:'#1E1A16',mu:'#62584D',ln:'#D9CFBE',ac:'#1E1A16',ai:'#F3EEE4',so:'#E9E0CF',wr:'#A8401B',wi:'#FFFFFF',r:'0px',hf:"'Noto Serif KR',serif",bf:"'Pretendard',sans-serif",hw:'900'}},
-C:{label:'C 다크 랩',v:{bg:'#0C1D16',sf:'#12271E',ink:'#EEF6F1',mu:'#A8C4B6',ln:'#2B4C3D',ac:'#5BE3A6',ai:'#0C1D16',so:'#183326',wr:'#9E2B25',wi:'#FFFFFF',wt:'#FFAA9A',gr:'#2DBE8C',r:'12px',hf:"'IBM Plex Sans KR',sans-serif",bf:"'IBM Plex Sans KR',sans-serif",hw:'700'}},
+C:{label:'C 다크 랩',v:{bg:'#0C1D16',sf:'#12271E',ink:'#EEF6F1',mu:'#A8C4B6',ln:'#2B4C3D',ac:'#5BE3A6',ai:'#0C1D16',so:'#183326',wr:'#9E2B25',wi:'#FFFFFF',wt:'#FFD9A8',gr:'#2DBE8C',r:'12px',hf:"'IBM Plex Sans KR',sans-serif",bf:"'IBM Plex Sans KR',sans-serif",hw:'700'}},
 E:{label:'E 블루+그린(이전 톤)',v:{bg:'#F4F7FB',sf:'#FFFFFF',ink:'#0B2545',mu:'#4A5A70',ln:'#D6DFEA',ac:'#0B4DA2',ai:'#FFFFFF',so:'#E3F1EA',gr:'#1E8A5A',wr:'#C0392B',wi:'#FFFFFF',r:'8px',hf:"'Pretendard',sans-serif",bf:"'Pretendard',sans-serif",hw:'800'}}};
 const ROLES=[{id:'citizen',ko:'시민',en:'Citizen'},{id:'medic',ko:'의료진',en:'Clinician'},{id:'researcher',ko:'연구원',en:'Researcher'},{id:'admin',ko:'행정·정책',en:'Policy'}];
 const PRESET={citizen:[['emergency_guide'],['product_guide'],['my_profile'],['report_form','product']],medic:[['needs_survey'],['open_hub','specimen'],['open_hub','kcase'],['report_form','consult']],researcher:[['refs',''],['open_hub','lit'],['open_hub','res'],['open_hub','methods']],admin:[['policy_brief'],['stats_dashboard'],['report_form','incident'],['news_list']]};
@@ -1541,7 +1541,7 @@ componentDidUpdate(){this.applyTone();this.doScroll();this.saveMy();this.trackNa
 navSnap(){const s=this.state,o={};['screen','subId','hubGroup','hubTab','aboutSub','newsSub','statsSub','mySub','searchView'].forEach(k=>{o[k]=s[k]});return o}
 initNav(){this.onPop=e=>{const n=e&&e.state&&e.state.npcc;if(!n)return;this._nav=JSON.stringify(n);this.setState({...n,menuOpen:false,htOpen:false,rndPending:null,rndNote:'',rndScroll:'',svDone:false,svErr:'',sySel:[],syEx:[],syTab:'sym',inSel:[],syCopied:false})};window.addEventListener('popstate',this.onPop);this._navT=setTimeout(()=>{const n=this.navSnap();try{history.replaceState({npcc:n},'');this._nav=JSON.stringify(n)}catch(e){}},0)}
 trackNav(){if(this._nav===undefined)return;const n=this.navSnap(),k=JSON.stringify(n);if(k===this._nav)return;this._nav=k;try{history.pushState({npcc:n},'')}catch(e){}}
-applyTone(){const el=this.rootRef.current;if(!el)return;const t=this.props.tone&&!this._userTone?this.props.tone:this.state.tone;const v={gr:(TONES[t]||TONES.D).v.ac,...(TONES[t]||TONES.D).v};Object.entries(v).forEach(([k,val])=>el.style.setProperty('--'+k,val));}
+applyTone(){const el=this.rootRef.current;if(!el)return;const t=this.props.tone&&!this._userTone?this.props.tone:this.state.tone;const v={gr:(TONES[t]||TONES.D).v.ac,wt:(TONES[t]||TONES.D).v.wr,...(TONES[t]||TONES.D).v};Object.entries(v).forEach(([k,val])=>el.style.setProperty('--'+k,val));}
 go(screen,extra){this.setState({screen,menuOpen:false,htOpen:false,aboutSub:0,newsSub:-1,statsSub:-1,mySub:-1,searchView:'list',rndPending:null,rndNote:'',rndScroll:'',svDone:false,svErr:'',sySel:[],syEx:[],syTab:'sym',inSel:[],syCopied:false,...(extra||{})});try{window.scrollTo({top:0})}catch(e){}}
 card(call){const [fn,arg]=call;const ko=this.state.lang;const warn=fn==='emergency_guide';
 const base={warn,bullets:[],links:[],go:()=>this.go('home')};let c;
