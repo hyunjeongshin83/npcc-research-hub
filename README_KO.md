@@ -12,7 +12,7 @@ Claude Code로 옮겨 **예약 작업으로 사이트를 개선·갱신**하기 
 | 데이터 | `data/news.json`(뉴스 목록 원본), `data/substances_ext.json`(PubChem/HSDB 기반 물질 5,315행) |
 
 ## 2. 처음 한 번 설정
-1. Node.js 18 이상 설치.
+1. Node.js 22.22 이상 설치.
 2. 이 폴더에서 `npm run setup` (시험용 jsdom·react·babel을 `tests/`에 설치).
 3. `npm run build` → `dist/index.html` 생성, `npm test` → 시험 10종 통과 확인.
 
